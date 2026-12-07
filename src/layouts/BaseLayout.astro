@@ -1,0 +1,66 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { STORE_INFO } from "../data/sports";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  activePath: "/" | "/products" | "/about" | "/find-us";
+}
+
+const { title, description, activePath } = Astro.props;
+const canonicalUrl = new URL(activePath, Astro.site || "https://sportsmallktm.in").toString();
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SportingGoodsStore",
+  name: STORE_INFO.name,
+  slogan: STORE_INFO.tagline,
+  url: "https://sportsmallktm.in",
+  telephone: STORE_INFO.phoneDisplay,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `${STORE_INFO.addressLine1}, ${STORE_INFO.addressLine2}`,
+    addressLocality: "Kottayam",
+    addressRegion: "Kerala",
+    postalCode: "686001",
+    addressCountry: "IN",
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Sports Mall Kottayam" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#FAF9F5] text-[#141414]">
+    <Header activePath={activePath} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

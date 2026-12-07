@@ -1,0 +1,177 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import { STORE_INFO } from "../data/sports";
+
+const audiencePillars = [
+  {
+    number: "01",
+    title: "BEGINNERS TO PROS.",
+    description: "For players at every stage, from the first net session to match day.",
+  },
+  {
+    number: "02",
+    title: "GEAR FOR EVERY GAME.",
+    description: "Equipment, footwear and apparel across 15 sports categories.",
+  },
+  {
+    number: "03",
+    title: "SCHOOLS. CLUBS. ACADEMIES.",
+    description: "Have a team order or a specific requirement? Call us to discuss what you need.",
+  },
+];
+---
+
+<BaseLayout
+  title="About Us | Sports Mall Kottayam"
+  description="For Good, For Future. Sports Mall is opening soon in Kottayam with sports equipment, footwear and apparel across 15 categories for beginners, pros, schools and clubs."
+  activePath="/about"
+>
+  <!-- 1. Hero Title & Group Photo -->
+  <section class="container-sm pt-10 pb-12 lg:pb-16">
+    <p class="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#64625C] mb-4">
+      <a href="/" class="hover:text-[#141414]">HOME</a>
+      <span class="mx-1.5">/</span>
+      <span class="text-[#141414]">ABOUT US</span>
+    </p>
+
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+      <h1 class="font-display font-bold text-6xl sm:text-7xl lg:text-[78px] uppercase tracking-tight leading-[0.9] text-[#141414]">
+        FOR GOOD,<br />
+        FOR FUTURE.
+      </h1>
+
+      <div class="max-w-xs lg:pb-1">
+        <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#64625C] mb-1.5">
+          SPORTS MALL · KOTTAYAM
+        </p>
+        <p class="text-xs text-[#64625C] leading-relaxed">
+          A new home for sports and athletics gear. Equipment, footwear and apparel for every game.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 overflow-hidden bg-[#EAE8E1]">
+      <img
+        src="/images/about-runners.jpg"
+        alt="Athletes and community runners smiling together on an athletics track"
+        class="w-full h-auto object-cover object-top"
+      />
+    </div>
+  </section>
+
+  <!-- 2. Story Split -->
+  <section class="container-sm py-10 lg:py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="lg:col-span-6">
+        <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#64625C] mb-2">
+          ABOUT SPORTS MALL
+        </p>
+        <h2 class="font-display font-bold text-5xl sm:text-6xl uppercase tracking-tight leading-[0.92] text-[#141414]">
+          YOUR GAME.<br />
+          OUR NEW HOME.
+        </h2>
+      </div>
+
+      <div class="lg:col-span-6 space-y-4">
+        <p class="text-base sm:text-lg font-medium text-[#141414] leading-snug">
+          Sports Mall is opening soon in Kottayam. We’re getting the shelves ready.
+        </p>
+        <p class="text-xs sm:text-sm text-[#64625C] leading-relaxed">
+          From the first net session to match day, our range will cover equipment, footwear and apparel across 15 sports categories.
+        </p>
+        <p class="text-xs sm:text-sm text-[#64625C] leading-relaxed">
+          For players, schools, clubs and academies, beginners to pros. Have a question, a team order or need something specific? Call us anytime, even before we open.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Who We're Here For -->
+  <section class="bg-[#F1F0EA] py-14 lg:py-18 border-y border-[#E2E0D8]">
+    <div class="container-sm">
+      <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#64625C] mb-1.5">
+        WHO WE’RE HERE FOR
+      </p>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight leading-[0.95] text-[#141414] mb-10">
+        EVERY GAME. EVERY LEVEL.
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {audiencePillars.map((pillar) => (
+          <div>
+            <p class="text-xs font-medium text-[#64625C] pb-3 border-b border-[#D6D3CA]">
+              {pillar.number}
+            </p>
+            <h3 class="mt-4 font-display font-bold text-2xl uppercase tracking-tight text-[#141414]">
+              {pillar.title}
+            </h3>
+            <p class="mt-2 text-xs text-[#64625C] leading-relaxed max-w-xs">
+              {pillar.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Find Us Split Card -->
+  <section class="container-sm py-14 lg:py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div class="lg:col-span-6 bg-[#111111] text-white p-10 sm:p-14 flex flex-col justify-center">
+        <p class="text-[10px] font-bold tracking-[0.16em] uppercase text-[#D4A843] mb-3">
+          SPORTS MALL
+        </p>
+        <h2 class="font-display font-bold text-5xl sm:text-6xl uppercase tracking-tight leading-[0.92] text-white">
+          FIND US IN<br />
+          KOTTAYAM.
+        </h2>
+        <div class="w-full h-px bg-[#D4A843]/40 my-7" />
+        <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#D4A843]">
+          NEAR KOTTAYAM PUBLIC LIBRARY
+        </p>
+      </div>
+
+      <div class="lg:col-span-6 p-10 sm:p-14 flex flex-col justify-center bg-[#FAF9F5]">
+        <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#64625C] mb-2">
+          OPENING SOON
+        </p>
+        <h2 class="font-display font-bold text-5xl uppercase tracking-tight leading-[0.93] text-[#141414]">
+          SEE YOU<br />
+          AT THE STORE.
+        </h2>
+        <address class="not-italic mt-5 text-xs text-[#64625C] space-y-1 leading-relaxed">
+          <p>{STORE_INFO.addressLine1}</p>
+          <p>{STORE_INFO.addressLine2}</p>
+          <p>{STORE_INFO.addressCity}</p>
+        </address>
+        <a
+          href={STORE_INFO.phoneHref}
+          class="mt-4 inline-block text-sm font-bold text-[#141414] hover:text-[#B58A28] transition-colors"
+        >
+          {STORE_INFO.phoneDisplay}
+        </a>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href="/find-us"
+            class="inline-flex items-center gap-2 bg-[#111111] hover:bg-[#262626] text-white text-xs font-semibold px-5 py-3 transition-colors"
+          >
+            <span>Get directions</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href={STORE_INFO.phoneHref}
+            class="inline-flex items-center gap-2 bg-[#D4A843] hover:bg-[#C29632] text-[#111111] text-xs font-semibold px-5 py-3 transition-colors"
+          >
+            <span>Call us</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Gold CTA Banner -->
+  <CtaBanner />
+</BaseLayout>

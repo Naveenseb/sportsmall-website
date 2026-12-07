@@ -1,0 +1,73 @@
+---
+import { STORE_INFO } from "../data/sports";
+---
+
+<footer class="bg-[#0D0D0D] text-[#E7E5DE] pt-16 pb-8">
+  <div class="container-sm">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+      <!-- Brand Col -->
+      <div class="lg:col-span-4 space-y-3">
+        <a href="/" class="inline-flex items-center gap-3">
+          <img src="/images/sm-mark.png" alt="Sports Mall mark" class="h-6 w-auto object-contain" />
+          <span class="font-display font-bold text-xl tracking-[0.06em] uppercase text-white">
+            SPORTS MALL
+          </span>
+        </a>
+        <p class="text-xs font-semibold text-[#D4A843]">
+          {STORE_INFO.tagline}
+        </p>
+        <p class="text-xs text-white/55 max-w-xs leading-relaxed">
+          A new home for sports and athletics gear in Kottayam.
+        </p>
+      </div>
+
+      <!-- Explore Range -->
+      <div class="lg:col-span-3 space-y-3">
+        <h3 class="font-sans text-[10px] font-bold tracking-[0.14em] uppercase text-white/45">
+          EXPLORE THE RANGE
+        </h3>
+        <ul class="space-y-2 text-xs text-white/75">
+          <li><a href="/products?sport=cricket" class="hover:text-[#D4A843] transition-colors">Cricket</a></li>
+          <li><a href="/products?sport=football" class="hover:text-[#D4A843] transition-colors">Football</a></li>
+          <li><a href="/products?sport=badminton" class="hover:text-[#D4A843] transition-colors">Badminton</a></li>
+          <li><a href="/products?sport=running-athletics" class="hover:text-[#D4A843] transition-colors">Running &amp; Athletics</a></li>
+          <li><a href="/products" class="hover:text-[#D4A843] transition-colors">All 15 sports categories</a></li>
+        </ul>
+      </div>
+
+      <!-- Find Us -->
+      <div class="lg:col-span-3 space-y-3">
+        <h3 class="font-sans text-[10px] font-bold tracking-[0.14em] uppercase text-white/45">
+          FIND US
+        </h3>
+        <address class="not-italic text-xs text-white/75 space-y-1 leading-relaxed">
+          <p>{STORE_INFO.addressLine1}</p>
+          <p>{STORE_INFO.addressLine2}</p>
+          <p>{STORE_INFO.addressCity}</p>
+        </address>
+        <p class="pt-1">
+          <a href={STORE_INFO.phoneHref} class="text-xs font-bold text-white hover:text-[#D4A843] transition-colors">
+            {STORE_INFO.phoneDisplay}
+          </a>
+        </p>
+      </div>
+
+      <!-- Sports Mall -->
+      <div class="lg:col-span-2 space-y-3">
+        <h3 class="font-sans text-[10px] font-bold tracking-[0.14em] uppercase text-white/45">
+          SPORTS MALL
+        </h3>
+        <ul class="space-y-2 text-xs text-white/75">
+          <li><a href="/about" class="hover:text-[#D4A843] transition-colors">About us</a></li>
+          <li><a href="/find-us" class="text-[#D4A843] hover:underline">Opening soon in Kottayam</a></li>
+          <li><a href="/" class="text-white/55 hover:text-white transition-colors">{STORE_INFO.domain}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-white/45">
+      <p>© 2026 Sports Mall</p>
+      <p>Browse the range online. Enquire directly with our team.</p>
+    </div>
+  </div>
+</footer>
