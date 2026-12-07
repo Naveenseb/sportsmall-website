@@ -16,7 +16,7 @@ export const STORE_INFO = {
   name: "Sports Mall",
   legalName: "Sports Mall Kottayam",
   tagline: "For Good, For Future",
-  status: "OPENING SOON IN KOTTAYAM",
+  status: "SPORTS MALL · KOTTAYAM",
   phoneDisplay: "+91 97780 12116",
   phoneE164: "+919778012116",
   phoneHref: "tel:+919778012116",
