@@ -10,12 +10,25 @@ const filterTabs = [
   { id: "footwear", label: "Footwear" },
   { id: "apparel", label: "Apparel & accessories" },
 ] as const;
+const productListSchema = {
+  "@type": "ItemList",
+  name: "Sports Mall Kottayam Sports Categories",
+  numberOfItems: SPORTS_CATEGORIES.length,
+  itemListElement: SPORTS_CATEGORIES.map((sport, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: sport.name,
+    description: sport.tagline,
+    url: `https://sportsmallktm.in/products/?sport=${sport.slug}`,
+  })),
+};
 ---
 
 <BaseLayout
-  title="Products & Sports Range | Sports Mall Kottayam"
-  description="Browse 15 sports categories at Sports Mall Kottayam: Cricket, Football, Badminton, Running & Athletics, Fitness & Gym, Sportswear & Accessories. Call +91 97780 12116 to enquire."
+  title="Sports Equipment & Gear in Kottayam | Sports Mall"
+  description="Explore 15 sports categories at Sports Mall Kottayam: Cricket, Football, Badminton, Running, Fitness & Sportswear. Call +91 97780 12116 for enquiries."
   activePath="/products"
+  extraSchemas={[productListSchema]}
 >
   <!-- 1. Page Header & Filter Tabs -->
   <section class="container-sm pt-10 pb-8">
@@ -211,7 +224,7 @@ const filterTabs = [
               <span aria-hidden="true">↗</span>
             </a>
             <a
-              href="/find-us"
+              href="/find-us/"
               class="inline-flex items-center gap-2 bg-[#D4A843] hover:bg-[#C29632] text-[#111111] text-xs font-semibold px-5 py-3 transition-colors"
             >
               <span>Find the store</span>

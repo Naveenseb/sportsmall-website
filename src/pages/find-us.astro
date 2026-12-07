@@ -7,13 +7,13 @@ const visitCards = [
   {
     number: "01",
     title: "LOOK FOR THE LANDMARK.",
-    body: "Find us at Thachethu Building, near Kottayam Public Library.",
+    body: "Find us at Thachethu Building, near Kottayam Public Library on Lal Bahadur Shastri Rd, Baker Hill.",
     footer: "KOTTAYAM, KERALA 686001",
   },
   {
     number: "02",
     title: "WE’RE OPENING SOON.",
-    body: "Call our team for the latest opening updates before planning your visit.",
+    body: "Call our team for the latest opening updates before planning your visit. Listed hours: Mon–Sat 9 AM–9 PM, Sun 11 AM–5 PM.",
     footer: STORE_INFO.phoneDisplay,
     href: STORE_INFO.phoneHref,
   },
@@ -25,12 +25,35 @@ const visitCards = [
     href: STORE_INFO.phoneHref,
   },
 ];
+
+const findUsFaqSchema = {
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Where is Sports Mall located in Kottayam?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Sports Mall is located at 13/1399A, Thachethu Building, Near Kottayam Public Library, Lal Bahadur Shastri Rd, Baker Hill, Kottayam, Kerala 686001.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How can I contact Sports Mall Kottayam for product or team enquiries?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "You can call Sports Mall directly at +91 97780 12116 for product availability, opening updates, and school, club, or academy orders.",
+      },
+    },
+  ],
+};
 ---
 
 <BaseLayout
-  title="Find Us in Kottayam | Sports Mall"
-  description="Visit Sports Mall at 13/1399A, Thachethu Building, Near Kottayam Public Library, Kottayam, Kerala 686001. Call +91 97780 12116 for enquiries."
+  title="Sports Mall Kottayam Location & Directions | Find Us"
+  description="Visit Sports Mall at 13/1399A, Thachethu Building, Near Kottayam Public Library, Baker Hill, Kottayam 686001. Open Google Maps directions or call +91 97780 12116."
   activePath="/find-us"
+  extraSchemas={[findUsFaqSchema]}
 >
   <!-- 1. Hero Header -->
   <section class="container-sm pt-10 pb-10 border-b border-[#E2E0D8]">
@@ -61,7 +84,7 @@ const visitCards = [
   </section>
 
   <!-- 2. Address + Kottayam Location Card -->
-  <section class="container-sm py-12 lg:py-16">
+  <section class="container-sm pt-12 pb-10 lg:pt-16 lg:pb-12">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <!-- Left Address Details -->
       <div class="lg:col-span-5">
@@ -80,6 +103,7 @@ const visitCards = [
           <address class="not-italic text-xs sm:text-sm text-[#64625C] space-y-1 leading-relaxed">
             <p>{STORE_INFO.addressLine1}</p>
             <p>{STORE_INFO.addressLine2}</p>
+            <p>{STORE_INFO.addressArea}</p>
             <p>{STORE_INFO.addressCity}</p>
           </address>
         </div>
@@ -147,7 +171,7 @@ const visitCards = [
             {STORE_INFO.addressLine2}
           </p>
           <p class="text-xs text-white/55 mt-1">
-            {STORE_INFO.addressLine1}
+            {STORE_INFO.addressLine1} · {STORE_INFO.addressArea}
           </p>
         </div>
 
@@ -164,7 +188,43 @@ const visitCards = [
     </div>
   </section>
 
-  <!-- 3. Plan Your Visit -->
+  <!-- 3. Interactive Google Map Embed -->
+  <section class="container-sm pb-14 lg:pb-16" aria-labelledby="store-map-heading">
+    <div class="border border-[#E2E0D8] bg-[#FAF9F5]">
+      <div class="bg-[#111111] text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#D4A843]">
+            GOOGLE MAPS · BAKER HILL, KOTTAYAM
+          </p>
+          <h2 id="store-map-heading" class="font-display font-bold text-2xl uppercase tracking-tight text-white">
+            SPORTS MALL ON THE MAP
+          </h2>
+        </div>
+        <a
+          href={STORE_INFO.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-xs font-bold text-[#D4A843] hover:underline shrink-0"
+        >
+          <span>View larger map &amp; directions</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="relative w-full h-[360px] sm:h-[420px] bg-[#E8E6E1]">
+        <iframe
+          title="Sports Mall Kottayam location on Google Maps"
+          src={STORE_INFO.mapsEmbedUrl}
+          class="w-full h-full border-0"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Plan Your Visit -->
   <section class="bg-[#F1F0EA] py-14 lg:py-16 border-t border-[#E2E0D8]">
     <div class="container-sm">
       <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#64625C] mb-1.5">
@@ -206,7 +266,7 @@ const visitCards = [
     </div>
   </section>
 
-  <!-- 4. Gold CTA Banner (Find Us variation) -->
+  <!-- 5. Gold CTA Banner (Find Us variation) -->
   <CtaBanner
     eyebrow="FOR PLAYERS, SCHOOLS, CLUBS & ACADEMIES"
     heading="LET’S TALK ABOUT YOUR NEXT GAME."
@@ -214,6 +274,6 @@ const visitCards = [
     primaryLabel="Call Sports Mall"
     primaryHref={STORE_INFO.phoneHref}
     secondaryLabel="Browse the range"
-    secondaryHref="/products"
+    secondaryHref="/products/"
   />
 </BaseLayout>

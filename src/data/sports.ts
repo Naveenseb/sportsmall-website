@@ -14,16 +14,31 @@ export interface SportCategory {
 
 export const STORE_INFO = {
   name: "Sports Mall",
+  legalName: "Sports Mall Kottayam",
   tagline: "For Good, For Future",
   status: "OPENING SOON IN KOTTAYAM",
   phoneDisplay: "+91 97780 12116",
+  phoneE164: "+919778012116",
   phoneHref: "tel:+919778012116",
   domain: "sportsmallktm.in",
+  siteUrl: "https://sportsmallktm.in",
   addressLine1: "13/1399A, Thachethu Building",
   addressLine2: "Near Kottayam Public Library",
+  addressArea: "Lal Bahadur Shastri Rd, Baker Hill",
   addressCity: "Kottayam, Kerala 686001",
+  geo: {
+    latitude: 9.5920896,
+    longitude: 76.5253165,
+  },
+  mapsShareUrl: "https://share.google/TgLFAyaJHI45yNttz",
   mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=13%2F1399A+Thachethu+Building+Near+Kottayam+Public+Library+Kottayam+Kerala+686001",
+    "https://www.google.com/maps/place/SPORTS+MALL/@9.5920896,76.5253165,17z/data=!3m1!4b1!4m6!3m5!1s0x3b062ba456d1c84b:0x1726fc7225a23145!8m2!3d9.5920896!4d76.5253165!16s%2Fg%2F11zyj7p6y_",
+  mapsEmbedUrl:
+    "https://maps.google.com/maps?q=9.5920896,76.5253165+(SPORTS+MALL,+Kottayam)&ll=9.5920896,76.5253165&z=17&output=embed",
+  hours: [
+    { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "21:00", label: "Mon–Sat: 9:00 AM – 9:00 PM" },
+    { days: ["Sunday"], opens: "11:00", closes: "17:00", label: "Sun: 11:00 AM – 5:00 PM" },
+  ],
 } as const;
 
 export const SPORTS_CATEGORIES: SportCategory[] = [

@@ -1,0 +1,16 @@
+{
+  "name": "Sports Mall Kottayam",
+  "short_name": "Sports Mall",
+  "description": "Equipment, footwear and apparel across 15 sports categories in Kottayam, Kerala.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#D4A843",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

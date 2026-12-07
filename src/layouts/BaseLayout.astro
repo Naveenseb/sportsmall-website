@@ -4,48 +4,142 @@ import Footer from "../components/Footer.astro";
 import { STORE_INFO } from "../data/sports";
 import "../styles/global.css";
 
+interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
 interface Props {
   title: string;
   description: string;
   activePath: "/" | "/products" | "/about" | "/find-us";
+  breadcrumbs?: BreadcrumbItem[];
+  extraSchemas?: Record<string, unknown>[];
 }
 
-const { title, description, activePath } = Astro.props;
-const canonicalUrl = new URL(activePath, Astro.site || "https://sportsmallktm.in").toString();
+const { title, description, activePath, breadcrumbs, extraSchemas = [] } = Astro.props;
 
-const jsonLd = {
+const siteBase = (Astro.site?.toString() || STORE_INFO.siteUrl).replace(/\/$/, "");
+const normalizedPath = activePath === "/" ? "/" : `${activePath.replace(/\/$/, "")}/`;
+const canonicalUrl = `${siteBase}${normalizedPath}`;
+const ogImageUrl = `${siteBase}/images/og-cover.png`;
+
+const defaultBreadcrumbs: BreadcrumbItem[] =
+  activePath === "/"
+    ? [{ name: "Home", path: "/" }]
+    : [
+        { name: "Home", path: "/" },
+        {
+          name:
+            activePath === "/products"
+              ? "Products"
+              : activePath === "/about"
+                ? "About Us"
+                : "Find Us",
+          path: normalizedPath,
+        },
+      ];
+
+const crumbList = breadcrumbs ?? defaultBreadcrumbs;
+
+const graphSchema = {
   "@context": "https://schema.org",
-  "@type": "SportingGoodsStore",
-  name: STORE_INFO.name,
-  slogan: STORE_INFO.tagline,
-  url: "https://sportsmallktm.in",
-  telephone: STORE_INFO.phoneDisplay,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: `${STORE_INFO.addressLine1}, ${STORE_INFO.addressLine2}`,
-    addressLocality: "Kottayam",
-    addressRegion: "Kerala",
-    postalCode: "686001",
-    addressCountry: "IN",
-  },
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteBase}/#website`,
+      name: STORE_INFO.legalName,
+      url: `${siteBase}/`,
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "SportingGoodsStore",
+      "@id": `${siteBase}/#store`,
+      name: STORE_INFO.name,
+      alternateName: STORE_INFO.legalName,
+      slogan: STORE_INFO.tagline,
+      description:
+        "Sports Mall in Kottayam offering equipment, footwear and apparel across 15 sports categories for beginners, pros, schools, clubs and academies.",
+      url: `${siteBase}/`,
+      telephone: STORE_INFO.phoneE164,
+      priceRange: "₹₹",
+      logo: `${siteBase}/favicon.png`,
+      image: [ogImageUrl, `${siteBase}/images/hero-runner.jpg`],
+      hasMap: STORE_INFO.mapsShareUrl,
+      sameAs: [STORE_INFO.mapsShareUrl],
+      areaServed: {
+        "@type": "City",
+        name: "Kottayam",
+      },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: `${STORE_INFO.addressLine1}, ${STORE_INFO.addressLine2}, ${STORE_INFO.addressArea}`,
+        addressLocality: "Kottayam",
+        addressRegion: "Kerala",
+        postalCode: "686001",
+        addressCountry: "IN",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: STORE_INFO.geo.latitude,
+        longitude: STORE_INFO.geo.longitude,
+      },
+      openingHoursSpecification: STORE_INFO.hours.map((slot) => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: slot.days,
+        opens: slot.opens,
+        closes: slot.closes,
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      itemListElement: crumbList.map((item, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: item.name,
+        item: `${siteBase}${item.path === "/" ? "/" : `${item.path.replace(/\/$/, "")}/`}`,
+      })),
+    },
+    ...extraSchemas,
+  ],
 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#111111" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
+    <!-- Open Graph -->
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Sports Mall Kottayam" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1640" />
+    <meta property="og:image:height" content="856" />
+    <meta property="og:image:alt" content="Sports Mall Kottayam — For Good, For Future" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -54,7 +148,7 @@ const jsonLd = {
       rel="stylesheet"
     />
 
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(graphSchema)} />
   </head>
   <body class="min-h-screen flex flex-col bg-[#FAF9F5] text-[#141414]">
     <Header activePath={activePath} />
