@@ -7,8 +7,9 @@ export default defineConfig({
   trailingSlash: "always",
   integrations: [
     sitemap({
+      filter: (page) => !page.endsWith("/404/") && !page.endsWith("/404.html"),
       changefreq: "weekly",
-      lastmod: new Date("2026-12-07"),
+      lastmod: new Date("2026-12-08"),
       serialize(item) {
         if (item.url === "https://sportsmallktm.in/") {
           item.priority = 1.0;
@@ -17,6 +18,8 @@ export default defineConfig({
           item.url === "https://sportsmallktm.in/find-us/"
         ) {
           item.priority = 0.9;
+        } else if (item.url.startsWith("https://sportsmallktm.in/products/")) {
+          item.priority = 0.85;
         } else {
           item.priority = 0.8;
         }

@@ -1,0 +1,228 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import FeatureStrip from "../../components/FeatureStrip.astro";
+import CtaBanner from "../../components/CtaBanner.astro";
+import {
+  SPORTS_CATEGORIES,
+  STORE_INFO,
+  getSportWhatsAppUrl,
+  type SportCategory,
+} from "../../data/sports";
+
+export function getStaticPaths() {
+  return SPORTS_CATEGORIES.map((sport) => ({
+    params: { sport: sport.slug },
+    props: { sport },
+  }));
+}
+
+interface Props {
+  sport: SportCategory;
+}
+
+const { sport } = Astro.props;
+const sportWhatsApp = getSportWhatsAppUrl(sport.name);
+const relatedSports = SPORTS_CATEGORIES.filter((item) => item.slug !== sport.slug).slice(0, 4);
+
+const sportSchemas = [
+  {
+    "@type": "CollectionPage",
+    name: `${sport.name} Gear in Kottayam — ${STORE_INFO.name}`,
+    description: sport.seoDescription,
+    url: `${STORE_INFO.siteUrl}/products/${sport.slug}/`,
+    about: {
+      "@type": "Thing",
+      name: sport.name,
+    },
+  },
+  {
+    "@type": "FAQPage",
+    mainEntity: sport.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={sport.seoTitle}
+  description={sport.seoDescription}
+  activePath="/products"
+  canonicalOverride={`/products/${sport.slug}/`}
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products/" },
+    { name: sport.name, path: `/products/${sport.slug}/` },
+  ]}
+  extraSchemas={sportSchemas}
+>
+  <!-- 1. Sport Hero -->
+  <section class="container-sm pt-10 pb-12 lg:pb-16">
+    <nav class="text-xs font-semibold tracking-[0.08em] uppercase text-[#4E4C47] mb-5" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-[#141414]">HOME</a>
+      <span class="mx-1.5">/</span>
+      <a href="/products/" class="hover:text-[#141414]">PRODUCTS</a>
+      <span class="mx-1.5">/</span>
+      <span class="text-[#141414]">{sport.name.toUpperCase()}</span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-6">
+        <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#4E4C47] mb-2">
+          CATEGORY {sport.number} · KOTTAYAM
+        </p>
+        <h1 class="font-display font-bold text-6xl sm:text-7xl uppercase tracking-tight leading-[0.9] text-[#141414]">
+          {sport.name.toUpperCase()}.
+        </h1>
+        <p class="mt-4 text-base text-[#141414] font-medium leading-relaxed">
+          {sport.intro}
+        </p>
+        <p class="mt-3 text-sm text-[#4E4C47] leading-relaxed">
+          {sport.audienceNote}
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          {sport.groups.map((grp) => (
+            <span class="bg-[#F1F0EA] border border-[#DDDAD0] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#141414]">
+              {grp === "apparel" ? "Apparel & accessories" : grp}
+            </span>
+          ))}
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href={sportWhatsApp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-[#D4A843] hover:bg-[#C29632] text-[#111111] text-xs font-bold px-5 py-3.5 transition-colors"
+          >
+            <span>WhatsApp about {sport.name}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href={STORE_INFO.phoneHref}
+            class="inline-flex items-center gap-2 bg-[#111111] hover:bg-[#262626] text-white text-xs font-bold px-5 py-3.5 transition-colors"
+          >
+            <span>Call {STORE_INFO.phoneDisplay}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="/find-us/"
+            class="inline-flex items-center gap-2 border border-[#141414]/25 hover:border-[#141414] text-[#141414] text-xs font-bold px-5 py-3.5 transition-colors"
+          >
+            <span>Visit store</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 overflow-hidden bg-[#E8E6E1] border border-[#DDDAD0]">
+        <img
+          src={sport.image}
+          alt={`${sport.name} equipment, footwear and apparel at Sports Mall Kottayam`}
+          width={sport.imageWidth}
+          height={sport.imageHeight}
+          loading="eager"
+          decoding="sync"
+          class="w-full h-auto object-cover"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. What You'll Find In-Store -->
+  <section class="bg-[#F1F0EA] border-y border-[#DDDAD0] py-12 lg:py-16">
+    <div class="container-sm grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <div class="lg:col-span-5">
+        <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#4E4C47] mb-2">
+          IN STORE IN KOTTAYAM
+        </p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight leading-[0.94] text-[#141414]">
+          WHAT WE STOCK FOR {sport.name.toUpperCase()}.
+        </h2>
+        <p class="mt-3 text-sm text-[#4E4C47] leading-relaxed">
+          Visit us near Kottayam Public Library or message our team on WhatsApp to confirm specific brands, sizes, and team pricing.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {sport.highlights.map((item, idx) => (
+          <div class="bg-[#FAF9F5] border border-[#DDDAD0] p-5">
+            <p class="text-xs font-bold text-[#9E761F] mb-2">0{idx + 1}</p>
+            <p class="text-sm font-medium text-[#141414] leading-relaxed">{item}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Sport FAQs -->
+  <section class="container-sm py-12 lg:py-16">
+    <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#4E4C47] mb-2">
+      COMMON QUESTIONS
+    </p>
+    <h2 class="font-display font-bold text-4xl uppercase tracking-tight leading-[0.95] text-[#141414] mb-7">
+      {sport.name.toUpperCase()} BUYING &amp; STORE FAQ.
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {sport.faqs.map((faq) => (
+        <div class="bg-[#F1F0EA] border border-[#DDDAD0] p-6">
+          <h3 class="font-sans font-bold text-base text-[#141414]">{faq.question}</h3>
+          <p class="mt-2.5 text-sm text-[#4E4C47] leading-relaxed">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. Other Sports Categories -->
+  <section class="container-sm pb-14 lg:pb-16">
+    <div class="flex items-end justify-between gap-4 mb-6">
+      <div>
+        <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#4E4C47] mb-1">
+          MORE AT SPORTS MALL
+        </p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight text-[#141414]">
+          EXPLORE OTHER SPORTS.
+        </h2>
+      </div>
+      <a href="/products/" class="text-xs font-bold text-[#141414] hover:text-[#9E761F] transition-colors">
+        All 15 categories ↗
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {relatedSports.map((rel) => (
+        <a href={`/products/${rel.slug}/`} class="group block">
+          <div class="aspect-[4/3.6] overflow-hidden bg-[#E8E6E1]">
+            <img
+              src={rel.image}
+              alt={`${rel.name} gear`}
+              width={rel.imageWidth}
+              height={rel.imageHeight}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+          <h3 class="mt-3 font-sans font-bold text-sm text-[#141414] group-hover:text-[#9E761F] transition-colors">
+            {rel.name}
+          </h3>
+          <p class="text-xs text-[#4E4C47] mt-0.5">{rel.tagline}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <FeatureStrip />
+  <CtaBanner
+    heading={`ENQUIRE ABOUT ${sport.name.toUpperCase()}.`}
+    subcopy="Call or WhatsApp our Kottayam store team for brands, sizing, and school or club orders."
+    whatsappHref={sportWhatsApp}
+  />
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { STORE_INFO } from "../data/sports";
+---
+
+<BaseLayout
+  title="Page Not Found | Sports Mall Kottayam"
+  description="The page you are looking for could not be found. Explore Sports Mall Kottayam’s 15 sports categories or contact our store team."
+  activePath="/404"
+  noindex={true}
+>
+  <section class="container-sm py-20 lg:py-28">
+    <div class="max-w-xl">
+      <p class="text-xs font-bold tracking-[0.14em] uppercase text-[#9E761F] mb-3">
+        ERROR 404 · SPORTS MALL KOTTAYAM
+      </p>
+      <h1 class="font-display font-bold text-6xl sm:text-7xl uppercase tracking-tight leading-[0.9] text-[#141414]">
+        PAGE NOT FOUND.
+      </h1>
+      <p class="mt-5 text-sm sm:text-base text-[#4E4C47] leading-relaxed">
+        The link you followed may have moved or no longer exists. Explore our 15 sports categories or get in touch directly with our Kottayam store team.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 bg-[#111111] hover:bg-[#262626] text-white text-xs font-bold px-5 py-3.5 transition-colors"
+        >
+          <span>Back to Home</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href="/products/"
+          class="inline-flex items-center gap-2 bg-[#D4A843] hover:bg-[#C29632] text-[#111111] text-xs font-bold px-5 py-3.5 transition-colors"
+        >
+          <span>Browse all 15 sports</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={STORE_INFO.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 border border-[#141414]/25 hover:border-[#141414] text-[#141414] text-xs font-bold px-5 py-3.5 transition-colors"
+        >
+          <span>WhatsApp us</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

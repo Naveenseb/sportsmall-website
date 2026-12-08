@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FeatureStrip from "../components/FeatureStrip.astro";
 import CtaBanner from "../components/CtaBanner.astro";
-import { SPORTS_CATEGORIES, STORE_INFO } from "../data/sports";
+import { SPORTS_CATEGORIES, STORE_INFO, getSportWhatsAppUrl } from "../data/sports";
 
 const filterTabs = [
   { id: "all", label: "All sports" },
@@ -10,6 +10,7 @@ const filterTabs = [
   { id: "footwear", label: "Footwear" },
   { id: "apparel", label: "Apparel & accessories" },
 ] as const;
+
 const productListSchema = {
   "@type": "ItemList",
   name: "Sports Mall Kottayam Sports Categories",
@@ -19,20 +20,20 @@ const productListSchema = {
     position: index + 1,
     name: sport.name,
     description: sport.tagline,
-    url: `https://sportsmallktm.in/products/?sport=${sport.slug}`,
+    url: `https://sportsmallktm.in/products/${sport.slug}/`,
   })),
 };
 ---
 
 <BaseLayout
   title="Sports Equipment & Gear in Kottayam | Sports Mall"
-  description="Explore 15 sports categories at Sports Mall Kottayam: Cricket, Football, Badminton, Running, Fitness & Sportswear. Call +91 97780 12116 for enquiries."
+  description="Explore all 15 sports categories at Sports Mall Kottayam: Cricket, Football, Badminton, Tennis, Running, Fitness, Swimming, Cycling & Sportswear. Call or WhatsApp +91 97780 12116."
   activePath="/products"
   extraSchemas={[productListSchema]}
 >
   <!-- 1. Page Header & Filter Tabs -->
   <section class="container-sm pt-10 pb-8">
-    <p class="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#64625C] mb-4">
+    <p class="text-xs font-semibold tracking-[0.08em] uppercase text-[#4E4C47] mb-4">
       <a href="/" class="hover:text-[#141414]">HOME</a>
       <span class="mx-1.5">/</span>
       <span class="text-[#141414]">PRODUCTS</span>
@@ -46,11 +47,11 @@ const productListSchema = {
 
       <div class="max-w-sm lg:pb-1">
         <p class="text-sm font-bold text-[#141414]">Browse online. Enquire directly.</p>
-        <p class="mt-1.5 text-xs text-[#64625C] leading-relaxed">
-          Explore the Sports Mall range. For product details, team requirements and availability, call our Kottayam team.
+        <p class="mt-1.5 text-xs text-[#4E4C47] leading-relaxed">
+          Explore all 15 sports categories stocked at Sports Mall Kottayam. Tap any sport for full range details or message our team on WhatsApp.
         </p>
-        <p class="mt-3 text-[10px] font-semibold tracking-[0.12em] uppercase text-[#64625C]/80">
-          IN-STORE ENQUIRIES · NO ONLINE CHECKOUT
+        <p class="mt-3 text-xs font-semibold tracking-[0.08em] uppercase text-[#4E4C47]">
+          IN-STORE &amp; WHATSAPP ENQUIRIES
         </p>
       </div>
     </div>
@@ -71,32 +72,65 @@ const productListSchema = {
   </section>
 
   <!-- 2. Sub-bar: Explore The Range -->
-  <section class="border-y border-[#E2E0D8]">
+  <section class="border-y border-[#DDDAD0]">
     <div class="container-sm py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
       <div class="flex items-baseline gap-4">
         <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight text-[#141414]">
           EXPLORE THE RANGE
         </h2>
-        <span id="range-count-label" class="text-xs text-[#64625C]">
+        <span id="range-count-label" class="text-xs font-medium text-[#4E4C47]">
           15 sports categories
         </span>
       </div>
-      <p class="text-xs text-[#64625C]">
+      <p class="text-xs text-[#4E4C47]">
         Questions?
-        <a href={STORE_INFO.phoneHref} class="font-bold text-[#141414] hover:text-[#B58A28] ml-1">
+        <a href={STORE_INFO.phoneHref} class="font-bold text-[#141414] hover:text-[#9E761F] ml-1">
           {STORE_INFO.phoneDisplay}
+        </a>
+        <span class="mx-1.5">·</span>
+        <a
+          href={STORE_INFO.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-bold text-[#141414] hover:text-[#9E761F]"
+        >
+          WhatsApp ↗
         </a>
       </p>
     </div>
   </section>
 
-  <!-- 3. Sidebar + Cards Workspace -->
-  <section class="container-sm py-10 lg:py-12">
+  <!-- 3. Mobile Compact Horizontal Sport Selector (Visible < lg so cards are right below!) -->
+  <div class="lg:hidden sticky top-[97px] z-30 bg-[#FAF9F5]/95 backdrop-blur border-b border-[#DDDAD0]">
+    <div class="container-sm py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <button
+        type="button"
+        data-sport-filter="all"
+        data-active="true"
+        class="shrink-0 px-3.5 py-1.5 text-xs font-semibold bg-[#F1F0EA] text-[#141414] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843]"
+      >
+        All (15)
+      </button>
+      {SPORTS_CATEGORIES.map((sport) => (
+        <button
+          type="button"
+          data-sport-filter={sport.slug}
+          data-active="false"
+          class="shrink-0 px-3.5 py-1.5 text-xs font-semibold bg-[#F1F0EA] text-[#141414] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843]"
+        >
+          {sport.name}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- 4. Sidebar + Cards Workspace -->
+  <section id="category-grid-anchor" class="container-sm py-10 lg:py-12 scroll-mt-32">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-      <!-- Left Sidebar -->
-      <aside class="lg:col-span-3 space-y-6">
+      <!-- Desktop Left Sidebar -->
+      <aside class="hidden lg:block lg:col-span-3 space-y-6">
         <div>
-          <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#64625C] mb-3">
+          <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#4E4C47] mb-3">
             BROWSE BY SPORT
           </p>
           <ul class="space-y-0.5" id="sport-sidebar-list">
@@ -105,7 +139,7 @@ const productListSchema = {
                 type="button"
                 data-sport-filter="all"
                 data-active="true"
-                class="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-[#64625C] hover:text-[#141414] hover:bg-[#F1F0EA] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843] data-[active=true]:font-semibold data-[active=true]:hover:bg-[#111111] data-[active=true]:hover:text-[#D4A843] transition-colors cursor-pointer text-left"
+                class="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-[#4E4C47] hover:text-[#141414] hover:bg-[#F1F0EA] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843] data-[active=true]:font-semibold data-[active=true]:hover:bg-[#111111] data-[active=true]:hover:text-[#D4A843] transition-colors cursor-pointer text-left"
               >
                 <span>All sports</span>
                 <span>15</span>
@@ -117,10 +151,10 @@ const productListSchema = {
                   type="button"
                   data-sport-filter={sport.slug}
                   data-active="false"
-                  class="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-[#64625C] hover:text-[#141414] hover:bg-[#F1F0EA] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843] data-[active=true]:font-semibold data-[active=true]:hover:bg-[#111111] data-[active=true]:hover:text-[#D4A843] transition-colors cursor-pointer text-left"
+                  class="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-[#4E4C47] hover:text-[#141414] hover:bg-[#F1F0EA] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843] data-[active=true]:font-semibold data-[active=true]:hover:bg-[#111111] data-[active=true]:hover:text-[#D4A843] transition-colors cursor-pointer text-left"
                 >
                   <span>{sport.name}</span>
-                  <span class="text-[10px] opacity-60 tabular-nums">{sport.number}</span>
+                  <span class="text-xs opacity-70 tabular-nums">{sport.number}</span>
                 </button>
               </li>
             ))}
@@ -128,23 +162,34 @@ const productListSchema = {
         </div>
 
         <!-- Sidebar Enquiry Card -->
-        <div class="bg-[#ECEAE3] p-5 space-y-2.5">
+        <div class="bg-[#ECEAE3] p-5 space-y-3">
           <h3 class="font-display font-bold text-lg uppercase leading-tight text-[#141414]">
             LOOKING FOR SOMETHING SPECIFIC?
           </h3>
-          <p class="text-xs text-[#64625C] leading-relaxed">
-            Call us about a product or team requirement.
+          <p class="text-xs text-[#4E4C47] leading-relaxed">
+            Call or WhatsApp us about a product, size, or team order.
           </p>
-          <a
-            href={STORE_INFO.phoneHref}
-            class="inline-block pt-1 text-xs font-bold text-[#141414] hover:text-[#B58A28] transition-colors"
-          >
-            {STORE_INFO.phoneDisplay}
-          </a>
+          <div class="flex flex-col gap-2 pt-1">
+            <a
+              href={STORE_INFO.phoneHref}
+              class="text-xs font-bold text-[#141414] hover:text-[#9E761F] transition-colors"
+            >
+              Call: {STORE_INFO.phoneDisplay}
+            </a>
+            <a
+              href={STORE_INFO.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 bg-[#111111] text-white text-xs font-bold px-3.5 py-2.5 hover:bg-[#262626] transition-colors"
+            >
+              <span>WhatsApp Enquiry</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </aside>
 
-      <!-- Main Product / Category Grid -->
+      <!-- Main Product / Category Grid (All 15 Sports Visible by Default) -->
       <div class="lg:col-span-9">
         <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8">
           {SPORTS_CATEGORIES.map((sport) => (
@@ -152,80 +197,80 @@ const productListSchema = {
               data-sport-card
               data-slug={sport.slug}
               data-groups={sport.groups.join(",")}
-              data-featured-default={sport.featuredOnProducts ? "true" : "false"}
-              class:list={[
-                "group flex flex-col",
-                !sport.featuredOnProducts && "hidden",
-              ]}
+              class="group flex flex-col"
             >
-              {sport.image ? (
-                <div class="aspect-[4/3.6] overflow-hidden bg-[#E8E6E1]">
-                  <img
-                    src={sport.image}
-                    alt={`${sport.name} equipment and apparel`}
-                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    loading="lazy"
-                  />
-                </div>
-              ) : (
-                <div class="aspect-[4/3.6] bg-[#141414] text-white p-6 flex flex-col justify-between relative overflow-hidden">
-                  <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#D4A843]">
-                      CATEGORY {sport.number}
-                    </span>
-                    <img src="/images/sm-mark.png" alt="" class="h-4 w-auto opacity-80" />
-                  </div>
-                  <div>
-                    <p class="font-display font-bold text-3xl uppercase tracking-tight leading-none">
-                      {sport.name}
-                    </p>
-                    <div class="mt-3 flex flex-wrap gap-1.5">
-                      {sport.groups.map((grp) => (
-                        <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-white/10 text-white/80">
-                          {grp}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
+              <a href={`/products/${sport.slug}/`} class="block aspect-[4/3.6] overflow-hidden bg-[#E8E6E1]">
+                <img
+                  src={sport.image}
+                  alt={`${sport.name} equipment and apparel at Sports Mall Kottayam`}
+                  width={sport.imageWidth}
+                  height={sport.imageHeight}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </a>
 
-              <h3 class="mt-3 font-sans font-bold text-base text-[#141414]">
-                {sport.name}
-              </h3>
-              <p class="text-xs text-[#64625C] mt-0.5 flex-1">
+              <div class="mt-3 flex items-baseline justify-between gap-2">
+                <a href={`/products/${sport.slug}/`} class="font-sans font-bold text-base text-[#141414] hover:text-[#9E761F] transition-colors">
+                  {sport.name}
+                </a>
+                <span class="text-xs font-medium text-[#4E4C47] tabular-nums">{sport.number}</span>
+              </div>
+              <p class="text-xs text-[#4E4C47] mt-0.5 flex-1">
                 {sport.tagline}
               </p>
-              <a
-                href={STORE_INFO.phoneHref}
-                class="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-[#141414] hover:text-[#B58A28] transition-colors"
-              >
-                <span>Call to enquire</span>
-                <span aria-hidden="true">↗</span>
-              </a>
+
+              <div class="mt-3 flex flex-wrap items-center gap-4">
+                <a
+                  href={`/products/${sport.slug}/`}
+                  class="inline-flex items-center gap-1 text-xs font-bold text-[#141414] hover:text-[#9E761F] transition-colors"
+                >
+                  <span>View range</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href={getSportWhatsAppUrl(sport.name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-semibold text-[#4E4C47] hover:text-[#141414] transition-colors"
+                >
+                  <span>WhatsApp</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </article>
           ))}
         </div>
 
-        <!-- Preview Disclaimer Card -->
-        <div class="mt-10 bg-[#F1F0EA] p-6 sm:p-8 space-y-4">
-          <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#141414]">
-            A PREVIEW OF WHAT’S TO COME
+        <!-- Store Assistance Card -->
+        <div class="mt-10 bg-[#F1F0EA] border border-[#DDDAD0] p-6 sm:p-8 space-y-4">
+          <p class="text-xs font-bold tracking-[0.1em] uppercase text-[#141414]">
+            LOOKING FOR A SPECIFIC BRAND OR SIZE?
           </p>
-          <p class="text-xs text-[#64625C] leading-relaxed">
-            Images are illustrative, not a confirmed product inventory. Call us for specific products, brands and availability.
+          <p class="text-xs text-[#4E4C47] leading-relaxed max-w-2xl">
+            Speak directly with our Kottayam store team for brand availability, sizing guidance, and bulk quotes for schools, colleges, clubs, and academies.
           </p>
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a
-              href={STORE_INFO.phoneHref}
-              class="inline-flex items-center gap-2 bg-[#111111] hover:bg-[#262626] text-white text-xs font-semibold px-5 py-3 transition-colors"
+              href={STORE_INFO.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-[#D4A843] hover:bg-[#C29632] text-[#111111] text-xs font-bold px-5 py-3 transition-colors"
             >
-              <span>Call Sports Mall</span>
+              <span>WhatsApp Sports Mall</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={STORE_INFO.phoneHref}
+              class="inline-flex items-center gap-2 bg-[#111111] hover:bg-[#262626] text-white text-xs font-bold px-5 py-3 transition-colors"
+            >
+              <span>Call {STORE_INFO.phoneDisplay}</span>
               <span aria-hidden="true">↗</span>
             </a>
             <a
               href="/find-us/"
-              class="inline-flex items-center gap-2 bg-[#D4A843] hover:bg-[#C29632] text-[#111111] text-xs font-semibold px-5 py-3 transition-colors"
+              class="inline-flex items-center gap-2 border border-[#141414]/25 hover:border-[#141414] text-[#141414] text-xs font-bold px-5 py-3 transition-colors"
             >
               <span>Find the store</span>
               <span aria-hidden="true">↗</span>
@@ -236,10 +281,10 @@ const productListSchema = {
     </div>
   </section>
 
-  <!-- 4. Feature Strip -->
+  <!-- 5. Feature Strip -->
   <FeatureStrip />
 
-  <!-- 5. Gold CTA Banner -->
+  <!-- 6. Gold CTA Banner -->
   <CtaBanner />
 </BaseLayout>
 
@@ -248,39 +293,34 @@ const productListSchema = {
   const sportButtons = document.querySelectorAll<HTMLButtonElement>("[data-sport-filter]");
   const cards = document.querySelectorAll<HTMLElement>("[data-sport-card]");
   const countLabel = document.getElementById("range-count-label");
+  const gridAnchor = document.getElementById("category-grid-anchor");
 
   let activeGroup = "all";
   let activeSport = "all";
 
-  function applyFilters() {
+  function applyFilters(scrollOnMobile = false) {
     let visibleCount = 0;
 
     cards.forEach((card) => {
       const slug = card.dataset.slug || "";
       const groups = (card.dataset.groups || "").split(",");
-      const isDefaultFeatured = card.dataset.featuredDefault === "true";
 
-      let show = false;
+      let show = true;
       if (activeSport !== "all") {
         show = slug === activeSport;
       } else if (activeGroup !== "all") {
         show = groups.includes(activeGroup);
-      } else {
-        // Default "All sports" shows the 6 illustrated preview categories matching the design
-        show = isDefaultFeatured;
       }
 
       card.classList.toggle("hidden", !show);
       if (show) visibleCount++;
     });
 
-    // Update top tabs styling
     groupButtons.forEach((btn) => {
       const isActive = btn.dataset.groupTab === activeGroup && activeSport === "all";
       btn.dataset.active = isActive ? "true" : "false";
     });
 
-    // Update sidebar styling
     sportButtons.forEach((btn) => {
       const isActive = btn.dataset.sportFilter === activeSport;
       btn.dataset.active = isActive ? "true" : "false";
@@ -291,13 +331,17 @@ const productListSchema = {
         const selectedBtn = Array.from(sportButtons).find(
           (b) => b.dataset.sportFilter === activeSport
         );
-        const name = selectedBtn?.querySelector("span")?.textContent || "Selected sport";
-        countLabel.textContent = `${name} · Enquiry available`;
+        const name = selectedBtn?.querySelector("span")?.textContent || selectedBtn?.textContent?.trim() || "Selected sport";
+        countLabel.textContent = `${name} · Store & WhatsApp enquiry`;
       } else if (activeGroup !== "all") {
         countLabel.textContent = `${visibleCount} matching sports categories`;
       } else {
         countLabel.textContent = "15 sports categories";
       }
+    }
+
+    if (scrollOnMobile && window.innerWidth < 1024 && gridAnchor) {
+      gridAnchor.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
@@ -305,7 +349,7 @@ const productListSchema = {
     btn.addEventListener("click", () => {
       activeGroup = btn.dataset.groupTab || "all";
       activeSport = "all";
-      applyFilters();
+      applyFilters(true);
     });
   });
 
@@ -315,18 +359,17 @@ const productListSchema = {
       if (activeSport !== "all") {
         activeGroup = "all";
       }
-      applyFilters();
+      applyFilters(true);
     });
   });
 
-  // Read optional ?sport=slug on initial load
   const params = new URLSearchParams(window.location.search);
   const initialSport = params.get("sport");
   if (initialSport) {
     const exists = Array.from(sportButtons).some((b) => b.dataset.sportFilter === initialSport);
     if (exists) {
       activeSport = initialSport;
-      applyFilters();
+      applyFilters(false);
     }
   }
 </script>

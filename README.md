@@ -1,17 +1,24 @@
 # Sports Mall Kottayam Website
 
-Official website for **Sports Mall** (`sportsmallktm.in`) — opening soon near Kottayam Public Library, Kerala.
+Official website for **Sports Mall** (`sportsmallktm.in`) — near Kottayam Public Library, Baker Hill, Kottayam, Kerala.
 
 ## Tech Stack
 - **Astro 5** (Static Multi-Page Build)
 - **Tailwind CSS v4**
-- **@astrojs/sitemap** & JSON-LD `SportingGoodsStore` structured data
+- **Self-hosted `@fontsource/barlow-condensed` & `@fontsource/inter`** (no render-blocking font requests)
+- **Optimized WebP & SVG images** with explicit dimensions
+- **`@astrojs/sitemap`** & JSON-LD (`WebSite`, `SportingGoodsStore`, `BreadcrumbList`, `ItemList`, `CollectionPage`, `FAQPage`)
 
 ## Pages
 - `/` — Landing page (`Home`)
-- `/products` — Interactive 15 sports categories & product group filters
-- `/about` — Brand story & audience pillars
-- `/find-us` — Store address, landmark & Google Maps directions
+- `/products/` — Interactive 15 sports categories & product group filters
+- `/products/<sport>/` — Dedicated SEO landing pages for all 15 sports categories
+- `/about/` — Brand story & audience pillars
+- `/find-us/` — Store address, landmark, live Google Map & hours
+- `/404.html` — Custom 404 page
+
+## Analytics (Optional)
+Set `PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX` in your deployment environment to activate Google Analytics 4. Outbound `call_click`, `whatsapp_click`, and `directions_click` events are pushed to `window.dataLayer` / `gtag` automatically.
 
 ## Local Development
 ```bash

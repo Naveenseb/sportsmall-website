@@ -17,7 +17,7 @@ const audiencePillars = [
   {
     number: "03",
     title: "SCHOOLS. CLUBS. ACADEMIES.",
-    description: "Have a team order or a specific requirement? Call us to discuss what you need.",
+    description: "Have a team order or a specific requirement? Call or WhatsApp us to discuss what you need.",
   },
 ];
 ---
@@ -29,7 +29,7 @@ const audiencePillars = [
 >
   <!-- 1. Hero Title & Group Photo -->
   <section class="container-sm pt-10 pb-12 lg:pb-16">
-    <p class="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#64625C] mb-4">
+    <p class="text-xs font-semibold tracking-[0.08em] uppercase text-[#4E4C47] mb-4">
       <a href="/" class="hover:text-[#141414]">HOME</a>
       <span class="mx-1.5">/</span>
       <span class="text-[#141414]">ABOUT US</span>
@@ -42,19 +42,23 @@ const audiencePillars = [
       </h1>
 
       <div class="max-w-xs lg:pb-1">
-        <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#64625C] mb-1.5">
+        <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#4E4C47] mb-1.5">
           SPORTS MALL · KOTTAYAM
         </p>
-        <p class="text-xs text-[#64625C] leading-relaxed">
-          A new home for sports and athletics gear. Equipment, footwear and apparel for every game.
+        <p class="text-xs text-[#4E4C47] leading-relaxed">
+          A dedicated home for sports and athletics gear. Equipment, footwear and apparel for every game.
         </p>
       </div>
     </div>
 
     <div class="mt-8 overflow-hidden bg-[#EAE8E1]">
       <img
-        src="/images/about-runners.jpg"
+        src="/images/about-runners.webp"
         alt="Athletes and community runners smiling together on an athletics track"
+        width="1200"
+        height="588"
+        loading="eager"
+        decoding="sync"
         class="w-full h-auto object-cover object-top"
       />
     </div>
@@ -64,7 +68,7 @@ const audiencePillars = [
   <section class="container-sm py-10 lg:py-16">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
       <div class="lg:col-span-6">
-        <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#64625C] mb-2">
+        <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#4E4C47] mb-2">
           ABOUT SPORTS MALL
         </p>
         <h2 class="font-display font-bold text-5xl sm:text-6xl uppercase tracking-tight leading-[0.92] text-[#141414]">
@@ -77,20 +81,20 @@ const audiencePillars = [
         <p class="text-base sm:text-lg font-medium text-[#141414] leading-snug">
           Sports Mall is Kottayam’s dedicated home for sports and athletics gear.
         </p>
-        <p class="text-xs sm:text-sm text-[#64625C] leading-relaxed">
+        <p class="text-sm text-[#4E4C47] leading-relaxed">
           From the first net session to match day, our range covers equipment, footwear and apparel across 15 sports categories.
         </p>
-        <p class="text-xs sm:text-sm text-[#64625C] leading-relaxed">
-          For players, schools, clubs and academies, beginners to pros. Have a question, a team order or need something specific? Call our team anytime.
+        <p class="text-sm text-[#4E4C47] leading-relaxed">
+          For players, schools, clubs and academies, beginners to pros. Have a question, a team order or need something specific? Call or WhatsApp our team anytime.
         </p>
       </div>
     </div>
   </section>
 
   <!-- 3. Who We're Here For -->
-  <section class="bg-[#F1F0EA] py-14 lg:py-18 border-y border-[#E2E0D8]">
+  <section class="bg-[#F1F0EA] py-14 lg:py-18 border-y border-[#DDDAD0]">
     <div class="container-sm">
-      <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#64625C] mb-1.5">
+      <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#4E4C47] mb-1.5">
         WHO WE’RE HERE FOR
       </p>
       <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight leading-[0.95] text-[#141414] mb-10">
@@ -100,13 +104,13 @@ const audiencePillars = [
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         {audiencePillars.map((pillar) => (
           <div>
-            <p class="text-xs font-medium text-[#64625C] pb-3 border-b border-[#D6D3CA]">
+            <p class="text-xs font-medium text-[#4E4C47] pb-3 border-b border-[#D6D3CA]">
               {pillar.number}
             </p>
             <h3 class="mt-4 font-display font-bold text-2xl uppercase tracking-tight text-[#141414]">
               {pillar.title}
             </h3>
-            <p class="mt-2 text-xs text-[#64625C] leading-relaxed max-w-xs">
+            <p class="mt-2 text-xs text-[#4E4C47] leading-relaxed max-w-xs">
               {pillar.description}
             </p>
           </div>
@@ -119,7 +123,7 @@ const audiencePillars = [
   <section class="container-sm py-14 lg:py-16">
     <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
       <div class="lg:col-span-6 bg-[#111111] text-white p-10 sm:p-14 flex flex-col justify-center">
-        <p class="text-[10px] font-bold tracking-[0.16em] uppercase text-[#D4A843] mb-3">
+        <p class="text-xs font-bold tracking-[0.14em] uppercase text-[#D4A843] mb-3">
           SPORTS MALL
         </p>
         <h2 class="font-display font-bold text-5xl sm:text-6xl uppercase tracking-tight leading-[0.92] text-white">
@@ -127,27 +131,27 @@ const audiencePillars = [
           KOTTAYAM.
         </h2>
         <div class="w-full h-px bg-[#D4A843]/40 my-7" />
-        <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#D4A843]">
+        <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#D4A843]">
           NEAR KOTTAYAM PUBLIC LIBRARY
         </p>
       </div>
 
       <div class="lg:col-span-6 p-10 sm:p-14 flex flex-col justify-center bg-[#FAF9F5]">
-        <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#64625C] mb-2">
+        <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#4E4C47] mb-2">
           SPORTS MALL · KOTTAYAM
         </p>
         <h2 class="font-display font-bold text-5xl uppercase tracking-tight leading-[0.93] text-[#141414]">
           SEE YOU<br />
           AT THE STORE.
         </h2>
-        <address class="not-italic mt-5 text-xs text-[#64625C] space-y-1 leading-relaxed">
+        <address class="not-italic mt-5 text-xs text-[#4E4C47] space-y-1 leading-relaxed">
           <p>{STORE_INFO.addressLine1}</p>
           <p>{STORE_INFO.addressLine2}</p>
           <p>{STORE_INFO.addressCity}</p>
         </address>
         <a
           href={STORE_INFO.phoneHref}
-          class="mt-4 inline-block text-sm font-bold text-[#141414] hover:text-[#B58A28] transition-colors"
+          class="mt-4 inline-block text-sm font-bold text-[#141414] hover:text-[#9E761F] transition-colors"
         >
           {STORE_INFO.phoneDisplay}
         </a>
@@ -155,16 +159,18 @@ const audiencePillars = [
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <a
             href="/find-us/"
-            class="inline-flex items-center gap-2 bg-[#111111] hover:bg-[#262626] text-white text-xs font-semibold px-5 py-3 transition-colors"
+            class="inline-flex items-center gap-2 bg-[#111111] hover:bg-[#262626] text-white text-xs font-bold px-5 py-3 transition-colors"
           >
             <span>Get directions</span>
             <span aria-hidden="true">↗</span>
           </a>
           <a
-            href={STORE_INFO.phoneHref}
-            class="inline-flex items-center gap-2 bg-[#D4A843] hover:bg-[#C29632] text-[#111111] text-xs font-semibold px-5 py-3 transition-colors"
+            href={STORE_INFO.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-[#D4A843] hover:bg-[#C29632] text-[#111111] text-xs font-bold px-5 py-3 transition-colors"
           >
-            <span>Call us</span>
+            <span>WhatsApp us</span>
             <span aria-hidden="true">↗</span>
           </a>
         </div>

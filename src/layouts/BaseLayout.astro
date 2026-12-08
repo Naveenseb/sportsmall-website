@@ -12,17 +12,29 @@ interface BreadcrumbItem {
 interface Props {
   title: string;
   description: string;
-  activePath: "/" | "/products" | "/about" | "/find-us";
+  activePath: "/" | "/products" | "/about" | "/find-us" | "/404";
+  canonicalOverride?: string;
+  noindex?: boolean;
   breadcrumbs?: BreadcrumbItem[];
   extraSchemas?: Record<string, unknown>[];
 }
 
-const { title, description, activePath, breadcrumbs, extraSchemas = [] } = Astro.props;
+const {
+  title,
+  description,
+  activePath,
+  canonicalOverride,
+  noindex = false,
+  breadcrumbs,
+  extraSchemas = [],
+} = Astro.props;
 
 const siteBase = (Astro.site?.toString() || STORE_INFO.siteUrl).replace(/\/$/, "");
-const normalizedPath = activePath === "/" ? "/" : `${activePath.replace(/\/$/, "")}/`;
+const normalizedPath =
+  canonicalOverride ?? (activePath === "/" ? "/" : `${activePath.replace(/\/$/, "")}/`);
 const canonicalUrl = `${siteBase}${normalizedPath}`;
-const ogImageUrl = `${siteBase}/images/og-cover.png`;
+const ogImageUrl = `${siteBase}/images/og-cover.jpg`;
+const ga4Id = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
 
 const defaultBreadcrumbs: BreadcrumbItem[] =
   activePath === "/"
@@ -35,12 +47,20 @@ const defaultBreadcrumbs: BreadcrumbItem[] =
               ? "Products"
               : activePath === "/about"
                 ? "About Us"
-                : "Find Us",
+                : activePath === "/find-us"
+                  ? "Find Us"
+                  : "Page Not Found",
           path: normalizedPath,
         },
       ];
 
 const crumbList = breadcrumbs ?? defaultBreadcrumbs;
+
+const sameAsLinks = [
+  STORE_INFO.mapsShareUrl,
+  ...(STORE_INFO.instagramUrl ? [STORE_INFO.instagramUrl] : []),
+  ...(STORE_INFO.facebookUrl ? [STORE_INFO.facebookUrl] : []),
+];
 
 const graphSchema = {
   "@context": "https://schema.org",
@@ -64,9 +84,9 @@ const graphSchema = {
       telephone: STORE_INFO.phoneE164,
       priceRange: "₹₹",
       logo: `${siteBase}/favicon.png`,
-      image: [ogImageUrl, `${siteBase}/images/hero-runner.jpg`],
+      image: [ogImageUrl, `${siteBase}/images/hero-runner.webp`],
       hasMap: STORE_INFO.mapsShareUrl,
-      sameAs: [STORE_INFO.mapsShareUrl],
+      sameAs: sameAsLinks,
       areaServed: {
         "@type": "City",
         name: "Kottayam",
@@ -115,11 +135,13 @@ const graphSchema = {
     <meta name="description" content={description} />
     <meta
       name="robots"
-      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      content={noindex
+        ? "noindex, nofollow"
+        : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
     />
     <meta name="theme-color" content="#111111" />
     <meta name="google-site-verification" content="wCLRULPfCUUmuKDOXCxKp2Jsag7wovAB2jrOTax9ZKQ" />
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -132,8 +154,8 @@ const graphSchema = {
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Sports Mall Kottayam" />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="1640" />
-    <meta property="og:image:height" content="856" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="626" />
     <meta property="og:image:alt" content="Sports Mall Kottayam — For Good, For Future" />
 
     <!-- Twitter / X -->
@@ -142,12 +164,20 @@ const graphSchema = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    {ga4Id && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} />
+        <script is:inline define:vars={{ ga4Id }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          window.gtag = gtag;
+          gtag("js", new Date());
+          gtag("config", ga4Id);
+        </script>
+      </>
+    )}
 
     <script type="application/ld+json" set:html={JSON.stringify(graphSchema)} />
   </head>
@@ -157,5 +187,29 @@ const graphSchema = {
       <slot />
     </main>
     <Footer />
+
+    <!-- Lightweight conversion tracking for Call, WhatsApp, and Directions taps -->
+    <script is:inline>
+      document.addEventListener("click", function (event) {
+        var target = event.target && event.target.closest ? event.target.closest("a") : null;
+        if (!target) return;
+        var href = target.getAttribute("href") || "";
+        var eventName = null;
+        if (href.indexOf("tel:") === 0) eventName = "call_click";
+        else if (href.indexOf("https://wa.me/") === 0) eventName = "whatsapp_click";
+        else if (href.indexOf("google.com/maps") !== -1 || href.indexOf("share.google/") !== -1)
+          eventName = "directions_click";
+        if (!eventName) return;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: eventName,
+          link_url: href,
+          link_text: (target.textContent || "").trim(),
+        });
+        if (typeof window.gtag === "function") {
+          window.gtag("event", eventName, { link_url: href });
+        }
+      });
+    </script>
   </body>
 </html>
