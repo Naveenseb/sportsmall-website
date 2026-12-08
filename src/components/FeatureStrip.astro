@@ -1,7 +1,13 @@
+---
+import { SPORTS_CATEGORIES } from "../data/sports";
+---
+
 <section class="bg-[#F1F0EA] border-y border-[#DDDAD0]">
   <div class="container-sm grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#DDDAD0]">
     <div class="py-5 pr-4">
-      <p class="text-xs font-bold tracking-[0.08em] uppercase text-[#141414]">15 SPORTS CATEGORIES</p>
+      <p class="text-xs font-bold tracking-[0.08em] uppercase text-[#141414]">
+        {SPORTS_CATEGORIES.length} SPORTS CATEGORIES
+      </p>
       <p class="mt-0.5 text-xs text-[#4E4C47]">Gear for every game</p>
     </div>
     <div class="py-5 sm:px-6">

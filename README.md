@@ -11,8 +11,8 @@ Official website for **Sports Mall** (`sportsmallktm.in`) — Lal Bahadur Shastr
 
 ## Pages
 - `/` — Landing page (`Home`)
-- `/products/` — Interactive 15 sports categories & product group filters
-- `/products/<sport>/` — Dedicated SEO landing pages for all 15 sports categories
+- `/products/` — Global product search + interactive 18 sports categories & product group filters
+- `/products/<sport>/` — Dedicated SEO pages for all 18 categories with sub-category tabs, brand filters & WhatsApp links
 - `/about/` — Brand story & audience pillars
 - `/find-us/` — Store address, landmark, live Google Map & hours
 - `/404.html` — Custom 404 page

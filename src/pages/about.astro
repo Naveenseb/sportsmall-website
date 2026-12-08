@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaBanner from "../components/CtaBanner.astro";
-import { STORE_INFO } from "../data/sports";
+import { STORE_INFO, SPORTS_CATEGORIES } from "../data/sports";
 
 const audiencePillars = [
   {
@@ -12,7 +12,7 @@ const audiencePillars = [
   {
     number: "02",
     title: "GEAR FOR EVERY GAME.",
-    description: "Equipment, footwear and apparel across 15 sports categories.",
+    description: `Equipment, footwear and apparel across ${SPORTS_CATEGORIES.length} sports categories.`,
   },
   {
     number: "03",
@@ -82,7 +82,7 @@ const audiencePillars = [
           Sports Mall is Kottayam’s dedicated home for sports and athletics gear.
         </p>
         <p class="text-sm text-[#4E4C47] leading-relaxed">
-          From the first net session to match day, our range covers equipment, footwear and apparel across 15 sports categories.
+          From the first net session to match day, our range covers equipment, footwear and apparel across {SPORTS_CATEGORIES.length} sports categories.
         </p>
         <p class="text-sm text-[#4E4C47] leading-relaxed">
           For players, schools, clubs and academies, beginners to pros. Have a question, a team order or need something specific? Call or WhatsApp our team anytime.

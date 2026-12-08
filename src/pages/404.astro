@@ -1,11 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { STORE_INFO } from "../data/sports";
+import { STORE_INFO, SPORTS_CATEGORIES } from "../data/sports";
 ---
 
 <BaseLayout
   title="Page Not Found | Sports Mall Kottayam"
-  description="The page you are looking for could not be found. Explore Sports Mall Kottayam’s 15 sports categories or contact our store team."
+  description={`The page you are looking for could not be found. Explore Sports Mall Kottayam’s ${SPORTS_CATEGORIES.length} sports categories or contact our store team.`}
   activePath="/404"
   noindex={true}
 >
@@ -18,7 +18,7 @@ import { STORE_INFO } from "../data/sports";
         PAGE NOT FOUND.
       </h1>
       <p class="mt-5 text-sm sm:text-base text-[#4E4C47] leading-relaxed">
-        The link you followed may have moved or no longer exists. Explore our 15 sports categories or get in touch directly with our Kottayam store team.
+        The link you followed may have moved or no longer exists. Explore our {SPORTS_CATEGORIES.length} sports categories or get in touch directly with our Kottayam store team.
       </p>
 
       <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -33,7 +33,7 @@ import { STORE_INFO } from "../data/sports";
           href="/products/"
           class="inline-flex items-center gap-2 bg-[#D4A843] hover:bg-[#C29632] text-[#111111] text-xs font-bold px-5 py-3.5 transition-colors"
         >
-          <span>Browse all 15 sports</span>
+          <span>Browse all {SPORTS_CATEGORIES.length} sports</span>
           <span aria-hidden="true">↗</span>
         </a>
         <a

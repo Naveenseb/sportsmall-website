@@ -2,7 +2,13 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FeatureStrip from "../components/FeatureStrip.astro";
 import CtaBanner from "../components/CtaBanner.astro";
-import { SPORTS_CATEGORIES, STORE_INFO, getSportWhatsAppUrl } from "../data/sports";
+import {
+  SPORTS_CATEGORIES,
+  STORE_INFO,
+  getSportCatalog,
+  getSportWhatsAppUrl,
+  getProductWhatsAppUrl,
+} from "../data/sports";
 
 const filterTabs = [
   { id: "all", label: "All sports" },
@@ -10,6 +16,33 @@ const filterTabs = [
   { id: "footwear", label: "Footwear" },
   { id: "apparel", label: "Apparel & accessories" },
 ] as const;
+
+const enrichedCategories = SPORTS_CATEGORIES.map((sport) => {
+  const cat = getSportCatalog(sport.slug);
+  return {
+    ...sport,
+    modelCount: cat.totalModels,
+    skuCount: cat.totalSkus,
+    topBrands: cat.brands.slice(0, 4),
+    subCategories: cat.subCategories,
+  };
+});
+
+const totalModelsAll = enrichedCategories.reduce((acc, c) => acc + c.modelCount, 0);
+
+// Lightweight search index across all grouped models for instant lookup
+const searchIndex = SPORTS_CATEGORIES.flatMap((sport) => {
+  const cat = getSportCatalog(sport.slug);
+  return cat.items.map((item) => ({
+    sportSlug: sport.slug,
+    sportName: sport.name,
+    brand: item.brand,
+    name: item.name,
+    subCategory: item.subCategory,
+    variants: item.variants,
+    waUrl: getProductWhatsAppUrl(item.brand, item.name),
+  }));
+});
 
 const productListSchema = {
   "@type": "ItemList",
@@ -27,11 +60,11 @@ const productListSchema = {
 
 <BaseLayout
   title="Sports Equipment & Gear in Kottayam | Sports Mall"
-  description="Explore all 15 sports categories at Sports Mall Kottayam: Cricket, Football, Badminton, Tennis, Running, Fitness, Swimming, Cycling & Sportswear. Call or WhatsApp +91 97780 12116."
+  description={`Explore ${totalModelsAll}+ models across ${SPORTS_CATEGORIES.length} sports categories at Sports Mall Kottayam: Cricket, Football, Badminton, Skating, Fitness & Sportswear.`}
   activePath="/products"
   extraSchemas={[productListSchema]}
 >
-  <!-- 1. Page Header & Filter Tabs -->
+  <!-- 1. Page Header, Global Search & Filter Tabs -->
   <section class="container-sm pt-10 pb-8">
     <p class="text-xs font-semibold tracking-[0.08em] uppercase text-[#4E4C47] mb-4">
       <a href="/" class="hover:text-[#141414]">HOME</a>
@@ -46,28 +79,56 @@ const productListSchema = {
       </h1>
 
       <div class="max-w-sm lg:pb-1">
-        <p class="text-sm font-bold text-[#141414]">Browse online. Enquire directly.</p>
-        <p class="mt-1.5 text-xs text-[#4E4C47] leading-relaxed">
-          Explore all 15 sports categories stocked at Sports Mall Kottayam. Tap any sport for full range details or message our team on WhatsApp.
+        <p class="text-sm font-bold text-[#141414]">
+          {totalModelsAll}+ models across {SPORTS_CATEGORIES.length} sports categories.
         </p>
-        <p class="mt-3 text-xs font-semibold tracking-[0.08em] uppercase text-[#4E4C47]">
-          IN-STORE &amp; WHATSAPP ENQUIRIES
+        <p class="mt-1.5 text-xs text-[#4E4C47] leading-relaxed">
+          Tap any sport to browse classified sub-categories (such as Footballs vs Football Studs vs Turf Shoes), filter by brand, or enquire on WhatsApp.
         </p>
       </div>
     </div>
 
-    <!-- Group Filter Pills -->
-    <div class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter by product type">
-      {filterTabs.map((tab, idx) => (
+    <!-- Global Search + Group Filter Pills -->
+    <div class="mt-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter by product type">
+        {filterTabs.map((tab, idx) => (
+          <button
+            type="button"
+            data-group-tab={tab.id}
+            data-active={idx === 0 ? "true" : "false"}
+            class="px-4 py-2 text-xs font-semibold transition-colors cursor-pointer bg-[#F1F0EA] text-[#141414] hover:bg-[#E4E1D6] data-[active=true]:bg-[#111111] data-[active=true]:text-white data-[active=true]:hover:bg-[#111111]"
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="w-full lg:w-96">
+        <label for="global-product-search" class="sr-only">Search any product, brand, or sport</label>
+        <input
+          id="global-product-search"
+          type="search"
+          placeholder='Search models or brands (e.g. "Yonex Astrox", "Turf", "SG")...'
+          class="w-full bg-white border border-[#DDDAD0] focus:border-[#111111] focus:outline-none px-4 py-2.5 text-sm text-[#141414] placeholder:text-[#4E4C47]/70"
+        />
+      </div>
+    </div>
+
+    <!-- Live Search Results Drawer (Hidden until user types 2+ chars) -->
+    <div id="global-search-panel" class="hidden mt-6 bg-[#F1F0EA] border border-[#DDDAD0] p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <p id="global-search-summary" class="text-xs font-bold uppercase tracking-[0.08em] text-[#141414]">
+          Search results
+        </p>
         <button
+          id="clear-global-search"
           type="button"
-          data-group-tab={tab.id}
-          data-active={idx === 0 ? "true" : "false"}
-          class="px-4 py-2 text-xs font-semibold transition-colors cursor-pointer bg-[#F1F0EA] text-[#141414] hover:bg-[#E4E1D6] data-[active=true]:bg-[#111111] data-[active=true]:text-white data-[active=true]:hover:bg-[#111111]"
+          class="text-xs font-bold text-[#4E4C47] hover:text-[#141414] cursor-pointer"
         >
-          {tab.label}
+          Clear search ✕
         </button>
-      ))}
+      </div>
+      <div id="global-search-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </div>
   </section>
 
@@ -79,7 +140,7 @@ const productListSchema = {
           EXPLORE THE RANGE
         </h2>
         <span id="range-count-label" class="text-xs font-medium text-[#4E4C47]">
-          15 sports categories
+          {SPORTS_CATEGORIES.length} sports categories · {totalModelsAll} models
         </span>
       </div>
       <p class="text-xs text-[#4E4C47]">
@@ -100,18 +161,18 @@ const productListSchema = {
     </div>
   </section>
 
-  <!-- 3. Mobile Compact Horizontal Sport Selector (Visible < lg so cards are right below!) -->
+  <!-- 3. Mobile Compact Horizontal Sport Selector -->
   <div class="lg:hidden sticky top-[97px] z-30 bg-[#FAF9F5]/95 backdrop-blur border-b border-[#DDDAD0]">
-    <div class="container-sm py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+    <div class="container-sm py-3 flex items-center gap-2 overflow-x-auto">
       <button
         type="button"
         data-sport-filter="all"
         data-active="true"
         class="shrink-0 px-3.5 py-1.5 text-xs font-semibold bg-[#F1F0EA] text-[#141414] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843]"
       >
-        All (15)
+        All ({SPORTS_CATEGORIES.length})
       </button>
-      {SPORTS_CATEGORIES.map((sport) => (
+      {enrichedCategories.map((sport) => (
         <button
           type="button"
           data-sport-filter={sport.slug}
@@ -142,10 +203,10 @@ const productListSchema = {
                 class="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-[#4E4C47] hover:text-[#141414] hover:bg-[#F1F0EA] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843] data-[active=true]:font-semibold data-[active=true]:hover:bg-[#111111] data-[active=true]:hover:text-[#D4A843] transition-colors cursor-pointer text-left"
               >
                 <span>All sports</span>
-                <span>15</span>
+                <span>{SPORTS_CATEGORIES.length}</span>
               </button>
             </li>
-            {SPORTS_CATEGORIES.map((sport) => (
+            {enrichedCategories.map((sport) => (
               <li>
                 <button
                   type="button"
@@ -154,7 +215,7 @@ const productListSchema = {
                   class="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-[#4E4C47] hover:text-[#141414] hover:bg-[#F1F0EA] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843] data-[active=true]:font-semibold data-[active=true]:hover:bg-[#111111] data-[active=true]:hover:text-[#D4A843] transition-colors cursor-pointer text-left"
                 >
                   <span>{sport.name}</span>
-                  <span class="text-xs opacity-70 tabular-nums">{sport.number}</span>
+                  <span class="text-xs opacity-70 tabular-nums">{sport.modelCount}</span>
                 </button>
               </li>
             ))}
@@ -189,10 +250,10 @@ const productListSchema = {
         </div>
       </aside>
 
-      <!-- Main Product / Category Grid (All 15 Sports Visible by Default) -->
+      <!-- Main Product / Category Grid (All 18 Sports Visible by Default) -->
       <div class="lg:col-span-9">
         <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8">
-          {SPORTS_CATEGORIES.map((sport) => (
+          {enrichedCategories.map((sport) => (
             <article
               data-sport-card
               data-slug={sport.slug}
@@ -215,18 +276,27 @@ const productListSchema = {
                 <a href={`/products/${sport.slug}/`} class="font-sans font-bold text-base text-[#141414] hover:text-[#9E761F] transition-colors">
                   {sport.name}
                 </a>
-                <span class="text-xs font-medium text-[#4E4C47] tabular-nums">{sport.number}</span>
+                <span class="text-xs font-semibold text-[#9E761F] tabular-nums shrink-0">
+                  {sport.modelCount} {sport.modelCount === 1 ? "model" : "models"}
+                </span>
               </div>
-              <p class="text-xs text-[#4E4C47] mt-0.5 flex-1">
+
+              <p class="text-xs text-[#4E4C47] mt-0.5">
                 {sport.tagline}
               </p>
 
-              <div class="mt-3 flex flex-wrap items-center gap-4">
+              {sport.topBrands.length > 0 && (
+                <p class="mt-1.5 text-xs font-medium text-[#141414]/80">
+                  Brands: {sport.topBrands.join(" · ")}
+                </p>
+              )}
+
+              <div class="mt-3 pt-1 flex flex-wrap items-center gap-4">
                 <a
                   href={`/products/${sport.slug}/`}
                   class="inline-flex items-center gap-1 text-xs font-bold text-[#141414] hover:text-[#9E761F] transition-colors"
                 >
-                  <span>View range</span>
+                  <span>Browse models</span>
                   <span aria-hidden="true">↗</span>
                 </a>
                 <a
@@ -288,12 +358,18 @@ const productListSchema = {
   <CtaBanner />
 </BaseLayout>
 
-<script>
-  const groupButtons = document.querySelectorAll<HTMLButtonElement>("[data-group-tab]");
-  const sportButtons = document.querySelectorAll<HTMLButtonElement>("[data-sport-filter]");
-  const cards = document.querySelectorAll<HTMLElement>("[data-sport-card]");
+<script define:vars={{ searchIndex }}>
+  const groupButtons = document.querySelectorAll("[data-group-tab]");
+  const sportButtons = document.querySelectorAll("[data-sport-filter]");
+  const cards = document.querySelectorAll("[data-sport-card]");
   const countLabel = document.getElementById("range-count-label");
   const gridAnchor = document.getElementById("category-grid-anchor");
+
+  const searchInput = document.getElementById("global-product-search");
+  const searchPanel = document.getElementById("global-search-panel");
+  const searchSummary = document.getElementById("global-search-summary");
+  const searchResultsEl = document.getElementById("global-search-results");
+  const clearSearchBtn = document.getElementById("clear-global-search");
 
   let activeGroup = "all";
   let activeSport = "all";
@@ -336,13 +412,71 @@ const productListSchema = {
       } else if (activeGroup !== "all") {
         countLabel.textContent = `${visibleCount} matching sports categories`;
       } else {
-        countLabel.textContent = "15 sports categories";
+        countLabel.textContent = `${cards.length} sports categories`;
       }
     }
 
     if (scrollOnMobile && window.innerWidth < 1024 && gridAnchor) {
       gridAnchor.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderGlobalSearch() {
+    if (!searchInput || !searchPanel || !searchResultsEl || !searchSummary) return;
+    const q = searchInput.value.trim().toLowerCase();
+    if (q.length < 2) {
+      searchPanel.classList.add("hidden");
+      searchResultsEl.innerHTML = "";
+      return;
+    }
+
+    const terms = q.split(/\s+/).filter(Boolean);
+    const matches = searchIndex.filter((item) => {
+      const hay = `${item.brand} ${item.name} ${item.sportName} ${item.subCategory}`.toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    });
+
+    searchPanel.classList.remove("hidden");
+    const capped = matches.slice(0, 18);
+    searchSummary.textContent =
+      matches.length > 18
+        ? `Showing top 18 of ${matches.length} matching models`
+        : `${matches.length} matching ${matches.length === 1 ? "model" : "models"}`;
+
+    if (capped.length === 0) {
+      searchResultsEl.innerHTML =
+        '<p class="text-xs text-[#4E4C47] col-span-full">No matching products found. Try another brand or keyword, or message us on WhatsApp.</p>';
+      return;
+    }
+
+    searchResultsEl.innerHTML = capped
+      .map(
+        (m) => `
+        <div class="bg-white border border-[#DDDAD0] p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="bg-[#111111] text-[#D4A843] text-xs font-bold uppercase px-2 py-0.5">${escapeHtml(m.brand)}</span>
+              <span class="text-xs text-[#4E4C47]">${escapeHtml(m.sportName)}</span>
+            </div>
+            <p class="font-sans font-bold text-sm text-[#141414]">${escapeHtml(m.name)}</p>
+            <p class="text-xs text-[#4E4C47] mt-0.5">${escapeHtml(m.subCategory)}</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#F1F0EA]">
+            <a href="/products/${escapeHtml(m.sportSlug)}/" class="text-xs font-bold text-[#141414] hover:text-[#9E761F]">View in ${escapeHtml(m.sportName)} ↗</a>
+            <a href="${escapeHtml(m.waUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#4E4C47] hover:text-[#141414]">WhatsApp ↗</a>
+          </div>
+        </div>
+      `
+      )
+      .join("");
   }
 
   groupButtons.forEach((btn) => {
@@ -362,6 +496,16 @@ const productListSchema = {
       applyFilters(true);
     });
   });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", renderGlobalSearch);
+  }
+  if (clearSearchBtn && searchInput) {
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      renderGlobalSearch();
+    });
+  }
 
   const params = new URLSearchParams(window.location.search);
   const initialSport = params.get("sport");

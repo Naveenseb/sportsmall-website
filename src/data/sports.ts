@@ -1,8 +1,26 @@
+import catalogData from "./catalog.json";
+
 export type ProductGroup = "equipment" | "footwear" | "apparel";
 
 export interface SportFaq {
   question: string;
   answer: string;
+}
+
+export interface CatalogItem {
+  brand: string;
+  name: string;
+  subCategory: string;
+  variants: string[];
+  skuCount: number;
+}
+
+export interface SportCatalog {
+  totalModels: number;
+  totalSkus: number;
+  subCategories: string[];
+  brands: string[];
+  items: CatalogItem[];
 }
 
 export interface SportCategory {
@@ -74,40 +92,60 @@ export function getSportWhatsAppUrl(sportName: string): string {
   return `https://wa.me/${STORE_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+export function getProductWhatsAppUrl(brand: string, modelName: string): string {
+  const label = brand === "Store Selection" ? modelName : `${brand} ${modelName}`;
+  const message = `Hi Sports Mall Kottayam, please share price & availability for ${label}.`;
+  return `https://wa.me/${STORE_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+const typedCatalog = catalogData as Record<string, SportCatalog>;
+
+export function getSportCatalog(slug: string): SportCatalog {
+  return (
+    typedCatalog[slug] ?? {
+      totalModels: 0,
+      totalSkus: 0,
+      subCategories: [],
+      brands: [],
+      items: [],
+    }
+  );
+}
+
 export const SPORTS_CATEGORIES: SportCategory[] = [
   {
     number: "01",
     slug: "cricket",
     name: "Cricket",
-    tagline: "From the first net session to match day.",
+    tagline: "Bats, protective gear, balls & cricket footwear.",
     landingTagline: "From the nets to match day.",
     groups: ["equipment", "footwear", "apparel"],
     image: "/images/cricket-gear.webp",
     imageWidth: 672,
     imageHeight: 594,
     featuredOnLandingRange: true,
-    seoTitle: "Cricket Gear, Bats & Kits in Kottayam | Sports Mall",
+    seoTitle: "Cricket Bats, Gear & Footwear in Kottayam | Sports Mall",
     seoDescription:
-      "Shop cricket bats, balls, pads, gloves, helmets and spikes at Sports Mall on Lal Bahadur Shastri Rd, Baker Hill, Kottayam. Call or WhatsApp +91 97780 12116.",
+      "Shop SG, BDM, Hundred, Nivia & Vixen cricket bats, helmets, pads, gloves, leather & tennis balls, and cricket shoes at Sports Mall, Baker Hill, Kottayam.",
     intro:
-      "From junior plastic and Kashmir willow starter bats to match-ready English willow blades, protective gear, and turf spikes, our cricket section equips net sessions and weekend tournaments across Kottayam.",
+      "From SG and BDM English & Kashmir willow bats to helmets, gloves, leather and tennis balls, kit bags, and Hundred & Nivia cricket shoes—stocked for nets and tournaments in Kottayam.",
     highlights: [
-      "English willow & Kashmir willow cricket bats across junior and senior sizes",
-      "Leather match balls, practice balls, and tennis cricket balls",
-      "Batting pads, wicketkeeping gloves, helmets, and abdominal/thigh guards",
-      "Kit bags, cricket spikes, grips, and team match whites",
+      "SG, BDM, GLS & Vixen cricket bats, sets, and wooden knocking hammers",
+      "SG, Campus & RSD batting gloves, wicketkeeping gloves, helmets, and pads",
+      "BDM & SG leather balls plus Vicky, Sixit, Guru, Nivia & Cosco tennis balls",
+      "Hundred Hyperturf & Pitch Force plus Nivia Bounce, Crick-500 & Yorker cricket shoes",
     ],
     audienceNote: "Built for school teams, club nets, coaching academies, and weekend players in Kottayam.",
     faqs: [
       {
-        question: "Do you carry junior cricket bat sizes and starter kits in Kottayam?",
+        question: "Do you stock both leather-ball and tennis-ball cricket gear?",
         answer:
-          "Yes. We stock junior sizes (Size 3 through Harrow) as well as full-size SH bats, along with complete starter protective kits for academy players.",
+          "Yes. We stock SG and BDM willow bats and leather match balls alongside soft/hard scoop bats and Vicky, Sixit, Guru, and Nivia light/heavy tennis balls.",
       },
       {
-        question: "Can schools or clubs place bulk cricket kit orders?",
+        question: "Which cricket shoe brands are available?",
         answer:
-          "Yes. Call or WhatsApp +91 97780 12116 with your team list and sizing needs for school, college, and club cricket orders.",
+          "We carry Hundred (Hyperturf, Pitch Force) and Nivia (Bounce, Crick-500 2.0, Yorker 2.0) cricket footwear in adult and kids sizes.",
       },
     ],
   },
@@ -115,35 +153,35 @@ export const SPORTS_CATEGORIES: SportCategory[] = [
     number: "02",
     slug: "football",
     name: "Football",
-    tagline: "Gear for your game.",
+    tagline: "Footballs, ground studs, turf shoes & keeper gear.",
     landingTagline: "For the love of the game.",
     groups: ["equipment", "footwear", "apparel"],
     image: "/images/football-gear.webp",
     imageWidth: 672,
     imageHeight: 594,
     featuredOnLandingRange: true,
-    seoTitle: "Football Boots, Balls & Kits in Kottayam | Sports Mall",
+    seoTitle: "Footballs, Studs & Turf Shoes in Kottayam | Sports Mall",
     seoDescription:
-      "Find football boots, turf studs, match balls, shin guards and goalkeeper gloves at Sports Mall Kottayam. Call or WhatsApp +91 97780 12116.",
+      "Shop Nivia, Felo, Puks, Spika & Anza football studs, artificial turf shoes, match footballs, goalkeeper gloves and shin guards at Sports Mall Kottayam.",
     intro:
-      "Built for Kottayam’s turf courts and full-size grounds. Whether you need firm-ground studs, artificial-turf trainers, hand-stitched match balls, or goalkeeper gear, our football section covers every position.",
+      "Clearly organized by surface and position: match footballs, molded ground studs, artificial-turf (TF) shoes for 5s/7s pitches, goalkeeper gloves, shin guards, and grip socks.",
     highlights: [
-      "Firm-ground studs, artificial turf (TF) boots, and indoor futsal shoes",
-      "Size 3, Size 4, and Size 5 training and match footballs",
-      "Goalkeeper gloves, shin guards, ankle sleeves, and training cones",
-      "Jerseys, shorts, football socks, and team training bibs",
+      "Football Studs (Ground): Felo Genesis/Focus/King, Puks Delta/HI-9/Bruyne, Spika, Anza & Nivia",
+      "Turf Football Shoes (TF): Nivia Encounter 12, Ashtang 3.0, Safari 2.0, Aura & Carbonite 8.0",
+      "Footballs: Nivia Dominator 3.0, Kross World, Trainer, Kaizen & Captain Premier",
+      "Nivia goalkeeper gloves, shin guards, Anza grip socks & goal nets",
     ],
-    audienceNote: "Ideal for 5s/7s turf players, school football squads, and club academies.",
+    audienceNote: "Organized separately for ground studs vs artificial turf shoes across Kottayam.",
     faqs: [
       {
-        question: "Do you have football boots suited for artificial turf grounds?",
+        question: "How do I choose between Football Studs and Turf Shoes (TF)?",
         answer:
-          "Yes. We stock both artificial-turf (TF/AG) rubber-stud boots for 5s/7s turf pitches and firm-ground (FG) cleats for grass fields.",
+          "Choose Football Studs (Felo, Puks, Spika, Anza, Nivia Stud) for natural grass/mud grounds, and Turf Shoes (Nivia TF models) for 5s/7s artificial turf courts.",
       },
       {
-        question: "Can I check boot sizes before visiting the store?",
+        question: "Which boot sizes are stocked in Felo, Puks, Spika, and Anza?",
         answer:
-          "Yes — message us on WhatsApp or call +91 97780 12116 with your UK/EU boot size and preferred surface, and our team will confirm stock.",
+          "We stock kids and junior sizes starting from Size 1–5 up to adult Sizes 6–10 across models. Tap WhatsApp on any boot model to confirm your exact size.",
       },
     ],
   },
@@ -151,69 +189,69 @@ export const SPORTS_CATEGORIES: SportCategory[] = [
     number: "03",
     slug: "badminton",
     name: "Badminton",
-    tagline: "Explore our badminton range.",
+    tagline: "Yonex, Li-Ning & Hundred racquets, shoes & strings.",
     landingTagline: "Find your next rally.",
     groups: ["equipment", "footwear", "apparel"],
     image: "/images/badminton-gear.webp",
     imageWidth: 672,
     imageHeight: 594,
     featuredOnLandingRange: true,
-    seoTitle: "Badminton Rackets, Shuttles & Shoes in Kottayam | Sports Mall",
+    seoTitle: "Yonex, Li-Ning & Hundred Badminton Gear in Kottayam | Sports Mall",
     seoDescription:
-      "Shop badminton rackets, feather & nylon shuttles, non-marking court shoes, grips and kit bags at Sports Mall Kottayam. Call or WhatsApp +91 97780 12116.",
+      "Shop Yonex Astrox/Nanoflare, Li-Ning Halbertec/Axforce & Hundred badminton racquets, non-marking shoes, BG65/No.1 strings, shuttles & kit bags in Kottayam.",
     intro:
-      "From lightweight graphite rackets for quick net play to non-marking indoor court shoes and durable shuttle tubes, our badminton range supports casual evening rallies and competitive club training.",
+      "Our deepest racquet range: Yonex (Astrox, Nanoflare, Voltric, Arcsaber), Li-Ning (Halbertec, Axforce, Windstorm, G-Force), and Hundred racquets, paired with court shoes, strings, shuttles, and thermo bags.",
     highlights: [
-      "Graphite and aluminium badminton rackets for beginners, intermediates, and club players",
-      "Feather and nylon shuttlecock tubes in multiple speed grades",
-      "Non-marking indoor court shoes built for lateral grip",
-      "Overgrips, replacement strings, wristbands, and thermo kit bags",
+      "Yonex Astrox Pro/Game/Play, Li-Ning Halbertec/Axforce & Hundred Powertek racquets",
+      "Hundred (Bladelite II, Quantum Boom, Raze Pro) & Nivia non-marking court shoes",
+      "Yonex Mavis shuttles, Li-Ning Bolt Neo/AN01 & BG65/BG66 Ultimax/No.1 Boost strings",
+      "Yonex Sunr & Ace2 bags, Li-Ning thermal bags & Hundred Meridian 6-in-1 kit bags",
     ],
-    audienceNote: "For indoor stadium regulars, coaching centres, and home court players in Kottayam.",
+    audienceNote: "For indoor stadium regulars, coaching centres, and competitive players in Kottayam.",
     faqs: [
       {
-        question: "Do you stock non-marking badminton shoes for indoor wooden and synthetic courts?",
+        question: "Do you carry Yonex Pro and Game series frames alongside beginner racquets?",
         answer:
-          "Yes. Our footwear range includes non-marking gum-rubber court shoes designed specifically for indoor badminton courts.",
+          "Yes. We stock Yonex Astrox Lite/Voltric Lite starter racquets through Play, Game, and Pro series frames including Astrox 99 Pro, 88D Pro, and Nanoflare 1000Z.",
       },
       {
-        question: "How can I enquire about racket models and shuttle brands?",
+        question: "Which badminton court shoe brands are in stock?",
         answer:
-          "Reach us on WhatsApp or call +91 97780 12116 and tell us your playing level or preferred weight/balance.",
+          "We stock Hundred court shoes (Bladelite II, Quantum Boom, Court Shield, Raze Pro, Court Star Pro) as well as Nivia and Graftex non-marking shoes.",
       },
     ],
   },
   {
     number: "04",
     slug: "tennis",
-    name: "Tennis",
-    tagline: "Rackets, tennis balls and court essentials.",
+    name: "Tennis, Pickleball & Padel",
+    tagline: "Tennis, pickleball paddles, balls & padel gear.",
     groups: ["equipment", "footwear"],
     image: "/images/tennis-gear.svg",
     imageWidth: 800,
     imageHeight: 720,
-    seoTitle: "Tennis Rackets, Balls & Court Gear in Kottayam | Sports Mall",
+    seoTitle: "Tennis, Pickleball & Padel Gear in Kottayam | Sports Mall",
     seoDescription:
-      "Explore tennis rackets, pressurized tennis balls, grips and court footwear at Sports Mall on Lal Bahadur Shastri Rd, Baker Hill, Kottayam. Call or WhatsApp +91 97780 12116.",
+      "Shop Nivia Pickleball paddles & balls, Padel gear, Cosco All-Court tennis balls and tennis racquets at Sports Mall, Baker Hill, Kottayam.",
     intro:
-      "Equip your baseline and net game with balanced tennis rackets, pressurized match balls, vibration dampeners, and supportive hard-court footwear for players of every age.",
+      "Racquet court essentials covering tennis racquets, Cosco All-Court tennis balls, Nivia K-500/K-1200 Pickleball paddles, outdoor pickleball packs, and Nivia Padel Pro gear.",
     highlights: [
-      "Junior and adult tennis rackets across starter and intermediate frame weights",
-      "Pressurized match tennis balls and multi-ball practice packs",
-      "Overgrips, dampeners, sweatbands, and tennis backpacks",
-      "Durable hard-court and all-court tennis shoes",
+      "Nivia Pickleball K-500 & K-1200 paddles",
+      "Nivia Pickleball 40 Pro Outdoor & Zpro ball packs",
+      "Nivia Padel Pro gear (Sizes S & M)",
+      "Cosco All-Court tennis balls & VXT-1050 full tennis racquet",
     ],
-    audienceNote: "Suited for club tennis members, junior coaching batches, and recreational players.",
+    audienceNote: "Suited for tennis clubs, emerging pickleball & padel courts, and recreational players.",
     faqs: [
       {
-        question: "What grip sizes and junior tennis racket lengths do you carry?",
+        question: "Do you stock Pickleball paddles and balls in Kottayam?",
         answer:
-          "We carry junior frame lengths as well as standard adult grip sizes. Call or WhatsApp +91 97780 12116 for current availability.",
+          "Yes. We carry Nivia K-500 and K-1200 Pickleball paddles along with 40 Pro Outdoor and Zpro pickleball packs.",
       },
       {
-        question: "Are pressurized cans and practice balls available?",
+        question: "Are Padel and All-Court tennis balls available?",
         answer:
-          "Yes, both 3-ball pressurized cans and practice tubes are part of our tennis range.",
+          "Yes, Nivia Padel Pro and Cosco All-Court balls are stocked in-store.",
       },
     ],
   },
@@ -221,33 +259,33 @@ export const SPORTS_CATEGORIES: SportCategory[] = [
     number: "05",
     slug: "table-tennis",
     name: "Table Tennis",
-    tagline: "Paddles, match balls, nets and indoor gear.",
+    tagline: "GKI & Vixen paddles and 2-star/3-star match balls.",
     groups: ["equipment"],
     image: "/images/table-tennis-gear.svg",
     imageWidth: 800,
     imageHeight: 720,
-    seoTitle: "Table Tennis Bats, Balls & Nets in Kottayam | Sports Mall",
+    seoTitle: "GKI & Vixen Table Tennis Bats & Balls in Kottayam | Sports Mall",
     seoDescription:
-      "Buy table tennis paddles, 3-star balls, net sets and indoor accessories at Sports Mall Kottayam. Call or WhatsApp +91 97780 12116 for stock and institution orders.",
+      "Buy GKI Kung Fu, Euro Fasto, Ace Shot bats and Vixen 2-star/3-star table tennis paddles & balls at Sports Mall Kottayam. Call or WhatsApp +91 97780 12116.",
     intro:
-      "Fast-response table tennis rackets, 40+ ABS match balls, clip-on net posts, and edge tapes for clubs, schools, colleges, and home rec rooms in Kottayam.",
+      "Fast-response GKI and Vixen table tennis bats paired with GKI and Vixen 3-star match balls for schools, clubs, hostels, and home tables across Kottayam.",
     highlights: [
-      "Pre-assembled table tennis paddles from recreational to 5-star club rubbers",
-      "40+ ABS 3-star match balls and multi-pack training balls",
-      "Clip-on and clamp table tennis net & post sets",
-      "Bat cases, rubber cleaners, and protective edge tapes",
+      "GKI Kung Fu, Euro Fasto, Fasto, Hit Back & Ace Shot-520 TT bats",
+      "Vixen 2-Star, 3-Star & Hobby Play table tennis bats",
+      "GKI G-Star XX, Kungfu X & Superb XXX table tennis balls",
+      "Vixen XXX Star Regular & Top TT balls",
     ],
     audienceNote: "Great for school sports rooms, hostel recreation halls, and club players.",
     faqs: [
       {
-        question: "Can schools and offices order multiple TT paddles and ball boxes?",
+        question: "Which GKI table tennis bats do you carry?",
         answer:
-          "Yes. Contact us on WhatsApp or phone (+91 97780 12116) for institutional sets of paddles, balls, and replacement nets.",
+          "We carry GKI Kung Fu, Euro Fasto, Fasto, Hit Back, and Ace Shot-520 models alongside Vixen 2-Star and 3-Star paddles.",
       },
       {
-        question: "Do you stock 40+ ABS 3-star table tennis balls?",
+        question: "Are 3-star match balls available?",
         answer:
-          "Yes, we carry 40+ ABS training and 3-star tournament balls.",
+          "Yes — GKI Superb XXX and Vixen XXX Star Regular balls are stocked.",
       },
     ],
   },
@@ -255,33 +293,33 @@ export const SPORTS_CATEGORIES: SportCategory[] = [
     number: "06",
     slug: "basketball",
     name: "Basketball",
-    tagline: "Own your court.",
+    tagline: "Nivia & Cosco basketballs, shoes & court nets.",
     groups: ["equipment", "footwear", "apparel"],
     image: "/images/basketball-card.webp",
     imageWidth: 800,
     imageHeight: 640,
-    seoTitle: "Basketballs, Shoes & Court Kits in Kottayam | Sports Mall",
+    seoTitle: "Basketballs & Basketball Shoes in Kottayam | Sports Mall",
     seoDescription:
-      "Shop outdoor & indoor basketballs, high-grip basketball shoes, hoops and jerseys at Sports Mall Kottayam. Call or WhatsApp +91 97780 12116.",
+      "Shop Nivia & Cosco Size 5/6/7 basketballs, Nivia Street Art, Combat 2.0, Skyrush & Starliner basketball shoes and nets at Sports Mall Kottayam.",
     intro:
-      "Built for concrete outdoor courts and indoor wooden floors alike. Find durable rubber and composite-leather basketballs, ankle-supportive court shoes, and breathable team jerseys.",
+      "Complete basketball lineup featuring Nivia and Cosco balls in Sizes 5, 6, and 7, high-traction Nivia adult & kids basketball shoes, and woven terylene hoop nets.",
     highlights: [
-      "Size 5, Size 6, and Size 7 outdoor rubber & indoor composite basketballs",
-      "Supportive high-top and mid-top basketball shoes with herringbone traction",
-      "Replacement basketball nets, ball pumps, and inflating needles",
-      "Sleeveless jerseys, shorts, shooting sleeves, and knee pads",
+      "Nivia Top, Engraver, Pro Touch, Europa, Legacy & Home Play basketballs (No. 5, 6, 7)",
+      "Cosco Super basketballs in Size 6 & Size 7",
+      "Nivia Street Art, Combat 2.0, Skyrush, Starliner & kids Panther/Warrior shoes",
+      "Nivia 50cm thick & thin woven terylene basketball nets",
     ],
     audienceNote: "Trusted by school and college basketball courts across Kottayam.",
     faqs: [
       {
-        question: "Which basketball size should I buy for school vs senior men/women?",
+        question: "Which basketball sizes and models are available?",
         answer:
-          "Size 5 fits youth players, Size 6 is standard for women’s and junior boys’ play, and Size 7 is official men’s size. Our staff can guide you in-store or over WhatsApp.",
+          "We stock Sizes 5, 6, and 7 across Nivia (Top, Engraver, Pro Touch, Europa, Legacy) and Cosco Super basketballs.",
       },
       {
-        question: "Do you sell ball pumps and replacement rim nets?",
+        question: "Do you carry kids and adult basketball shoes?",
         answer:
-          "Yes, hand pumps, needles, and heavy-duty nylon rim nets are available.",
+          "Yes — Nivia Street Art, Combat 2.0, Skyrush, and Starliner for adults, plus Warrior 2.0 and Panther 4.0 for kids.",
       },
     ],
   },
@@ -289,33 +327,33 @@ export const SPORTS_CATEGORIES: SportCategory[] = [
     number: "07",
     slug: "volleyball",
     name: "Volleyball",
-    tagline: "Match volleyballs, nets and protective pads.",
-    groups: ["equipment"],
+    tagline: "Nivia & Cosco volleyballs, nets & court shoes.",
+    groups: ["equipment", "footwear"],
     image: "/images/volleyball-gear.svg",
     imageWidth: 800,
     imageHeight: 720,
-    seoTitle: "Volleyballs, Nets & Knee Pads in Kottayam | Sports Mall",
+    seoTitle: "Volleyballs, Nets & Court Shoes in Kottayam | Sports Mall",
     seoDescription:
-      "Find stitched & molded volleyballs, court nets, knee pads and ankle supports at Sports Mall Kottayam. Call or WhatsApp +91 97780 12116.",
+      "Find Nivia Spikesters, Kross World, G-2020 & Cosco Conquer/Super Volley balls, volleyball nets, antennas and Onyx court shoes at Sports Mall Kottayam.",
     intro:
-      "From Kerala’s evening club courts to inter-school tournaments, explore soft-touch stitched and laminated volleyballs, tournament-grade nets, and protective knee and elbow pads.",
+      "Match and training volleyballs from Nivia and Cosco, tournament nets and 1.8m antennas, plus Nivia Onyx low-ankle volleyball shoes.",
     highlights: [
-      "Stitched leather and laminated composite match & practice volleyballs",
-      "Heavy-duty nylon volleyball nets with steel cable and boundary ropes",
-      "Padded knee guards, elbow sleeves, and finger support tapes",
-      "Team jerseys, ball bags, and inflation pumps",
+      "Nivia Spikesters, Kross World, Air Strike, Vayu, G-2020/G-2026 & Trainer volleyballs",
+      "Cosco Conquer & Super Volley balls",
+      "Nivia Volleyball Net & 1.8m Volleyball Antenna set",
+      "Nivia Onyx Volleyball Shoe (Low Ankle Black/White)",
     ],
     audienceNote: "Designed for local clubs, panchayat grounds, and school volleyball teams.",
     faqs: [
       {
-        question: "Do you supply complete volleyball net and ball sets for clubs?",
+        question: "Do you carry pasted and molded volleyballs?",
         answer:
-          "Yes. You can call or WhatsApp +91 97780 12116 to check stock for club nets, poles, and match balls.",
+          "Yes — we carry pasted models (Nivia Spikesters, Air Strike, Vayu) and PU molded models (G-2020, G-2026).",
       },
       {
-        question: "Are knee pads available in different sizes?",
+        question: "Are volleyball nets and antennas stocked?",
         answer:
-          "Yes, we stock junior and adult padded knee guards for court protection.",
+          "Yes, Nivia volleyball nets and 1.8m antennas are available in-store.",
       },
     ],
   },
@@ -323,33 +361,33 @@ export const SPORTS_CATEGORIES: SportCategory[] = [
     number: "08",
     slug: "hockey",
     name: "Hockey",
-    tagline: "Composite sticks, turf balls and shin protection.",
-    groups: ["equipment", "footwear"],
+    tagline: "Alfa hockey sticks & Dita/Suprem turf balls.",
+    groups: ["equipment"],
     image: "/images/hockey-gear.webp",
     imageWidth: 800,
     imageHeight: 597,
-    seoTitle: "Field Hockey Sticks, Balls & Turf Gear in Kottayam | Sports Mall",
+    seoTitle: "Alfa Hockey Sticks & Turf Balls in Kottayam | Sports Mall",
     seoDescription:
-      "Shop field hockey sticks, dimpled turf balls, shin guards and turf shoes at Sports Mall Kottayam. Call or WhatsApp +91 97780 12116.",
+      "Shop Alfa Platino & Carbonex hockey sticks and Dita Dimple, Dita Smooth, Suprem Alfa & Vicky hockey balls at Sports Mall, Baker Hill, Kottayam.",
     intro:
-      "Wooden and composite field hockey sticks, dimpled turf hockey balls, high-impact shin guards, and grip tapes engineered for school grounds and astro-turf sessions.",
+      "Performance Alfa hockey sticks paired with smooth and dimpled turf hockey balls for school teams, academy drills, and match play.",
     highlights: [
-      "Composite and reinforced wooden hockey sticks in junior and senior lengths",
-      "Smooth and dimpled match hockey balls for grass and astro-turf",
-      "Hard-shell hockey shin guards, mouthguards, and stick grips",
-      "Turf shoes, hockey socks, and stick carry bags",
+      "Alfa Platino & Alfa Carbonex hockey sticks",
+      "Dita Dimple & Dita Smooth match hockey balls",
+      "Suprem Alfa hockey balls",
+      "Vicky Hybrid Training hockey balls",
     ],
     audienceNote: "Supporting school hockey teams, college squads, and academy players.",
     faqs: [
       {
-        question: "How do I choose the right hockey stick length?",
+        question: "Which hockey stick models are in stock?",
         answer:
-          "Standard senior sticks are 36.5 to 37.5 inches, while junior sizes range from 28 to 35 inches depending on height. Call or message us for guidance.",
+          "We carry Alfa Platino and Alfa Carbonex hockey sticks. Message us on WhatsApp to confirm stick weight and bow details.",
       },
       {
         question: "Do you stock dimpled astro-turf hockey balls?",
         answer:
-          "Yes, both smooth practice balls and dimpled turf balls are included in our hockey range.",
+          "Yes — Dita Dimple, Dita Smooth, Suprem Alfa, and Vicky Hybrid training balls are stocked.",
       },
     ],
   },
@@ -357,35 +395,34 @@ export const SPORTS_CATEGORIES: SportCategory[] = [
     number: "09",
     slug: "running-athletics",
     name: "Running & Athletics",
-    tagline: "Explore footwear and athletics gear.",
-    landingTagline: "For every pace and distance.",
-    groups: ["footwear", "apparel", "equipment"],
+    tagline: "Track spikes, throws, hurdles, cones & agility.",
+    groups: ["footwear", "equipment"],
     image: "/images/running-card.webp",
     imageWidth: 800,
     imageHeight: 640,
     featuredOnLandingRange: true,
-    seoTitle: "Running Shoes & Athletics Gear in Kottayam | Sports Mall",
+    seoTitle: "Track Spikes, Throws & Athletics Gear in Kottayam | Sports Mall",
     seoDescription:
-      "Find cushioned running shoes, track spikes, hydration gear and breathable activewear at Sports Mall Kottayam. Call or WhatsApp +91 97780 12116.",
+      "Shop Nivia Zion-1, Spirit 2.0 & Stride 3.0 running spikes, Nelco hammers, Cougar discus, relay batons, speed hurdles & cones at Sports Mall Kottayam.",
     intro:
-      "Whether you are logging morning kilometres in Kottayam, training for 10K road races, or competing in school track & field events, get cushioned running footwear, track spikes, and lightweight apparel.",
+      "Complete track, field, and agility equipment: Nivia running spikes and replacement spike pins, Nelco & Hindu throws, relay batons, hurdles, ladders, and cones for school meets and conditioning.",
     highlights: [
-      "Daily road-running shoes, cushioned trainers, and track spikes",
-      "Moisture-wicking singlets, running shorts, and anti-blister socks",
-      "Relay batons, stopwatches, agility hurdles, and speed ladders",
-      "Waist belts, hydration flasks, caps, and reflective armbands",
+      "Nivia Zion-1, Spirit 2.0 & Stride 3.0 running spikes + replacement spike pins & keys",
+      "Nelco hammer throws, Cougar & Hindu steel discus (1kg, 1.5kg, 1.75kg)",
+      "Cougar & Hytex plastic relay batons",
+      "Nivia speed hurdles (6\", 9\", 12\"), agility sticks, ladders, passing arcs & cones",
     ],
-    audienceNote: "Built for morning runners, marathon clubs, and school athletics meets.",
+    audienceNote: "Built for morning runners, athletics coaches, and school/college meets.",
     faqs: [
       {
-        question: "Do you carry track spikes for school and college athletic meets?",
+        question: "Do you stock track spikes and spare spike pins for school meets?",
         answer:
-          "Yes. Track spikes along with daily cushioned running shoes are part of our Running & Athletics footwear range.",
+          "Yes. We stock Nivia Zion-1, Spirit 2.0, and Stride 3.0 running spikes plus 14-piece replacement spike packs and spike keys.",
       },
       {
-        question: "Can athletics coaches order hurdles, cones, and relay batons?",
+        question: "Can schools order discus, relay batons, hurdles, and cones together?",
         answer:
-          "Yes. Call or WhatsApp +91 97780 12116 for school and academy track-training kits.",
+          "Yes — message +91 97780 12116 on WhatsApp with your school sports meet or coaching list for quick availability and bulk pricing.",
       },
     ],
   },
@@ -393,33 +430,33 @@ export const SPORTS_CATEGORIES: SportCategory[] = [
     number: "10",
     slug: "fitness-gym",
     name: "Fitness & Gym",
-    tagline: "For your next training session.",
-    groups: ["equipment", "apparel", "footwear"],
+    tagline: "Mats, dumbbells, bands, rollers & jump ropes.",
+    groups: ["equipment"],
     image: "/images/fitness-gym.webp",
     imageWidth: 1200,
     imageHeight: 834,
-    seoTitle: "Gym Accessories, Dumbbells & Fitness Gear in Kottayam | Sports Mall",
+    seoTitle: "Yoga Mats, Dumbbells & Home Gym Gear in Kottayam | Sports Mall",
     seoDescription:
-      "Shop dumbbells, kettlebells, yoga mats, resistance bands, gym gloves and training apparel at Sports Mall Kottayam. Call or WhatsApp +91 97780 12116.",
+      "Shop Nivia Spark yoga mats (4–10mm), dumbbells, medicine balls, resistance bands, Airavat/Monzo foam rollers & jump ropes at Sports Mall Kottayam.",
     intro:
-      "Build strength at home or at the gym with hex dumbbells, kettlebells, resistance bands, anti-slip yoga mats, lifting belts, and breathable training shoes and apparel.",
+      "Everything for home workouts and strength conditioning: Nivia Spark yoga mats (4mm to 10mm), dumbbell sets (1–5kg), medicine balls, anti-burst gym balls, resistance bands, foam rollers, and jump ropes.",
     highlights: [
-      "Rubber hex dumbbells, kettlebells, and adjustable home weight sets",
-      "Resistance bands, pull-up bars, skipping ropes, and ab rollers",
-      "TPE & NBR yoga mats, foam rollers, and wrist/lifting straps",
-      "Gym training gloves, shaker bottles, duffle bags, and cross-trainers",
+      "Nivia Spark Yoga Mats in 4mm, 6mm, 8mm & 10mm across 5 colors",
+      "Nivia Dumbbell Sets (1kg–5kg) & Pro Medicine Balls (1kg–5kg)",
+      "Nivia & VectorX stretch/loop bands, Vixen/Sai power grips & push-up bars",
+      "Airavat & Monzo foam rollers, Nivia anti-burst gym balls (65–95cm) & speed ropes",
     ],
-    audienceNote: "For home workouts, strength athletes, and local fitness studios.",
+    audienceNote: "For home workouts, yoga practitioners, strength athletes, and fitness studios.",
     faqs: [
       {
-        question: "Do you stock home-gym essentials like yoga mats and resistance bands?",
+        question: "What thicknesses are available in Nivia Spark Yoga Mats?",
         answer:
-          "Yes. We carry yoga mats, resistance bands, skipping ropes, push-up bars, dumbbells, and kettlebells.",
+          "We carry Nivia Spark Yoga Mats in 4mm, 6mm, 8mm, and 10mm thicknesses across Bottle Green, Navy Blue, Olive Green, Teal Blue, and Wine.",
       },
       {
-        question: "Are lifting belts and wrist wraps available?",
+        question: "Which dumbbell and medicine ball weights are in stock?",
         answer:
-          "Yes, gym gloves, wrist wraps, and lifting support accessories are available in-store.",
+          "Nivia Dumbbell Sets and Pro Medicine Balls are stocked from 1kg through 5kg.",
       },
     ],
   },
@@ -427,67 +464,67 @@ export const SPORTS_CATEGORIES: SportCategory[] = [
     number: "11",
     slug: "swimming",
     name: "Swimming",
-    tagline: "Goggles, caps, swimwear and pool training aids.",
+    tagline: "Goggles, silicone caps, swimwear & kickboards.",
     groups: ["equipment", "apparel"],
     image: "/images/swimming-gear.webp",
     imageWidth: 800,
     imageHeight: 597,
     seoTitle: "Swimming Goggles, Caps & Swimwear in Kottayam | Sports Mall",
     seoDescription:
-      "Buy anti-fog swimming goggles, silicone swim caps, chlorine-resistant swimwear and kickboards at Sports Mall Kottayam. Call or WhatsApp +91 97780 12116.",
+      "Buy Nivia swimming goggles, silicone caps, kickboards, pullbuoys & VectorX/Captain swimwear at Sports Mall, Baker Hill, Kottayam.",
     intro:
-      "Lap-ready essentials for beginners and competitive swimmers: anti-fog UV-protected goggles, comfortable silicone swim caps, chlorine-resistant jammers and suits, plus kickboards and pull buoys.",
+      "Pool-ready gear for kids and adult lap swimmers: 15+ Nivia goggle styles (clear & mirror), silicone caps, ear plugs/nose clips, VectorX & Captain swimsuits, plus kickboards and pullbuoys.",
     highlights: [
-      "Anti-fog clear and tinted swimming goggles for kids and adults",
-      "Tear-resistant silicone and fabric swim caps",
-      "Chlorine-resistant swim trunks, jammers, and one-piece swimwear",
-      "Kickboards, pull buoys, earplugs, nose clips, and waterproof pouches",
+      "Nivia Viper, Unicore, Eliminator, Visor, Pro Mask & Kids swimming goggles + Pro Dive set",
+      "Nivia Pro & Classic adult silicone caps + earplugs & nose clips (VectorX, Nivia, Konex)",
+      "VectorX Zagger / Splasher & Captain swimming costumes",
+      "Nivia Kickboards, Speedboards, Pullbuoys & Eazy Floats",
     ],
     audienceNote: "Great for learn-to-swim batches, school pools, and lap swimmers.",
     faqs: [
       {
-        question: "Do you carry kids’ swimming goggles and kickboards?",
+        question: "Do you stock kids’ swimming goggles, floats, and swimwear?",
         answer:
-          "Yes. We carry junior-fit goggles, silicone caps, and beginner floatation kickboards.",
+          "Yes. We stock Nivia Kiddies Jr., Splash Jr., Scool Jr., Unimask Jr. goggles, Eazy Floats, kickboards, and VectorX Splasher costumes.",
       },
       {
-        question: "Can I check swimwear sizes over WhatsApp?",
+        question: "Are mirrored and prescription-style clear goggles available?",
         answer:
-          "Yes — message +91 97780 12116 with age or waist/chest size and our team will share available options.",
+          "We stock both clear (Viper 2.0, Visor, Sportz) and mirror-tinted (Viper 2.0-M, Unicore 2.0-M) swimming goggles.",
       },
     ],
   },
   {
     number: "12",
-    slug: "cycling",
-    name: "Cycling",
-    tagline: "Helmets, gloves, hydration and riding gear.",
-    groups: ["equipment", "apparel"],
-    image: "/images/cycling-gear.webp",
+    slug: "skating",
+    name: "Skating & Skateboards",
+    tagline: "Inline skates, roller skates, skateboards & helmets.",
+    groups: ["equipment", "footwear"],
+    image: "/images/skating-gear.svg",
     imageWidth: 800,
-    imageHeight: 597,
-    seoTitle: "Cycling Helmets, Gloves & Riding Accessories in Kottayam | Sports Mall",
+    imageHeight: 720,
+    seoTitle: "Inline Skates, Roller Skates & Skateboards in Kottayam | Sports Mall",
     seoDescription:
-      "Shop ventilated cycling helmets, padded gloves, bike lights, locks and hydration bottles at Sports Mall Kottayam. Call or WhatsApp +91 97780 12116.",
+      "Shop Kamachi, Konex, Jonex, KBF & Nivia inline skates, shoe skates, skateboards, kick scooters, 4-in-1 skating kits & helmets at Sports Mall Kottayam.",
     intro:
-      "Stay safe and comfortable on Kottayam’s morning rides with lightweight ventilated helmets, gel-padded cycling gloves, rechargeable LED bike lights, bottle cages, and multi-tools.",
+      "Complete skating lineup for beginners to speed skaters: inline skates, quad/shoe skates, 4-in-1 skating kits, skateboards, kick scooters, helmets, and knee pads.",
     highlights: [
-      "Lightweight ventilated road and MTB cycling helmets",
-      "Gel-padded fingerless and full-finger riding gloves",
-      "Squeeze water bottles, alloy cages, and portable frame pumps",
-      "USB-rechargeable bike lights, heavy-duty locks, and cycling shorts",
+      "Kamachi (K800, K906, K-700), Konex (CLS-990/991/992/1014–1016), Jonex & Nivia skates",
+      "Kamachi PE-11/PE-33/PE-66/PE-77 & KBF 4-in-1 skating combo kits",
+      "Nivia, Jonex, Kamachi & VectorX skateboards + Konex kick scooters",
+      "Kamachi, Laser, KBF & Nivia Protex skating helmets + Chinar padded kneecaps",
     ],
-    audienceNote: "Built for morning riders, commuters, and weekend cycling clubs.",
+    audienceNote: "Popular for kids’ skating academies, beginner rollers, and street riders.",
     faqs: [
       {
-        question: "Do you stock adjustable helmets for both adults and kids?",
+        question: "Do you have complete 4-in-1 skating kits with helmets and pads?",
         answer:
-          "Yes. Our helmets feature dial-fit sizing systems covering youth and adult head circumferences.",
+          "Yes — Kamachi and KBF 4-in-1 kits (covering XS through L sizes) plus standalone helmets and Chinar padded kneecaps are in stock.",
       },
       {
-        question: "Are cycling lights, bells, and locks available?",
+        question: "Are both inline skates and 4-wheel roller/shoe skates available?",
         answer:
-          "Yes, essential safety accessories including front/rear lights, locks, and bottle cages are stocked.",
+          "Yes. We carry inline skates (Kamachi, Konex, Nivia) as well as beginner roller skates and adjustable shoe skates.",
       },
     ],
   },
@@ -495,33 +532,33 @@ export const SPORTS_CATEGORIES: SportCategory[] = [
     number: "13",
     slug: "martial-arts-boxing",
     name: "Martial Arts & Boxing",
-    tagline: "Boxing gloves, wraps, pads and combat gear.",
+    tagline: "USI & RXN gloves, hand wraps, mouthguards & kits.",
     groups: ["equipment", "apparel"],
     image: "/images/boxing-gear.svg",
     imageWidth: 800,
     imageHeight: 720,
-    seoTitle: "Boxing Gloves, Hand Wraps & Martial Arts Gear in Kottayam | Sports Mall",
+    seoTitle: "Boxing Gloves, Wraps & Mouthguards in Kottayam | Sports Mall",
     seoDescription:
-      "Find boxing gloves, cotton hand wraps, focus pads, kicking shields and martial arts gear at Sports Mall Kottayam. Call or WhatsApp +91 97780 12116.",
+      "Shop USI, RXN & Lite Contest boxing & punching gloves, Captain/RXN hand wraps, mouthguards and USI boxing dress at Sports Mall Kottayam.",
     intro:
-      "Train harder with shock-absorbing leather and PU boxing gloves, breathable cotton hand wraps, curved focus mitts, kicking pads, mouthguards, and martial arts uniforms.",
+      "Combat training essentials from USI, RXN, Captain, SSS, and Lite Contest: boxing & bag-punching gloves, 4.5m/5m hand wraps, gel & single mouthguards, and USI boxing uniforms.",
     highlights: [
-      "8 oz to 16 oz training, bag, and sparring boxing gloves",
-      "Cotton hand wraps, gel inner gloves, and boil-and-bite mouthguards",
-      "Curved focus mitts, Muay Thai kick pads, and heavy punching bags",
-      "Karate & taekwondo uniforms, belts, and shin-instep guards",
+      "RXN BG-7, Lite Contest 12oz boxing gloves & USI Bounce/Bouncer punching gloves",
+      "Captain 4.5m & RXN 5m cotton boxing hand wraps + boxing tapes",
+      "USI & SSS gel, neon insta & classic mouthguards (Junior & Senior)",
+      "USI Boxing Dress (Sizes 32–40)",
     ],
-    audienceNote: "Ideal for boxing gyms, fitness kickboxing, and martial arts dojos.",
+    audienceNote: "Ideal for boxing gyms, fitness kickboxing, and school/college combat sports.",
     faqs: [
       {
-        question: "Which boxing glove weight (oz) is right for bag work vs sparring?",
+        question: "Do you carry both junior and senior mouthguards and wraps?",
         answer:
-          "10–12 oz gloves are common for bag work and fitness classes, while 14–16 oz gloves provide extra padding for sparring. Our team can help you pick the right fit.",
+          "Yes — USI and SSS mouthguards are stocked in Junior and Senior sizes along with Captain 4.5m and RXN 5m wraps.",
       },
       {
-        question: "Do you sell focus pads and hand wraps separately?",
+        question: "Which boxing gloves are available for bag work vs sparring?",
         answer:
-          "Yes, cotton hand wraps, mouthguards, and coach focus pads are available individually.",
+          "We carry USI Bounce/Bouncer punching gloves for bag/pad work plus RXN BG-7 and Lite Contest 12oz boxing gloves.",
       },
     ],
   },
@@ -529,67 +566,168 @@ export const SPORTS_CATEGORIES: SportCategory[] = [
     number: "14",
     slug: "indoor-games",
     name: "Indoor Games",
-    tagline: "Chess, carrom, dartboards and recreational kits.",
+    tagline: "Carrom boards, chess sets, magnetic darts & ludo.",
     groups: ["equipment"],
     image: "/images/indoor-games-gear.svg",
     imageWidth: 800,
     imageHeight: 720,
     seoTitle: "Carrom Boards, Chess Sets & Indoor Games in Kottayam | Sports Mall",
     seoDescription:
-      "Shop tournament carrom boards, chess sets, dartboards and indoor recreation gear at Sports Mall Kottayam. Call or WhatsApp +91 97780 12116.",
+      "Shop Mallet & Blackcat carrom boards, Asmi/Vixen strikers, Vixen chess sets, magnetic dartboards, snooker & ludo at Sports Mall Kottayam.",
     intro:
-      "Classic indoor competition and family recreation: waterproof ply carrom boards, tournament Staunton chess boards and clocks, bristle dartboards, and indoor recreation sets.",
+      "Over 50 indoor and tabletop games: carrom boards, stands, coins, strikers & boric powder, tournament & magnetic chess sets, magnetic dartboards, baby snooker, dominoes, and ludo.",
     highlights: [
-      "Club and tournament ply carrom boards, coins, strikers, and boric powder",
-      "Roll-up vinyl & wooden tournament chess sets with weighted pieces",
-      "Magnetic and bristle dartboards with brass-tipped darts",
-      "Skipping ropes, ludo, and school indoor-room game packs",
+      "Mallet & Blackcat carrom boards, SEI/10-Star stands, Asmi/Vixen strikers & SSS/Disco powder",
+      "Vixen VX-100/VX-300, Chanakya, King & magnetic/challenger chess sets",
+      "Magnetic dartboards in medium, large, blister & pin styles",
+      "Baby Snooker, Ratnas Dominoes, Housie, Crossword & Snake & Ladder/Ludo sets",
     ],
-    audienceNote: "Popular for homes, schools, clubs, and corporate recreation lounges.",
+    audienceNote: "Popular for homes, schools, clubs, and hostel recreation lounges.",
     faqs: [
       {
-        question: "Do you carry full-size tournament carrom boards?",
+        question: "Do you sell carrom strikers, coins, powder, and stands separately?",
         answer:
-          "Yes. We stock full-size ply carrom boards along with acrylic tournament strikers and coin sets.",
+          "Yes — Asmi, Dizitel, and Vixen strikers, wooden/club coins, Disco & SSS powder, and SEI carrom stands are all sold individually.",
       },
       {
-        question: "Are roll-up school tournament chess boards available?",
+        question: "Are magnetic travel chess and ludo boards available?",
         answer:
-          "Yes, FIDE-size vinyl roll-up chess mats and weighted Staunton pieces are available.",
+          "Yes, we carry magnetic chess sets as well as magnetic travelling Snake & Ladder/Ludo boards.",
       },
     ],
   },
   {
     number: "15",
+    slug: "team-sports",
+    name: "Handball, Netball & Rugby",
+    tagline: "Nivia handballs & netballs plus Sui rugby ball.",
+    groups: ["equipment"],
+    image: "/images/team-sports-gear.svg",
+    imageWidth: 800,
+    imageHeight: 720,
+    seoTitle: "Handballs, Netballs & Rugby Balls in Kottayam | Sports Mall",
+    seoDescription:
+      "Buy Nivia Trainer, Synthetic & Ultima handballs (Men/Women/Sub-Jr), Nivia netballs and Sui Legend rugby ball at Sports Mall Kottayam.",
+    intro:
+      "Dedicated court and field balls for colleges, schools, and clubs: Nivia Men, Women, and Sub-Junior handballs, Nivia Synthetic Netballs, and Sui Legend Rugby Ball.",
+    highlights: [
+      "Nivia Ultima, Trainer & Synthetic Handballs (Men, Women & Sub-Junior)",
+      "Nivia Synthetic Netballs (Blue & Floro Pink)",
+      "Sui Legend Rugby Ball",
+    ],
+    audienceNote: "Stocked for school/college physical education departments and club tournaments.",
+    faqs: [
+      {
+        question: "Do you carry handballs in Men’s, Women’s, and Sub-Junior sizes?",
+        answer:
+          "Yes — Nivia Trainer, Synthetic, and Ultima handballs are available across Men’s, Women’s, and Sub-Junior sizes.",
+      },
+      {
+        question: "Can PE departments order netballs and rugby balls in bulk?",
+        answer:
+          "Yes, call or WhatsApp +91 97780 12116 for institutional orders.",
+      },
+    ],
+  },
+  {
+    number: "16",
+    slug: "coaching-referee",
+    name: "Coaching & Referee Gear",
+    tagline: "Fox 40 & Acme whistles, stopwatches, flags & cards.",
+    groups: ["equipment"],
+    image: "/images/referee-gear.svg",
+    imageWidth: 800,
+    imageHeight: 720,
+    seoTitle: "Fox 40 Whistles, Stopwatches & Referee Gear in Kottayam | Sports Mall",
+    seoDescription:
+      "Shop Fox 40 Micro, Acme Tornado & Dolfin whistles, Nivia JS-307 digital stopwatches, referee flags, cards & frisbees at Sports Mall Kottayam.",
+    intro:
+      "Match-official and coaching essentials trusted by Kottayam referees and PE teachers: Fox 40, Acme, and Dolfin Molten whistles, Nivia digital stopwatches, referee flags, cards, and frisbees.",
+    highlights: [
+      "Fox 40 Micro & Imported Mix, Acme Tornado & Dolfin Molten whistles",
+      "Nivia JS-307 Digital Stopwatch",
+      "Nivia Referee Cards, Referee Flags & Ball Inflator Needles",
+      "Nivia Large & Small Frisbees",
+    ],
+    audienceNote: "Essential kit for match referees, PE coaches, and tournament organizers.",
+    faqs: [
+      {
+        question: "Do you stock original Fox 40 and Acme Tornado pealess whistles?",
+        answer:
+          "Yes — Fox 40 Micro, Fox 40 Imported Mix, Acme Tornado, and Dolfin Molten whistles are all in stock.",
+      },
+      {
+        question: "Are referee cards, flags, and digital stopwatches available?",
+        answer:
+          "Yes, Nivia JS-307 digital stopwatches, referee flags, and card sets are kept ready in-store.",
+      },
+    ],
+  },
+  {
+    number: "17",
     slug: "sportswear-accessories",
     name: "Sportswear & Accessories",
-    tagline: "Apparel and accessories for every game.",
-    groups: ["apparel", "footwear"],
+    tagline: "Compression wear, shorts, socks, bags, bottles & supports.",
+    groups: ["apparel", "equipment"],
     image: "/images/sportswear-tee.webp",
     imageWidth: 672,
     imageHeight: 594,
-    seoTitle: "Sportswear, Jerseys & Athletic Accessories in Kottayam | Sports Mall",
+    seoTitle: "Compression Wear, Shorts, Socks & Bags in Kottayam | Sports Mall",
     seoDescription:
-      "Explore breathable dry-fit t-shirts, track pants, shorts, sports socks, caps and kit bags at Sports Mall Kottayam. Call or WhatsApp +91 97780 12116.",
+      "Shop Captain compression tees/tights, Spoton & Captain shorts, Nivia/Li-Ning/Captain socks, duffel bags, sippers & knee/ankle supports at Sports Mall Kottayam.",
     intro:
-      "Stay cool in Kerala’s climate with lightweight dry-fit tees, breathable shorts, tracksuits, cushioned athletic socks, duffle bags, caps, and stainless hydration bottles.",
+      "Full athletic apparel, recovery supports, and everyday carry: Captain compression wear & shorts, Spoton shorts, Nivia/Li-Ning/Captain socks, duffel & trekking bags, shakers, microfiber towels, and joint supports.",
     highlights: [
-      "Moisture-wicking dry-fit t-shirts, polos, and sleeveless training tops",
-      "Four-way stretch athletic shorts, track pants, and compression tights",
-      "Cushioned crew & ankle sports socks, sweatbands, and sports caps",
-      "Gym duffle bags, drawstring sacks, shoe bags, and insulated flasks",
+      "Captain Compression tees, tights, 3/4ths, shorts, UV arm sleeves, bibs & Airoswift/Metro shorts",
+      "Spoton Shorts (S–XXL) plus Nivia, Li-Ning & Captain crew, ankle & bamboo no-skid socks",
+      "Captain duffel/trekking bags, Li-Ning backpacks, Camo round bags, 750ml bottles & shakers",
+      "Captain 3D knee supports, Pro-09 pairs, elbow & ankle caps + microfiber towels",
     ],
     audienceNote: "Built for everyday training, travel teams, and active lifestyles in Kottayam.",
     faqs: [
       {
-        question: "Can schools or clubs order matching team jerseys and tracksuits?",
+        question: "What compression wear and shorts sizes are stocked?",
         answer:
-          "Yes. Call or WhatsApp +91 97780 12116 with your team quantity and size breakdown.",
+          "Captain compression wear and Spoton/Captain outer shorts are available across standard S to XXL sizes. Tap WhatsApp to check exact fit availability.",
       },
       {
-        question: "What sizes are stocked in dry-fit tees and shorts?",
+        question: "Do you stock knee, elbow, and ankle supports?",
         answer:
-          "We carry youth sizes through adult XXL across training tops, shorts, and track pants.",
+          "Yes — Captain 3D Knee Supporters, Pro-09 Knee Supports, Wonder Kneecaps, Elbow Comfort, and Ankle Caps are in stock.",
+      },
+    ],
+  },
+  {
+    number: "18",
+    slug: "cycling",
+    name: "Cycling",
+    tagline: "Cycle pumps & riding accessories.",
+    groups: ["equipment"],
+    image: "/images/cycling-gear.webp",
+    imageWidth: 800,
+    imageHeight: 597,
+    seoTitle: "Cycling Pumps & Riding Accessories in Kottayam | Sports Mall",
+    seoDescription:
+      "Shop Vixen Go Air cycle pumps and hydration bottles/riding accessories at Sports Mall, Baker Hill, Kottayam. Call or WhatsApp +91 97780 12116.",
+    intro:
+      "Keep your tires inflated and stay hydrated on Kottayam’s morning rides with Vixen Go Air cycle pumps alongside sports bottles, microfiber towels, and UV arm sleeves.",
+    highlights: [
+      "Vixen Go Air portable cycle pumps",
+      "Sports hydration bottles & sippers (Nivia & Captain)",
+      "Captain UV Pro arm sleeves for sun protection on rides",
+      "Compact backpacks (10Ltr) & microfiber towels",
+    ],
+    audienceNote: "Useful essentials for daily commuters and weekend riders in Kottayam.",
+    faqs: [
+      {
+        question: "Do you carry portable cycle pumps and riding bottles?",
+        answer:
+          "Yes — Vixen Go Air cycle pumps and Nivia/Captain hydration bottles are stocked in-store.",
+      },
+      {
+        question: "Can I check upcoming cycling helmets or accessories via WhatsApp?",
+        answer:
+          "Yes, message +91 97780 12116 on WhatsApp and our team can confirm current cycling accessories and special requests.",
       },
     ],
   },

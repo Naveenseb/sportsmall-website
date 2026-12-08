@@ -1,0 +1,6219 @@
+{
+  "cricket": {
+    "totalModels": 106,
+    "totalSkus": 117,
+    "subCategories": [
+      "Bats, Sets & Knocking",
+      "Stumps & Bat Grips",
+      "Cricket Footwear",
+      "Helmets, Gloves & Protection",
+      "Cricket Kit Bags",
+      "Tennis & Wind Cricket Balls",
+      "Leather, Rubber & Wind Balls"
+    ],
+    "brands": [
+      "BDM",
+      "CAMPUS",
+      "COSCO",
+      "GLS",
+      "GURU",
+      "HI-TEC",
+      "HUNDRED",
+      "KAIZEN",
+      "MALLET",
+      "MONZO",
+      "NIVIA",
+      "PHANTOM",
+      "RSD",
+      "SG",
+      "SIXIT",
+      "SNIPER",
+      "STUMBER",
+      "VICKY",
+      "VIXEN"
+    ],
+    "items": [
+      {
+        "brand": "VIXEN",
+        "name": "Cricket Set Mania Kids",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GLS",
+        "name": "Cricket Bat Scoop Black Cobra Hard",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Cricket Bat Scoop Burn County Soft",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Cricket Bat Scoop T-1000",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "BDM",
+        "name": "Cricket Bat Clubmaster",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Stump Set Plastic Spring 3 Stump",
+        "subCategory": "Stumps & Bat Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GLS",
+        "name": "Cricket Bat Scoop Venom Soft",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Cricket Set Mania Full",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Hyperturf 4M023",
+        "subCategory": "Cricket Footwear",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Pitch Force Ltd Edn 4M102",
+        "subCategory": "Cricket Footwear",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Cricket Helmet Club",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [
+          "Size S",
+          "Size M",
+          "Size L"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "SG",
+        "name": "Cricket Helmet Blazetech",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [
+          "Size S",
+          "Size M"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "SG",
+        "name": "Helmet Blazetech",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Cricket Helmet Savage Tech",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [
+          "Size S",
+          "Size M",
+          "Size L"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Stump Soldier",
+        "subCategory": "Stumps & Bat Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Stump Champion-thin",
+        "subCategory": "Stumps & Bat Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "MONZO",
+        "name": "Stump Set Plastic",
+        "subCategory": "Stumps & Bat Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "MONZO",
+        "name": "Stump Set Plastic Kids",
+        "subCategory": "Stumps & Bat Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "COSCO",
+        "name": "Stump Set Plastic",
+        "subCategory": "Stumps & Bat Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "MALLET",
+        "name": "Stump Set Plastic Full",
+        "subCategory": "Stumps & Bat Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "MONZO",
+        "name": "Stump Set Plastic Spring 3 Stump",
+        "subCategory": "Stumps & Bat Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Abdominal Guard Ace Adult Black",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Abdominal Guard Ace Youth Black",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Abdominal Guard Ultra 10 Star Medium",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HI-TEC",
+        "name": "Abdominal Guard Small",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HI-TEC",
+        "name": "Abdominal Guard Medium",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HI-TEC",
+        "name": "Abdominal Guard Large",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Abdominal Guard Litevate Youth",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Abdominal Guard Litevate Adult",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GLS",
+        "name": "Bag Cricket Alcazo",
+        "subCategory": "Cricket Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GLS",
+        "name": "Bag Cricket Grand",
+        "subCategory": "Cricket Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GLS",
+        "name": "Bag Cricket Quest",
+        "subCategory": "Cricket Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Bag Cricket Smartpak Wheel",
+        "subCategory": "Cricket Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GLS",
+        "name": "Bag Cricket Super Select Wheel",
+        "subCategory": "Cricket Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Batting Gloves Shield Junior RH",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Batting Gloves Shield Adult LH",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Batting Gloves Shield Youth RH",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAMPUS",
+        "name": "Batting Gloves Full",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Batting Gloves Klr Club",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Batting Gloves Thunder PRO",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAMPUS",
+        "name": "Batting Gloves Junior",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Wicketkeeping Gloves RP-17 Club Youth",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Wicketkeeping Gloves RP-17 League Adult",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "RSD",
+        "name": "Wicketkeeping Gloves Prolite",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Wicketkeeping Gloves Club",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Wicketkeeping Gloves Shield",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SIXIT",
+        "name": "Tennis Ball Lite",
+        "subCategory": "Tennis & Wind Cricket Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SIXIT",
+        "name": "Tennis Ball Heavy",
+        "subCategory": "Tennis & Wind Cricket Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VICKY",
+        "name": "Tennis Ball Light",
+        "subCategory": "Tennis & Wind Cricket Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VICKY",
+        "name": "Tennis Ball Heavy Yellow",
+        "subCategory": "Tennis & Wind Cricket Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GURU",
+        "name": "Tennis Ball Light Yellow",
+        "subCategory": "Tennis & Wind Cricket Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GURU",
+        "name": "Tennis Ball Heavy Red",
+        "subCategory": "Tennis & Wind Cricket Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Tennis Ball Light Yellow",
+        "subCategory": "Tennis & Wind Cricket Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Tennis Ball Heavy Red",
+        "subCategory": "Tennis & Wind Cricket Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KAIZEN",
+        "name": "Tennis Ball Light Yellow",
+        "subCategory": "Tennis & Wind Cricket Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "MALLET",
+        "name": "Tennis Ball Sei Light",
+        "subCategory": "Tennis & Wind Cricket Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SNIPER",
+        "name": "Tennis Ball Light",
+        "subCategory": "Tennis & Wind Cricket Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VICKY",
+        "name": "Tennis Ball Suprem",
+        "subCategory": "Tennis & Wind Cricket Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "BDM",
+        "name": "Leatherball Bdmplayersaut",
+        "subCategory": "Leather, Rubber & Wind Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Leatherball Club Red 4 PS",
+        "subCategory": "Leather, Rubber & Wind Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Leatherball Bouncr",
+        "subCategory": "Leather, Rubber & Wind Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "BDM",
+        "name": "Leatherball Worldcup",
+        "subCategory": "Leather, Rubber & Wind Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "STUMBER",
+        "name": "Rubber Ball",
+        "subCategory": "Leather, Rubber & Wind Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Cricket Bat Klr Flicker",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Cricket Bat HP Flicker",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Cricket Bat Nexus Xtreme(ew)",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Cricket Bat Thunder Plus",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Cricket Bat Thunder PRO",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Cricket Bat Strokewell Classic",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Cricket Bat Scorer Classic",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "BDM",
+        "name": "Cricket Bat Super Jock(ew)",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "BDM",
+        "name": "Cricket Bat PRO",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "BDM",
+        "name": "Cricket Bat Playersauto",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "BDM",
+        "name": "Cricket Bat Hammer",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "BDM",
+        "name": "Cricket Bat Dyna Drive(ew)",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Bat Grip VX Coil",
+        "subCategory": "Stumps & Bat Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Bat Grip VX Octopus",
+        "subCategory": "Stumps & Bat Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HI-TEC",
+        "name": "Bat Grip VX",
+        "subCategory": "Stumps & Bat Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VICKY",
+        "name": "Bat Grip Ribz",
+        "subCategory": "Stumps & Bat Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VICKY",
+        "name": "Bat Grip Octopus",
+        "subCategory": "Stumps & Bat Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VICKY",
+        "name": "Bat Grip Combi",
+        "subCategory": "Stumps & Bat Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VICKY",
+        "name": "Bat Grip Metalica",
+        "subCategory": "Stumps & Bat Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "MONZO",
+        "name": "Sports Glove Tennis Tiger",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [
+          "Size S",
+          "Size M",
+          "Size L"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "MONZO",
+        "name": "Sports Glove Tennis",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [
+          "Size L",
+          "Size M",
+          "Size S"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "SG",
+        "name": "Elbow Guard Test",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Elbow Guard Hilite",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Elbow Guard Club",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Chest Guard Supalite",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Chest Guard Supalite Youth",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "BDM",
+        "name": "Thigh Pad Armstrong",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Thigh Pad PU",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Thigh Pad Super Test",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SG",
+        "name": "Thigh Pad Club",
+        "subCategory": "Helmets, Gloves & Protection",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Hammer Wooden Premium",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Hammer Wooden",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Hammer Wooden Practice",
+        "subCategory": "Bats, Sets & Knocking",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "PHANTOM",
+        "name": "BALL WIND i-20",
+        "subCategory": "Leather, Rubber & Wind Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "PHANTOM",
+        "name": "BALL WIND i-10",
+        "subCategory": "Leather, Rubber & Wind Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "MONZO",
+        "name": "Ball Wind Fusion",
+        "subCategory": "Leather, Rubber & Wind Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Tennis Ball Heavy Weight Multi Colour",
+        "subCategory": "Tennis & Wind Cricket Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Tennis Ball L/W Yellow",
+        "subCategory": "Tennis & Wind Cricket Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Tennis Ball H/W Red",
+        "subCategory": "Tennis & Wind Cricket Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Bounce Cricket Shoe",
+        "subCategory": "Cricket Footwear",
+        "variants": [
+          "White/Daphne Blue",
+          "White/Turquoise"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Crick-500 2.0 Shoe- White/Yellow",
+        "subCategory": "Cricket Footwear",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Yorker 2.0 Cricket Shoes",
+        "subCategory": "Cricket Footwear",
+        "variants": [
+          "Blue / Lime",
+          "Navy / Orange"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Crick - 500 2.0 Kids Shoe-White/Yellow",
+        "subCategory": "Cricket Footwear",
+        "variants": [],
+        "skuCount": 1
+      }
+    ]
+  },
+  "football": {
+    "totalModels": 112,
+    "totalSkus": 187,
+    "subCategories": [
+      "Footballs",
+      "Football Studs (Ground Boots)",
+      "Shin Guards & Supporters",
+      "Goalkeeper Gloves",
+      "Goal Nets",
+      "Football & Grip Socks",
+      "Turf Shoes (TF)",
+      "Boot & Kit Bags"
+    ],
+    "brands": [
+      "ANZA",
+      "CAPTAIN",
+      "FELO",
+      "KAIZEN",
+      "NIVIA",
+      "PASPORTS",
+      "PUKS",
+      "SPIKA",
+      "TIGLON"
+    ],
+    "items": [
+      {
+        "brand": "KAIZEN",
+        "name": "Football Super Heroes",
+        "subCategory": "Footballs",
+        "variants": [
+          "Size 3"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "FELO",
+        "name": "Focus",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 4",
+          "Size 5",
+          "Size 8",
+          "Size 9"
+        ],
+        "skuCount": 4
+      },
+      {
+        "brand": "FELO",
+        "name": "Genesis",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 1",
+          "Size 2",
+          "Size 3",
+          "Size 4",
+          "Size 5",
+          "Size 6",
+          "Size 7",
+          "Size 8",
+          "Size 9",
+          "Size 10"
+        ],
+        "skuCount": 10
+      },
+      {
+        "brand": "PUKS",
+        "name": "Delta",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 4",
+          "Size 5",
+          "Size 6",
+          "Size 7",
+          "Size 8",
+          "Size 9"
+        ],
+        "skuCount": 6
+      },
+      {
+        "brand": "PUKS",
+        "name": "HI-9",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 6",
+          "Size 7",
+          "Size 8",
+          "Size 9"
+        ],
+        "skuCount": 4
+      },
+      {
+        "brand": "PUKS",
+        "name": "Bruyne",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 6",
+          "Size 7",
+          "Size 8"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "PUKS",
+        "name": "Fly Zoomex",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 6",
+          "Size 7",
+          "Size 8",
+          "Size 9"
+        ],
+        "skuCount": 4
+      },
+      {
+        "brand": "FELO",
+        "name": "King",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 4",
+          "Size 5",
+          "Size 6",
+          "Size 8",
+          "Size 9"
+        ],
+        "skuCount": 5
+      },
+      {
+        "brand": "PUKS",
+        "name": "MF 100",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 4",
+          "Size 5",
+          "Size 6",
+          "Size 7",
+          "Size 9",
+          "Size 8"
+        ],
+        "skuCount": 6
+      },
+      {
+        "brand": "PUKS",
+        "name": "P-05",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 7",
+          "Size 8"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "PASPORTS",
+        "name": "Shinguard",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "TIGLON",
+        "name": "Shinguard",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Synthetic Football",
+        "subCategory": "Footballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Trainer Synthetic Football",
+        "subCategory": "Footballs",
+        "variants": [
+          "Size 5"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Classic Football Synthetic",
+        "subCategory": "Footballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Shining Star Football",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Classic With Sleeve-Shin Guard",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [
+          "Size L",
+          "Size M"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Kross World Argentina F.Ball",
+        "subCategory": "Footballs",
+        "variants": [
+          "Size 5"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Kross World England F.Ball",
+        "subCategory": "Footballs",
+        "variants": [
+          "Size 5"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Air Strike F.B G/Keeper Gloves Blue/Yellow",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [
+          "Size L",
+          "Size M",
+          "Size S",
+          "Size XL"
+        ],
+        "skuCount": 4
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Torrido Goal Keeper Gloves Small",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Classic Shin Guard",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Classic Shin Guard Medium",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Speedy Shin Guard With Ankle",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [
+          "Medium"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Club Shinguard",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Wisdom-2018 Shinguard Large",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Wisdom-2018 Shinguard Medium",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Wisdom-2018 Shinguard Small",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [
+          "White"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Training Junior Shinguard",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Torrido Goal Keeper Gloves",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Web F.B G/Keeper Glove Small",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Web F.B G/Keeper Glove Extra Small",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Web F.B G/Keeper Gloves Large",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Web F.B G/Keeper Gloves Medium",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Spider F.B G/Keeper Gloves Large Blue",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Spider F.B G/Keeper Gloves Extra Large Black",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Spider F.B G/Keeper Gloves Medium Blue",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Air Strike Shin Guard Green",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Air Strike Shin Guard Sky Blue",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Shastra Goal Keeper Glove",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [
+          "Medium"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Blaze F.B G/Keeper Glove Large",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Blaze F.B G/Keeper Glove Medium",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Blaze F.B G/Keeper Glove Extra Small",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Ashtang Goal Keeper Glove Green",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [
+          "Large",
+          "Small",
+          "X- Large"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Finger Saver Goal Keeper Gloves",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [
+          "Large",
+          "Medium",
+          "Small"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Safari Goal Keeper Glove-Large",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Safari Goal Keeper Glove-Medium",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Safari Goal Keeper Glove-Extra Large",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Ashtang Goal Keeper Glove Black",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [
+          "Medium"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Performance Shin Guard-Large F.Green",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Performance Shin Guard-Medium Sky Blue",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Performance Shin Guard-Small F.Green",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Aura Goal Keeper Glove",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [
+          "Size M"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Football Net 7.32X2.44M Net Hole 15cm Material Cotton",
+        "subCategory": "Goal Nets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Encounter 3.0 Stocking-Black",
+        "subCategory": "Football & Grip Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Encounter 3.0 Stocking-Sky/Blue",
+        "subCategory": "Football & Grip Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Rabona 2.0 Stocking-Yellow/Black",
+        "subCategory": "Football & Grip Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Classic 2.0 Stocking-White/Black",
+        "subCategory": "Football & Grip Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Football Socks- Red/White",
+        "subCategory": "Football & Grip Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Ashtang Grip Stocking-Black/Red",
+        "subCategory": "Football & Grip Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Ashtang Grip Stocking-Yellow/Black",
+        "subCategory": "Football & Grip Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Airstrike Shin Guard Small-Green",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Airstrike Shin Guard Small-Sky Blue",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Airstrike Shin Guard Extra Small- Green",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Encounter Goal Keeper Glove-Large",
+        "subCategory": "Goalkeeper Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Dominator 3.0 Football",
+        "subCategory": "Footballs",
+        "variants": [
+          "Size 5"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Encounter 12 Football Stud-Green Glow",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Encounter 12 Football Stud-Malibu Blue",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Encounter 12 Kids Football Stud-Cloud Cream",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Encounter 12 Kids Football Stud-Green Glow",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Encounter 12 Kids Football Stud-Malibu Blue",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Encounter 12 Turf Shoes-Cloud Cream",
+        "subCategory": "Turf Shoes (TF)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Encounter 12 Turf Shoes-Sunflower",
+        "subCategory": "Turf Shoes (TF)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Encounter 12 Turf Shoes-Malibu Blue",
+        "subCategory": "Turf Shoes (TF)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Encounter 12 Kids Turf Shoes-Malibu Blue",
+        "subCategory": "Turf Shoes (TF)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Ashtang 3.0 Football Stud",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Soothing Sea / Orange",
+          "Black / White"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Safari 2.0 Football Stud-D.Green",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Aura Football Stud",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "F.Green",
+          "Magic Blue"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Aura Turf Football Shoe-Floro Green",
+        "subCategory": "Turf Shoes (TF)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Aura Turf Football Shoe-Magic Blue",
+        "subCategory": "Turf Shoes (TF)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Shastra 2.0 Football Shoe Stud- Black Aqua",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Shastra 2.0 Football Shoe Stud- Lake Blue",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Safari 2.0 Turf Football Shoe- White/Green",
+        "subCategory": "Turf Shoes (TF)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Safari 2.0 Turf Football Shoe-D.Green",
+        "subCategory": "Turf Shoes (TF)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Carbonite 8.0 Crest Turf Football Shoe- W.Yellow",
+        "subCategory": "Turf Shoes (TF)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Ashtang 3.0 Football Turf Shoe- Black/White",
+        "subCategory": "Turf Shoes (TF)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Soccer Plus Double Layer",
+        "subCategory": "Football & Grip Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Premier Football",
+        "subCategory": "Footballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Shinguard Bullet",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Shinguard - Hemra X09",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Shinguard Supporter(pair)",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SPIKA",
+        "name": "Ranger",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 6",
+          "Size 7",
+          "Size 8",
+          "Size 9",
+          "Size 10"
+        ],
+        "skuCount": 5
+      },
+      {
+        "brand": "SPIKA",
+        "name": "Gloria",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 8",
+          "Size 6"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "SPIKA",
+        "name": "S50",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 5",
+          "Size 6",
+          "Size 7",
+          "Size 8",
+          "Size 9",
+          "Size 10"
+        ],
+        "skuCount": 6
+      },
+      {
+        "brand": "SPIKA",
+        "name": "Rado",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 6",
+          "Size 7",
+          "Size 8",
+          "Size 10"
+        ],
+        "skuCount": 4
+      },
+      {
+        "brand": "SPIKA",
+        "name": "Tornado",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 6",
+          "Size 7",
+          "Size 9",
+          "Size 10"
+        ],
+        "skuCount": 4
+      },
+      {
+        "brand": "SPIKA",
+        "name": "Cyclone",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 6",
+          "Size 8",
+          "Size 9"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "SPIKA",
+        "name": "S90 Reaper",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 8"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "SPIKA",
+        "name": "King",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 10"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "SPIKA",
+        "name": "Xogo",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 5",
+          "Size 6",
+          "Size 7",
+          "Size 8",
+          "Size 9",
+          "Size 10"
+        ],
+        "skuCount": 6
+      },
+      {
+        "brand": "SPIKA",
+        "name": "Shinguard Star",
+        "subCategory": "Shin Guards & Supporters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SPIKA",
+        "name": "Don",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 7",
+          "Size 8",
+          "Size 9",
+          "Size 10"
+        ],
+        "skuCount": 4
+      },
+      {
+        "brand": "SPIKA",
+        "name": "HI Power",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [
+          "Size 8",
+          "Size 9",
+          "Size 6",
+          "Size 7"
+        ],
+        "skuCount": 4
+      },
+      {
+        "brand": "ANZA",
+        "name": "MI FS",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "ANZA",
+        "name": "Zizou FS",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "ANZA",
+        "name": "Jun 2 FS",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "ANZA",
+        "name": "Attitude FS",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "ANZA",
+        "name": "Instinct",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "ANZA",
+        "name": "Zeero G Lite",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "ANZA",
+        "name": "RS Striker",
+        "subCategory": "Football Studs (Ground Boots)",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "ANZA",
+        "name": "Grip Socks",
+        "subCategory": "Football & Grip Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "ANZA",
+        "name": "Bag",
+        "subCategory": "Boot & Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      }
+    ]
+  },
+  "team-sports": {
+    "totalModels": 10,
+    "totalSkus": 11,
+    "subCategories": [
+      "Rugby Balls",
+      "Handballs",
+      "Netballs"
+    ],
+    "brands": [
+      "NIVIA",
+      "SUI"
+    ],
+    "items": [
+      {
+        "brand": "SUI",
+        "name": "Rugby Ball Legend",
+        "subCategory": "Rugby Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Trainer Handball Men",
+        "subCategory": "Handballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Trainer Handball Women",
+        "subCategory": "Handballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Handball Trainer Sub-Junior",
+        "subCategory": "Handballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Synthetic Handball Men",
+        "subCategory": "Handballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Synthetic Handball Women",
+        "subCategory": "Handballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Syn. H.Ball Sub Junior",
+        "subCategory": "Handballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Synthetic Net Ball Blue",
+        "subCategory": "Netballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Synthetic Net Ball F.Pink",
+        "subCategory": "Netballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Ultima Handball",
+        "subCategory": "Handballs",
+        "variants": [
+          "Men",
+          "Women"
+        ],
+        "skuCount": 2
+      }
+    ]
+  },
+  "hockey": {
+    "totalModels": 6,
+    "totalSkus": 6,
+    "subCategories": [
+      "Hockey Sticks",
+      "Hockey Balls"
+    ],
+    "brands": [
+      "ALFA",
+      "DITA",
+      "SUPREM",
+      "VICKY"
+    ],
+    "items": [
+      {
+        "brand": "ALFA",
+        "name": "Hockey Stick Platino",
+        "subCategory": "Hockey Sticks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "ALFA",
+        "name": "Hockey Stick Carbonex",
+        "subCategory": "Hockey Sticks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "DITA",
+        "name": "Hockey Ball Dimple",
+        "subCategory": "Hockey Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SUPREM",
+        "name": "Hockey Ball Alfa",
+        "subCategory": "Hockey Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VICKY",
+        "name": "Hockey Ball Hybrid Training",
+        "subCategory": "Hockey Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "DITA",
+        "name": "Hockey Ball Smooth",
+        "subCategory": "Hockey Balls",
+        "variants": [],
+        "skuCount": 1
+      }
+    ]
+  },
+  "fitness-gym": {
+    "totalModels": 60,
+    "totalSkus": 99,
+    "subCategories": [
+      "Foam Rollers, Gym Balls & Misc",
+      "Resistance Bands & Strength",
+      "Skipping & Jump Ropes",
+      "Yoga Mats",
+      "Weights & Medicine Balls"
+    ],
+    "brands": [
+      "AIRAVAT",
+      "CAPTAIN",
+      "LASER",
+      "MONZO",
+      "NIVIA",
+      "RAF",
+      "SAI",
+      "VECTORX",
+      "VICKY",
+      "VIXEN"
+    ],
+    "items": [
+      {
+        "brand": "VIXEN",
+        "name": "Hoola Hoops 24\"",
+        "subCategory": "Foam Rollers, Gym Balls & Misc",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "AIRAVAT",
+        "name": "FOAM ROLLER 33 cm",
+        "subCategory": "Foam Rollers, Gym Balls & Misc",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "AIRAVAT",
+        "name": "FOAM ROLLER 45 cm",
+        "subCategory": "Foam Rollers, Gym Balls & Misc",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "MONZO",
+        "name": "EVA Foam Roller 13\"",
+        "subCategory": "Foam Rollers, Gym Balls & Misc",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "MONZO",
+        "name": "EVA Foam Roller 18\"",
+        "subCategory": "Foam Rollers, Gym Balls & Misc",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VECTORX",
+        "name": "Loop Band Light",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VECTORX",
+        "name": "Loop Band Medium",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VECTORX",
+        "name": "Loop Band Heavy",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "MONZO",
+        "name": "Expander Ring Light",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "MONZO",
+        "name": "Expander Ring Medium",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Skipping Rope Rise UP",
+        "subCategory": "Skipping & Jump Ropes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Skipping Rope Speed 100",
+        "subCategory": "Skipping & Jump Ropes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Skipping Rope Speed 400",
+        "subCategory": "Skipping & Jump Ropes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "MONZO",
+        "name": "Skipping Rope SR 10",
+        "subCategory": "Skipping & Jump Ropes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Skipping Rope VX 20 Plastic",
+        "subCategory": "Skipping & Jump Ropes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Skipping Rope Tuk Tuk",
+        "subCategory": "Skipping & Jump Ropes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Power Grip Adj Counter Force",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Power Grip Adj Yoyo",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Power Grip Adjustable MF-21112",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VICKY",
+        "name": "Power Grip Super",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SAI",
+        "name": "Power Grip HG-20 Foam",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "RAF",
+        "name": "Weighing Machine",
+        "subCategory": "Foam Rollers, Gym Balls & Misc",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Weighing Machine Bathroom",
+        "subCategory": "Foam Rollers, Gym Balls & Misc",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LASER",
+        "name": "Tennikoit Ring Guru",
+        "subCategory": "Foam Rollers, Gym Balls & Misc",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VICKY",
+        "name": "TK Ring Hybrid",
+        "subCategory": "Foam Rollers, Gym Balls & Misc",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "MONZO",
+        "name": "Hanging Ball Leather",
+        "subCategory": "Foam Rollers, Gym Balls & Misc",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "MONZO",
+        "name": "Hanging Ball Synthetic",
+        "subCategory": "Foam Rollers, Gym Balls & Misc",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "pro Speed Skipping Rope",
+        "subCategory": "Skipping & Jump Ropes",
+        "variants": [
+          "Black",
+          "Blue"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Spark Yoga Mat",
+        "subCategory": "Yoga Mats",
+        "variants": [
+          "4mm (Bottle Green)",
+          "4mm (Navy Blue)",
+          "4mm (Olive Green)",
+          "4mm (Teal Blue)",
+          "4mm (Wine)",
+          "6mm (Bottle Green)",
+          "6mm (Navy Blue)",
+          "6mm (Olive Green)",
+          "6mm (Teal Blue)",
+          "6mm (Wine)",
+          "8mm (Bottle Green)",
+          "8mm (Navy Blue)",
+          "8mm (Olive Green)",
+          "8mm (Teal Blue)",
+          "8mm (Wine)",
+          "10mm (Bottle Green)",
+          "10mm (Navy Blue)",
+          "10mm (Olive Green)",
+          "10mm (Teal Blue)",
+          "10mm (Wine)"
+        ],
+        "skuCount": 20
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Trainer Jump Rope",
+        "subCategory": "Skipping & Jump Ropes",
+        "variants": [
+          "Blue",
+          "Green",
+          "Yellow"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Trainer Jump Rope - Lime",
+        "subCategory": "Skipping & Jump Ropes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Trainer Jump Rope - Mint",
+        "subCategory": "Skipping & Jump Ropes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Trainer Jump Rope With Spring",
+        "subCategory": "Skipping & Jump Ropes",
+        "variants": [
+          "Black",
+          "Orange"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Anti Burst Ball With Air Pump 65cm",
+        "subCategory": "Foam Rollers, Gym Balls & Misc",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Anti Burst Ball With Air Pump 75cm",
+        "subCategory": "Foam Rollers, Gym Balls & Misc",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Anti Burst Ball With Air Pump 85cm",
+        "subCategory": "Foam Rollers, Gym Balls & Misc",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Anti Burst Ball With Air Pump 95cm",
+        "subCategory": "Foam Rollers, Gym Balls & Misc",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Wrist Band WB01 Black",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [
+          "Large",
+          "Small"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Wrist Band WB01 Navy",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [
+          "Large",
+          "Small"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Wrist Band WB01 Royal Blue",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [
+          "Large",
+          "Small"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Wrist Band WB01 Red",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [
+          "Large",
+          "Small"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Wrist Band WB01 White",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [
+          "Large",
+          "Small"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Dumbbell Set",
+        "subCategory": "Weights & Medicine Balls",
+        "variants": [
+          "1kg",
+          "2kg",
+          "3kg",
+          "4kg",
+          "5kg"
+        ],
+        "skuCount": 5
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Stretch Band Level-1",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Stretch Band Level-2",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Stretch Band Level-3",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Pro-Stretch Loop Band (Pack Of 3)",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Power-Stretch Long Loop Band Level-1",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Power-Stretch Long Loop Band Level-2",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Power-Stretch Long Loop Band Level-3",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Power-Grip",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Power Grip Level-3",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Power-Bar Level - 1",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Power-Bar Level - 2",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Power-Bar Level - 3",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Xtreme Power Grip",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [
+          "Red"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Ez-Fold Push Up Bar",
+        "subCategory": "Resistance Bands & Strength",
+        "variants": [
+          "Blue",
+          "Red",
+          "Yellow"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Pro Medicine Ball",
+        "subCategory": "Weights & Medicine Balls",
+        "variants": [
+          "1kg",
+          "2kg",
+          "3kg",
+          "4kg",
+          "5kg"
+        ],
+        "skuCount": 5
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Jump Rope - Power",
+        "subCategory": "Skipping & Jump Ropes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Jump Rope - Power -99",
+        "subCategory": "Skipping & Jump Ropes",
+        "variants": [],
+        "skuCount": 1
+      }
+    ]
+  },
+  "sportswear-accessories": {
+    "totalModels": 75,
+    "totalSkus": 80,
+    "subCategories": [
+      "Bags & Backpacks",
+      "Athletic Socks",
+      "Towels, Pumps & Accessories",
+      "Bottles & Shakers",
+      "Compression Wear & Bibs",
+      "Shorts & Apparel",
+      "Knee, Ankle & Elbow Supports"
+    ],
+    "brands": [
+      "CAMO",
+      "CAPTAIN",
+      "LI-NING",
+      "NIVIA",
+      "SPOTON",
+      "VIXEN"
+    ],
+    "items": [
+      {
+        "brand": "CAMO",
+        "name": "Bag Dusk Round",
+        "subCategory": "Bags & Backpacks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Backpack Black ABSR439-1",
+        "subCategory": "Bags & Backpacks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Backpack BL/ORNG/BLK/NAV-ABSS477-1-3",
+        "subCategory": "Bags & Backpacks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Socks AWLQ109-4",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Socks AWLQ109-5",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Towel Microfiber Small 40X40 CM",
+        "subCategory": "Towels, Pumps & Accessories",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Towel Microfiber 40X60 CM",
+        "subCategory": "Towels, Pumps & Accessories",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Towel Microfiber 70X140 CM",
+        "subCategory": "Towels, Pumps & Accessories",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Towel Premium",
+        "subCategory": "Towels, Pumps & Accessories",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Key Chain Gel",
+        "subCategory": "Towels, Pumps & Accessories",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Key Chain KC-666",
+        "subCategory": "Towels, Pumps & Accessories",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Key Chain KC-555",
+        "subCategory": "Towels, Pumps & Accessories",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Key Chain KC-222",
+        "subCategory": "Towels, Pumps & Accessories",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Key Chain Poly Strap",
+        "subCategory": "Towels, Pumps & Accessories",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Ball Pump",
+        "subCategory": "Towels, Pumps & Accessories",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Air Pro Portable Ball Inflator",
+        "subCategory": "Towels, Pumps & Accessories",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "G 20-20 Sipper-Black",
+        "subCategory": "Bottles & Shakers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Radar Sports Bottle (Navy Blue)",
+        "subCategory": "Bottles & Shakers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Radar Sports Bottle (Royal Blue)",
+        "subCategory": "Bottles & Shakers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Radar Sports Bottle (Red)",
+        "subCategory": "Bottles & Shakers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Electra Sports Bottle",
+        "subCategory": "Bottles & Shakers",
+        "variants": [
+          "Black",
+          "Blue"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Stripes 2.0 Ankle Socks Pack Of 3-Blue- Black-White",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Encounter 2.0 High Ankle Socks Pack Of 3- White-Navy-Grey",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Breath-Up 2.0 Ankle Socks-Beige",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Breath-Up 2.0 Ankle Socks-Black",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Breath-Up 2.0 Ankle Socks-Green",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Breath-Up 2.0 Ankle Socks-Off White",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Breath-Up 2.0 Ankle Socks-White/Black",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Breath-Up Cotton 2.0 High Ankle Socks- Beige",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Breath-Up Cotton 2.0 High Ankle Socks- Black",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Breath-Up Cotton 2.0 High Ankle Socks- Green",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Breath-Up Cotton 2.0 High Ankle Socks-Off White",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Breath-Up Cotton 2.0 High Ankle Socks- White/Black",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Court Bamboo Crew Length Socks- Black/Blue",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Court Bamboo Crew Length Socks- Black/Pink",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Court Bamboo Crew Length Socks-Grey",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Court Bamboo No Skid Crew Length Socks- Black/Blue",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Court Bamboo No Skid Crew Length Socks- Black/Pink",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Court Bamboo No Skid Crew Length Socks- Grey",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Court Bamboo No Skid Crew Length Socks- White",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Court Cotton Socks Crew Length- Black/Blue",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Court Cotton Socks Crew Length- White/Blue",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Court Cotton Socks Crew Length- White/Pink",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "T-shirt Compression",
+        "subCategory": "Compression Wear & Bibs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Tights Compression",
+        "subCategory": "Compression Wear & Bibs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Compression Three 4TH",
+        "subCategory": "Compression Wear & Bibs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Compression Sleeveless Bibs",
+        "subCategory": "Compression Wear & Bibs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Shorts Compression",
+        "subCategory": "Compression Wear & Bibs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Bibs",
+        "subCategory": "Compression Wear & Bibs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "UV PRO Arm Sleeve",
+        "subCategory": "Compression Wear & Bibs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Metro Outer Shorts",
+        "subCategory": "Shorts & Apparel",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Airoswift",
+        "subCategory": "Shorts & Apparel",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Militant",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Grip Premium",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Crystel",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Runner Grip",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Cpt Practice Plus",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Academy Youth",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "One Star",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Hike Plus",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Cotton Casual Socks",
+        "subCategory": "Athletic Socks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Supporter - Easy Fit",
+        "subCategory": "Knee, Ankle & Elbow Supports",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "3D Knee Supporter",
+        "subCategory": "Knee, Ankle & Elbow Supports",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Knee Support - PRO-09(PAIR)",
+        "subCategory": "Knee, Ankle & Elbow Supports",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Kneecap - Wonder",
+        "subCategory": "Knee, Ankle & Elbow Supports",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Elbow - Comfort",
+        "subCategory": "Knee, Ankle & Elbow Supports",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Ankle Cap - Wonder",
+        "subCategory": "Knee, Ankle & Elbow Supports",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Travel Gear - Trekking Bag",
+        "subCategory": "Bags & Backpacks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "02 Duffel Bag",
+        "subCategory": "Bags & Backpacks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "01 Duffel Bag",
+        "subCategory": "Bags & Backpacks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "05 CASUAL BACKPACK 10Ltr",
+        "subCategory": "Bags & Backpacks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "750ml REFRESH WATER BOTTLE",
+        "subCategory": "Bottles & Shakers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Calorie Shaker",
+        "subCategory": "Bottles & Shakers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Carry Bag",
+        "subCategory": "Bags & Backpacks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SPOTON",
+        "name": "Shorts",
+        "subCategory": "Shorts & Apparel",
+        "variants": [
+          "Size S",
+          "Size M",
+          "Size L",
+          "Size XL",
+          "Size XXL"
+        ],
+        "skuCount": 5
+      }
+    ]
+  },
+  "running-athletics": {
+    "totalModels": 28,
+    "totalSkus": 30,
+    "subCategories": [
+      "Track & Field Equipment",
+      "Hurdles, Cones & Agility",
+      "Track Spikes & Keys"
+    ],
+    "brands": [
+      "COUGAR",
+      "HINDU",
+      "HYTEX",
+      "NELCO",
+      "NIVIA",
+      "VIXEN"
+    ],
+    "items": [
+      {
+        "brand": "COUGAR",
+        "name": "Relay Baton Plastic",
+        "subCategory": "Track & Field Equipment",
+        "variants": [],
+        "skuCount": 2
+      },
+      {
+        "brand": "HYTEX",
+        "name": "Relay Baton Plastic",
+        "subCategory": "Track & Field Equipment",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Hammer Through",
+        "subCategory": "Track & Field Equipment",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NELCO",
+        "name": "Hammer Through",
+        "subCategory": "Track & Field Equipment",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "COUGAR",
+        "name": "Discus Steel 1 KG",
+        "subCategory": "Track & Field Equipment",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "COUGAR",
+        "name": "Discus Steel 1.5 KG",
+        "subCategory": "Track & Field Equipment",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HINDU",
+        "name": "Discus Steel 1.5 KG",
+        "subCategory": "Track & Field Equipment",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HINDU",
+        "name": "Discus Steel 1.75 KG",
+        "subCategory": "Track & Field Equipment",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Agility Ring",
+        "subCategory": "Hurdles, Cones & Agility",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Running Shoes Spikes 14 Pcs.",
+        "subCategory": "Track Spikes & Keys",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Running Shoes Spikes 14 Pcs- Small",
+        "subCategory": "Track Spikes & Keys",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Spikes Keys",
+        "subCategory": "Track Spikes & Keys",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Agility Stick",
+        "subCategory": "Hurdles, Cones & Agility",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Speed Hurdles 12\"",
+        "subCategory": "Hurdles, Cones & Agility",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Speed Hurdles 9\"",
+        "subCategory": "Hurdles, Cones & Agility",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Speed Hurdles 6\"",
+        "subCategory": "Hurdles, Cones & Agility",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Passing Arc",
+        "subCategory": "Hurdles, Cones & Agility",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Marking Cones 6\" (6 Pcs)",
+        "subCategory": "Hurdles, Cones & Agility",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Marking Cones 9\" (6 Pcs)",
+        "subCategory": "Hurdles, Cones & Agility",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Marking Cones 12\" (6 Pcs)",
+        "subCategory": "Hurdles, Cones & Agility",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Marking Cones 15\" (6 Pcs)",
+        "subCategory": "Hurdles, Cones & Agility",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Saucer Cones",
+        "subCategory": "Hurdles, Cones & Agility",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Dome Cones Pcs",
+        "subCategory": "Hurdles, Cones & Agility",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Speed Ladder",
+        "subCategory": "Hurdles, Cones & Agility",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Zion-1 Running Spikes Yellow",
+        "subCategory": "Track Spikes & Keys",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Running Spikes Spirit 2.0 Shoe",
+        "subCategory": "Track Spikes & Keys",
+        "variants": [
+          "Red",
+          "Royal Blue"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Running Spikes Stride 3.0-Black/Neon",
+        "subCategory": "Track Spikes & Keys",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Running Spikes Stride 3.0-S.Blue/Orange",
+        "subCategory": "Track Spikes & Keys",
+        "variants": [],
+        "skuCount": 1
+      }
+    ]
+  },
+  "indoor-games": {
+    "totalModels": 56,
+    "totalSkus": 56,
+    "subCategories": [
+      "Sports Nets",
+      "Carrom Boards, Coins & Strikers",
+      "Chess Boards & Sets",
+      "Magnetic Dart Boards",
+      "Board Games, Ludo & Dominoes"
+    ],
+    "brands": [
+      "ASMI",
+      "BLACKCAT",
+      "COUGAR",
+      "DISCO",
+      "DIZITEL",
+      "MALLET",
+      "RATNAS",
+      "SEI",
+      "SSS",
+      "VIXEN"
+    ],
+    "items": [
+      {
+        "brand": "COUGAR",
+        "name": "Sports Net Nylon Tournament With",
+        "subCategory": "Sports Nets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Sports Net Nylon Premium",
+        "subCategory": "Sports Nets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "MALLET",
+        "name": "Carrom Board (1.5X1.5) Mellet",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "BLACKCAT",
+        "name": "Carrom Board (2X1.5)",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "DISCO",
+        "name": "Carrom Powder 20 GM",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "DISCO",
+        "name": "Carrom Powder 6 GM",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SSS",
+        "name": "Carrom Powder 84 GM",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SSS",
+        "name": "Carrom Powder 160 GM",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Carrom Coins Wood Target",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Carrom Coins Club",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Carrom Coins MIKADO 6 MM (24 Pcs)",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Carrom Coins Set Premium",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "ASMI",
+        "name": "Carrom Striker Crown",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "DIZITEL",
+        "name": "Carrom Striker Dizitel",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Carrom Striker Finger Grip",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Carrom Striker Superfine -920",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Carrom Striker TMQ Black",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "ASMI",
+        "name": "Carrom Striker Super Tournament",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Chess Board Premium Star",
+        "subCategory": "Chess Boards & Sets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Chess Board VX 100",
+        "subCategory": "Chess Boards & Sets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Chess Coin GOLD-100",
+        "subCategory": "Chess Boards & Sets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Chess Set Challenger Junior",
+        "subCategory": "Chess Boards & Sets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Chess Set Challenger Senior",
+        "subCategory": "Chess Boards & Sets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Chess Set Magnetic Black&white",
+        "subCategory": "Chess Boards & Sets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Chess Set Magnetic Classic",
+        "subCategory": "Chess Boards & Sets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Chess Set Magnetic Unicorn Senior",
+        "subCategory": "Chess Boards & Sets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Dart Board Magnetic Medium",
+        "subCategory": "Magnetic Dart Boards",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Dart Board Magnetic Large",
+        "subCategory": "Magnetic Dart Boards",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Dart Board Magnetic Blister",
+        "subCategory": "Magnetic Dart Boards",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Dart Board Magnetic Pin",
+        "subCategory": "Magnetic Dart Boards",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SEI",
+        "name": "Carrom Board Stand",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Carromboard Stand 10STAR",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Carrom Stand Big Tenstar",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Baby Snooker",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Mec-o-tec SET-2",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Chess Coin Chanakya",
+        "subCategory": "Chess Boards & Sets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Chess Coin VX-100",
+        "subCategory": "Chess Boards & Sets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Chess Coin King",
+        "subCategory": "Chess Boards & Sets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "Chess Board VX 300",
+        "subCategory": "Chess Boards & Sets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "MALLET",
+        "name": "Carrom Board (2X1.5",
+        "subCategory": "Carrom Boards, Coins & Strikers",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Face Twist",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Double Trouble",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Housie Original",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Crossword Neo",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Crossword Premium",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "International Cricket",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "RATNAS",
+        "name": "Dominus",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "RATNAS",
+        "name": "Dominus Traditional",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Dominus Pouch Thin Small",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Dominus Pouch Thick Large",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Dominus Steel Box",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Dominus Pouch Jumbo Big",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Snake&ladder Ludo Small",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Snake&ladders Ludo Premium Medium",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Snake&ladder Ludo Travelling Magnetic",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Snake&ladder Ludo Magnetic",
+        "subCategory": "Board Games, Ludo & Dominoes",
+        "variants": [],
+        "skuCount": 1
+      }
+    ]
+  },
+  "skating": {
+    "totalModels": 40,
+    "totalSkus": 54,
+    "subCategories": [
+      "Inline & Roller Skates",
+      "Skateboards & Scooters",
+      "Helmets & Protective Pads"
+    ],
+    "brands": [
+      "CHINAR",
+      "JONEX",
+      "KAMACHI",
+      "KBF",
+      "KONEX",
+      "LASER",
+      "NIVIA",
+      "TENACITY",
+      "VECTORX"
+    ],
+    "items": [
+      {
+        "brand": "KONEX",
+        "name": "Inline Skate CLS-991",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 2
+      },
+      {
+        "brand": "TENACITY",
+        "name": "Roller Skates Baby",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "JONEX",
+        "name": "Roller Skates Baby DX",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "JONEX",
+        "name": "Roller Skates Super Tenacity",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "JONEX",
+        "name": "Roller Skates Tenacity Brake",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KAMACHI",
+        "name": "Inline Skate K800",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KONEX",
+        "name": "Inline Skate CLS-990",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KONEX",
+        "name": "Inline Skate CLS-992",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KAMACHI",
+        "name": "Inline Skate -K906",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KAMACHI",
+        "name": "Inline Skate L-K906",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KONEX",
+        "name": "Shoe Skate CLS-1014",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KONEX",
+        "name": "Roller Skates CLS-1015",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KONEX",
+        "name": "Shoe Skate CLS-1016",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KAMACHI",
+        "name": "Shoe Skate K-700",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [
+          "Size S",
+          "Size M",
+          "Size L"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "KAMACHI",
+        "name": "Skate Board Small",
+        "subCategory": "Skateboards & Scooters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Skate Board Junior",
+        "subCategory": "Skateboards & Scooters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "TENACITY",
+        "name": "Skate Board Wood Mini Su:",
+        "subCategory": "Skateboards & Scooters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "JONEX",
+        "name": "Skate Board Fibre",
+        "subCategory": "Skateboards & Scooters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KAMACHI",
+        "name": "Skating Kit PE-11",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [
+          "Size XS",
+          "Size S",
+          "Size M",
+          "Size L"
+        ],
+        "skuCount": 4
+      },
+      {
+        "brand": "KAMACHI",
+        "name": "Skating Kit PE-77",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KBF",
+        "name": "Skating Kit 4 IN 1",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [
+          "Size S",
+          "Size L"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "KAMACHI",
+        "name": "Skating Kit PE-33",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KAMACHI",
+        "name": "Skating Kit PE-66 S+cap",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KAMACHI",
+        "name": "Skating Kit PE-66 M + Cap",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KAMACHI",
+        "name": "Skating Kit PE-66 L + Cap",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KBF",
+        "name": "Skating Helmet Combo 4 IN 1",
+        "subCategory": "Helmets & Protective Pads",
+        "variants": [
+          "Size M",
+          "Size S"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "LASER",
+        "name": "Skating Helmet Club",
+        "subCategory": "Helmets & Protective Pads",
+        "variants": [
+          "Size S"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "LASER",
+        "name": "Skating Helmet Combo Club",
+        "subCategory": "Helmets & Protective Pads",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Skating Helmet Combo 4 IN 1 PE 99",
+        "subCategory": "Helmets & Protective Pads",
+        "variants": [
+          "Size S"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Skating Helmet Combo 4 IN 1 PE",
+        "subCategory": "Helmets & Protective Pads",
+        "variants": [
+          "Size 99"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "KAMACHI",
+        "name": "Skating Helmet Kamachi",
+        "subCategory": "Helmets & Protective Pads",
+        "variants": [
+          "Size XS",
+          "Size S",
+          "Size M",
+          "Size L"
+        ],
+        "skuCount": 4
+      },
+      {
+        "brand": "LASER",
+        "name": "Skating Helmet Laser",
+        "subCategory": "Helmets & Protective Pads",
+        "variants": [
+          "Size S",
+          "Size M",
+          "Size L"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "CHINAR",
+        "name": "Kneecap Square Padded",
+        "subCategory": "Helmets & Protective Pads",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KONEX",
+        "name": "Scooter CLS-2403",
+        "subCategory": "Skateboards & Scooters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Scooter CLS-2402",
+        "subCategory": "Skateboards & Scooters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VECTORX",
+        "name": "Skate Board Fibre Junior",
+        "subCategory": "Skateboards & Scooters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Speed Pro Inline Skate-Small",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Pro 90 Inline Skate- Small",
+        "subCategory": "Inline & Roller Skates",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Pro Skateboard SR",
+        "subCategory": "Skateboards & Scooters",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Protex Helmets- Extra Small",
+        "subCategory": "Helmets & Protective Pads",
+        "variants": [],
+        "skuCount": 1
+      }
+    ]
+  },
+  "coaching-referee": {
+    "totalModels": 10,
+    "totalSkus": 10,
+    "subCategories": [
+      "Whistles, Stopwatches & Referee Gear"
+    ],
+    "brands": [
+      "ACME",
+      "DOLFIN",
+      "FOX 40",
+      "NIVIA"
+    ],
+    "items": [
+      {
+        "brand": "FOX 40",
+        "name": "Whistle FOX40 Micro",
+        "subCategory": "Whistles, Stopwatches & Referee Gear",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "ACME",
+        "name": "Whistle Tornado",
+        "subCategory": "Whistles, Stopwatches & Referee Gear",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "FOX 40",
+        "name": "Whistle Imported Mix",
+        "subCategory": "Whistles, Stopwatches & Referee Gear",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "DOLFIN",
+        "name": "Whistle Molten",
+        "subCategory": "Whistles, Stopwatches & Referee Gear",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Digital Stopwatch Js-307",
+        "subCategory": "Whistles, Stopwatches & Referee Gear",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Referee Cards",
+        "subCategory": "Whistles, Stopwatches & Referee Gear",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Referee Flag",
+        "subCategory": "Whistles, Stopwatches & Referee Gear",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Frisbee Large",
+        "subCategory": "Whistles, Stopwatches & Referee Gear",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Frisbee Small",
+        "subCategory": "Whistles, Stopwatches & Referee Gear",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Needles Small (Gross)",
+        "subCategory": "Whistles, Stopwatches & Referee Gear",
+        "variants": [],
+        "skuCount": 1
+      }
+    ]
+  },
+  "badminton": {
+    "totalModels": 169,
+    "totalSkus": 172,
+    "subCategories": [
+      "Badminton Racquets",
+      "Nets & Grips",
+      "Shuttlecocks",
+      "Strings",
+      "Kit Bags",
+      "Badminton Shoes"
+    ],
+    "brands": [
+      "GRAFTEX",
+      "HUNDRED",
+      "LI-NING",
+      "NIVIA",
+      "YONEX"
+    ],
+    "items": [
+      {
+        "brand": "YONEX",
+        "name": "Racquet Astrox Lite 37I",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Voltric Lite 35I",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Astrox Lite 43I",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Astrox Lite 45I",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Voltric Lite 40I",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Voltric Lite 47I",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Nanoray 72LIGHT",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Nanoflare 800 Play",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet ARC7 Play",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Astrox 77 Play",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Arc 11 Play",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Nanoflare 700 Play",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Astrox 88 Play",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Astrox 99 Play",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Nanoflare 1000 Play",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Astrox 88D Game",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Astrox 99 Game",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Astrox Nextage",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Astrox 100 Game VA",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Frame ARC7 PRO",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Frame Astrox 77 PRO",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Frame Nanoflare 800 PRO",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Frame Astrox 88D PRO",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Frame ARC11 PRO",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Frame Astrox 99 PRO",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Frame Nanoflare 1000Z",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Frame AX100ZZ VA",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Accessories Net AC152 EX",
+        "subCategory": "Nets & Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Accessories Net AC141 EX",
+        "subCategory": "Nets & Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Shuttles-nylon MAVIS200I",
+        "subCategory": "Shuttlecocks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Shuttles-nylon MAVIS10",
+        "subCategory": "Shuttlecocks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Shuttles Nylon Mavis 350",
+        "subCategory": "Shuttlecocks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Strings BG65",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Strings BG65TI",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Strings Bgabboost",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Strings Bgab",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Bag Sunr 2225 BT5",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Bag Sunr 2215 BT5",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Bag Sunr 25015 BT5",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Bag Sunr 25045 BT5",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Champion Racquet Bag 22926T BT6-SR (3D)",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Club Racquet Bag PC3 23426EX BT6-SR",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Bag ACE2 0129 BT9",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Bag ACE2 0226 BT6",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Bag ACE2 0629 BT9",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Bag ACE2 1129 BT9",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Bag ACE2 1226 BT6",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Grip Tapes AC102EX 3X1",
+        "subCategory": "Nets & Grips",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Bag ACE2 1629",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Racquet Bag ACE2 1726",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Strings BG66ULTI",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Strings BG80PWR",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Strings BG80",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "YONEX",
+        "name": "Strings BG EXBOLT68",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Bladelite II 4M121",
+        "subCategory": "Badminton Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Quantum Boom 5M240",
+        "subCategory": "Badminton Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Court Shield 4M103",
+        "subCategory": "Badminton Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Raze PRO 4M118",
+        "subCategory": "Badminton Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Raze PRO II 4M118",
+        "subCategory": "Badminton Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Court Star PRO 4M119",
+        "subCategory": "Badminton Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Court Champions 4M254",
+        "subCategory": "Badminton Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Phenom 5M243",
+        "subCategory": "Badminton Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Hyper Armour 5M426",
+        "subCategory": "Badminton Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Hyper Speed 5M445",
+        "subCategory": "Badminton Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Solepro Power Smash 6M005",
+        "subCategory": "Badminton Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Meridian Kit Bag 6IN1 6M069-4",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Meridian Kit Bag 6IN1 6M069-5",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Meridian Kit Bag 6IN1 6M069-3",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Meridian Kit Bag 6M069-2",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Halbertec Mage 041-4",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Halbertec Motor PRO AYPV043-4",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Halbertec Motor AYPU075-4",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Halbertec Motor AYPU075-5",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Axforce Warrior AYPW039-4",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "AXFORCE-10-5U Navy AYPU109-5",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Axforce Cannon PRO AYPU083-4",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Axforce Cannon PRO AYPU083-5",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Axforce BLAST-4U AYPU123-4",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Axforce Cannon LIGHT-5U AYPU041-5",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "3D Calibar 300I U/str AYPP006-5",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "3D Calibar X Boost U/s AYPR166-4",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "3D Calibar X Boost U/s AYPR168-4",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Windstorm 78S AYPS157-1",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Windstorm 700 Spl Edt. AYPR046-4",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Windstorm Nano 790 LITE-AYPQ034-4",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Windstorm Nano 780 LITE-AYPQ026-4",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Wind Lite 700 II U/str AYPS133-1",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Wind Lite 700 II U/str AYPS135-1",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Wind Lite 800 II U/str AYPS141-1",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Wind Lite 800 II U/str AYPS143-1",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Wind Lite Stealth U/st",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Windlite Stealth U/s",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "AIRFORCE-77-G3-WT/SL/BLU-AYPT143-1",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "AIRFORCE-78-G3-BK/OR/G-AYPT151-1-US",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "AIRFORCE-80 D.gr/amb/gd U/str",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "G Force 3800 II AYPU055-5",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "G Force 3900 II AYPU065-5",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "G FORCE5800 Sup.lt Chr/wt/lm U/s",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "G Force 5800 AYPT177-1",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Gforce Superlite Max 10 AYPS335-1",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Gforce Superlite Max 10 AYPS319-1",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "XP 60 IV Blk/fire Red AYPU165-1",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "XP 70 IV Blue/neon Yel AYPU167-1",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "XP 80 IV AYPU169-1",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "POWERTEK-200 Jr-dk Red HBRR-3S018-1",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "POWERTEK-200 Jr-neon HBRR-3S018-4",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Smash Master 100 HBRR-5S227-3",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Smash Master 100 HBRR-5S227-5",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Powertek Ultra X HBRR-5S161-1B/RB",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Powertek Star 2IN1 Blue 4S138-3 Str",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "2U128-1 Atomic X Black Knight",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "2U128-2 Atomic X Black Knight",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Rock 80 6S010-5-5",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Aero Blast 7 6S008-2-5",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Bolt Neo (6 IN 1) AYQU001-1",
+        "subCategory": "Shuttlecocks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "AN01 PRO 6IN1 AYQT009-1",
+        "subCategory": "Shuttlecocks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Champ Speed 76 T",
+        "subCategory": "Shuttlecocks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "2S033-1 Powertek 1000 PRO Str",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "2S033-3 Powertek 1000 PRO Str",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "2S033-5 Powertek 1000 JR Str",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "3S034-1 Powertek 2000 PRO Str",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "3S034-2 Powertek 2000 PRO Str",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "3S034-4 Powertek 2000 PRO Str",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Powertek Force 4S239-3 Navy Str",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Powertek Force 4S239-5 Yellow Str",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Power Storm Black Teal 5S307-4",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Power Storm Blk Org 5S307-1",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Carbotek 1000 2IN1 5S487-1",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Carbotek 1000 2IN1 5S487-4",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "Carbotek 1000 2IN1 5S487-6",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "NO 1 Boost",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "NO 7 Rebound",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "All Round AYTW021-4-7",
+        "subCategory": "Shuttlecocks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "All Round AYTW021-4-8",
+        "subCategory": "Shuttlecocks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "All Round AYTW021-4-8.5",
+        "subCategory": "Shuttlecocks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "All Round AYTW021-4-9",
+        "subCategory": "Shuttlecocks",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Bag 6 IN 1 ABDS667-2",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Bag 9IN1 ABDS855-5",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Thermal Bag 1 IN 1 ABDS677-4",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Thermal Bag 1 IN 1 ABDS677-2",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Thermal Bag 1 IN 1 ABDS677-5",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Thermal Bag 1 IN 1 ABDS677-3",
+        "subCategory": "Kit Bags",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "JP 65 Magnite 4M008-6",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "JP 65 Magnite 4M008-7",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "JP 65 Magnite 4M008-1",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "JP 65 Magnite 4M008-4",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "JP 70 Hunter 4M133-1",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "JP 70 Hunter 43133-4",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "JP 70 Hunter 4M133-8",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "JP 70 Hunter 4M133-7",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "JP 70 Hunter 4M133-9",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "JP 70 Magnite 5M076-3",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "JP 70 Magnite 5M076-9",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "JP 70 Magnite 5M076-4",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "JP 70 Magnite 5M076-1",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "HUNDRED",
+        "name": "JP 70 Magnite 5M076-7",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Axforce Tiger AYPW059-5U",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Axforce Tiger AYPW067-50",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "Gforce X5 Str AYPT087-2",
+        "subCategory": "Badminton Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "LI-NING",
+        "name": "AP 66 Rainbow -rainbow AXJQ020-1",
+        "subCategory": "Strings",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GRAFTEX",
+        "name": "Badminton 501- 7",
+        "subCategory": "Badminton Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GRAFTEX",
+        "name": "Badminton 501- 8",
+        "subCategory": "Badminton Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GRAFTEX",
+        "name": "Badminton 501- 9",
+        "subCategory": "Badminton Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GRAFTEX",
+        "name": "Badminton 501-10",
+        "subCategory": "Badminton Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Verdict 2.0 Badminton Shoe",
+        "subCategory": "Badminton Shoes",
+        "variants": [
+          "White"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Hy-Court 3.0 Kids Velcro Badminton Shoe",
+        "subCategory": "Badminton Shoes",
+        "variants": [
+          "R.Blue",
+          "Red"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Jury Badminton Shoe",
+        "subCategory": "Badminton Shoes",
+        "variants": [
+          "Storm Front/Pink",
+          "Red / Sky Blue"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Mid Court Kids Badminton Shoe",
+        "subCategory": "Badminton Shoes",
+        "variants": [
+          "Comfort Grey/Yucca",
+          "White/Golden"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Powerstrike 4.0 Badminton Shoe",
+        "subCategory": "Badminton Shoes",
+        "variants": [
+          "Core Blue"
+        ],
+        "skuCount": 1
+      }
+    ]
+  },
+  "volleyball": {
+    "totalModels": 16,
+    "totalSkus": 16,
+    "subCategories": [
+      "Volleyballs",
+      "Nets & Antennas",
+      "Volleyball Shoes"
+    ],
+    "brands": [
+      "COSCO",
+      "NIVIA"
+    ],
+    "items": [
+      {
+        "brand": "COSCO",
+        "name": "Volleyball Conquer",
+        "subCategory": "Volleyballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "COSCO",
+        "name": "Volleyball Super Volley",
+        "subCategory": "Volleyballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Trainer Synthetic Volleyball 18 Pannel",
+        "subCategory": "Volleyballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Super Synthetic Coloured Volley Ball",
+        "subCategory": "Volleyballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Rubber Moulded Volleyball",
+        "subCategory": "Volleyballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Spikesters Pasted Volleyball",
+        "subCategory": "Volleyballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "G-2020 PU Volleyball Moulded",
+        "subCategory": "Volleyballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "G-2026 PU Volleyball Moulded",
+        "subCategory": "Volleyballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Volleyball Antenna 1.8M",
+        "subCategory": "Nets & Antennas",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Air Strike Pasted Volleyball",
+        "subCategory": "Volleyballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Vayu Pasted Volley Ball",
+        "subCategory": "Volleyballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Kross World Volleyball",
+        "subCategory": "Volleyballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Home Play Volleyball-Turquoise",
+        "subCategory": "Volleyballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Home Play Volleyball-Wine",
+        "subCategory": "Volleyballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Volleyball Net",
+        "subCategory": "Nets & Antennas",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Onyx Volleyball Shoe Low Ankle- Black/White",
+        "subCategory": "Volleyball Shoes",
+        "variants": [],
+        "skuCount": 1
+      }
+    ]
+  },
+  "basketball": {
+    "totalModels": 21,
+    "totalSkus": 31,
+    "subCategories": [
+      "Basketballs",
+      "Basketball Nets",
+      "Basketball Shoes"
+    ],
+    "brands": [
+      "COSCO",
+      "NIVIA"
+    ],
+    "items": [
+      {
+        "brand": "COSCO",
+        "name": "Basket Ball Super",
+        "subCategory": "Basketballs",
+        "variants": [
+          "Size 7",
+          "Size 6"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Top Basketball",
+        "subCategory": "Basketballs",
+        "variants": [
+          "Size 5",
+          "Size 7",
+          "Size 6"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Engraver B.Ball",
+        "subCategory": "Basketballs",
+        "variants": [
+          "Size 7",
+          "Size 6",
+          "Size 5"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Pro Touch Basketball",
+        "subCategory": "Basketballs",
+        "variants": [
+          "Size 6"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Pro-Touch Leather Pasted B.Ball",
+        "subCategory": "Basketballs",
+        "variants": [
+          "Size 7"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Europa Basketball",
+        "subCategory": "Basketballs",
+        "variants": [
+          "Size 5",
+          "Size 7",
+          "Size 6"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Legacy Basketball",
+        "subCategory": "Basketballs",
+        "variants": [
+          "Size 6",
+          "Size 7"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Home Play Basketball - Dark Brown",
+        "subCategory": "Basketballs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Home Play Basketball",
+        "subCategory": "Basketballs",
+        "variants": [
+          "Sky Blue"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Basketball Net 50cm Material Woven Thick Terylene",
+        "subCategory": "Basketball Nets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Basketball Net 50cm Material Woven Thin Terylene",
+        "subCategory": "Basketball Nets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Street Art Basketball Shoe",
+        "subCategory": "Basketball Shoes",
+        "variants": [
+          "Black / Gold"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Combat 2.0 Basketball Shoe",
+        "subCategory": "Basketball Shoes",
+        "variants": [
+          "Black"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Skyrush Basketball Shoe- Black/Orange",
+        "subCategory": "Basketball Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Warrior 2.0 Kids Basketball Shoe",
+        "subCategory": "Basketball Shoes",
+        "variants": [
+          "Blue",
+          "Orange"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Starliner Basketball Shoe- B.Green/Sand",
+        "subCategory": "Basketball Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Starliner Basketball Shoe-Pink Mash/Grey",
+        "subCategory": "Basketball Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Starliner Basketball Shoe- Ultramarine/Navigio Bay",
+        "subCategory": "Basketball Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Starliner Basketball Shoe- Black/Antelope",
+        "subCategory": "Basketball Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Panther 4.0 Kids Beginner Basketball Shoe-Navy Blue/Orange",
+        "subCategory": "Basketball Shoes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Panther 4.0 Kids Beginner Basketball Shoe-S.Tan/Black",
+        "subCategory": "Basketball Shoes",
+        "variants": [],
+        "skuCount": 1
+      }
+    ]
+  },
+  "table-tennis": {
+    "totalModels": 13,
+    "totalSkus": 13,
+    "subCategories": [
+      "Table Tennis Balls",
+      "Table Tennis Bats"
+    ],
+    "brands": [
+      "GKI",
+      "VIXEN"
+    ],
+    "items": [
+      {
+        "brand": "GKI",
+        "name": "TT Ball G Star XX",
+        "subCategory": "Table Tennis Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GKI",
+        "name": "TT Ball Kungfu X",
+        "subCategory": "Table Tennis Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "TT Bat 2 Star",
+        "subCategory": "Table Tennis Bats",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "TT Bat 3 Star",
+        "subCategory": "Table Tennis Bats",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GKI",
+        "name": "TT Bat Ace SHOT-520",
+        "subCategory": "Table Tennis Bats",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GKI",
+        "name": "TT Bat Euro Fasto",
+        "subCategory": "Table Tennis Bats",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GKI",
+        "name": "TT Bat Fasto",
+        "subCategory": "Table Tennis Bats",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GKI",
+        "name": "TT Bat Hit Back",
+        "subCategory": "Table Tennis Bats",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GKI",
+        "name": "TT Bat Kung FU",
+        "subCategory": "Table Tennis Bats",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "TT Bat Hobby Play",
+        "subCategory": "Table Tennis Bats",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "GKI",
+        "name": "TT Ball Superb Xxx",
+        "subCategory": "Table Tennis Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "TT Ball Xxx Star Regular",
+        "subCategory": "Table Tennis Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VIXEN",
+        "name": "TT Ball Top",
+        "subCategory": "Table Tennis Balls",
+        "variants": [],
+        "skuCount": 1
+      }
+    ]
+  },
+  "tennis": {
+    "totalModels": 7,
+    "totalSkus": 9,
+    "subCategories": [
+      "Tennis Balls",
+      "Tennis Racquets",
+      "Pickleball Paddles & Balls",
+      "Padel Balls & Gear"
+    ],
+    "brands": [
+      "COSCO",
+      "NIVIA"
+    ],
+    "items": [
+      {
+        "brand": "COSCO",
+        "name": "Tennis Ball All Court",
+        "subCategory": "Tennis Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "Store Selection",
+        "name": "Tennis Bat VXT-1050 Full",
+        "subCategory": "Tennis Racquets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Pickleball Paddle K-500",
+        "subCategory": "Pickleball Paddles & Balls",
+        "variants": [
+          "Blue",
+          "Green"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Pickleball Paddle K-1200",
+        "subCategory": "Pickleball Paddles & Balls",
+        "variants": [
+          "Black/Green"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Pickleball 40 Pro Outdoor (Pack Of 3)",
+        "subCategory": "Pickleball Paddles & Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Zpro Pickleball (Pack Of 4)",
+        "subCategory": "Pickleball Paddles & Balls",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Padel Pro Size",
+        "subCategory": "Padel Balls & Gear",
+        "variants": [
+          "Size M",
+          "Size S"
+        ],
+        "skuCount": 2
+      }
+    ]
+  },
+  "martial-arts-boxing": {
+    "totalModels": 18,
+    "totalSkus": 23,
+    "subCategories": [
+      "Boxing & Punching Gloves",
+      "Hand Wraps & Tapes",
+      "Mouth Guards",
+      "Boxing Apparel"
+    ],
+    "brands": [
+      "CAPTAIN",
+      "LITE CONTEST",
+      "RXN",
+      "SSS",
+      "USI"
+    ],
+    "items": [
+      {
+        "brand": "LITE CONTEST",
+        "name": "Boxing Glove -12 OZ",
+        "subCategory": "Boxing & Punching Gloves",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "RXN",
+        "name": "Boxing Glove BG-7",
+        "subCategory": "Boxing & Punching Gloves",
+        "variants": [
+          "Size L/XL",
+          "Size S/M"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "USI",
+        "name": "Punching Glove Bounce",
+        "subCategory": "Boxing & Punching Gloves",
+        "variants": [
+          "Size S/M"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "USI",
+        "name": "Punching Glove Bouncer",
+        "subCategory": "Boxing & Punching Gloves",
+        "variants": [
+          "Size L/XL"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "USI",
+        "name": "Boxing Handwrap",
+        "subCategory": "Hand Wraps & Tapes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "RXN",
+        "name": "Boxing Handwrap 5MTR",
+        "subCategory": "Hand Wraps & Tapes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "USI",
+        "name": "Mouth Guard Neon Insta",
+        "subCategory": "Mouth Guards",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "USI",
+        "name": "Mouth Guard Neon Insta JR",
+        "subCategory": "Mouth Guards",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "USI",
+        "name": "Mouth Guard Senior",
+        "subCategory": "Mouth Guards",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "USI",
+        "name": "Mouth Guard Gel Junior",
+        "subCategory": "Mouth Guards",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SSS",
+        "name": "Mouth Guard Gel Snr",
+        "subCategory": "Mouth Guards",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SSS",
+        "name": "Mouth Guard Gel Jnr",
+        "subCategory": "Mouth Guards",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SSS",
+        "name": "Mouth Guard Senior",
+        "subCategory": "Mouth Guards",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "SSS",
+        "name": "Mouth Guard Single JR",
+        "subCategory": "Mouth Guards",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "USI",
+        "name": "Boxing Dress",
+        "subCategory": "Boxing Apparel",
+        "variants": [
+          "Size 32",
+          "Size 34",
+          "Size 36",
+          "Size 38",
+          "Size 40"
+        ],
+        "skuCount": 5
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Boxing Wrap 4.5",
+        "subCategory": "Hand Wraps & Tapes",
+        "variants": [
+          "Size M"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Boxing Tape",
+        "subCategory": "Hand Wraps & Tapes",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Bandage 8 CM",
+        "subCategory": "Hand Wraps & Tapes",
+        "variants": [],
+        "skuCount": 1
+      }
+    ]
+  },
+  "swimming": {
+    "totalModels": 32,
+    "totalSkus": 51,
+    "subCategories": [
+      "Swimwear",
+      "Swim Caps & Ear Plugs",
+      "Goggles & Diving Sets",
+      "Kickboards & Training Aids"
+    ],
+    "brands": [
+      "CAPTAIN",
+      "ENKAY",
+      "KAMACHI",
+      "KONEX",
+      "NIVIA",
+      "VECTORX",
+      "ZEGE"
+    ],
+    "items": [
+      {
+        "brand": "VECTORX",
+        "name": "Swimming CostumeVX Zagger",
+        "subCategory": "Swimwear",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VECTORX",
+        "name": "Swimming CostumeZagger",
+        "subCategory": "Swimwear",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VECTORX",
+        "name": "Swimming CostumePrnt VX Splasher",
+        "subCategory": "Swimwear",
+        "variants": [
+          "Size 26",
+          "Size 28",
+          "Size 30",
+          "Size 32",
+          "Size 34"
+        ],
+        "skuCount": 6
+      },
+      {
+        "brand": "KONEX",
+        "name": "Ear Plug Kone",
+        "subCategory": "Swim Caps & Ear Plugs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VECTORX",
+        "name": "Ear Plug",
+        "subCategory": "Swim Caps & Ear Plugs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "ENKAY",
+        "name": "Ear Plug/string",
+        "subCategory": "Swim Caps & Ear Plugs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KAMACHI",
+        "name": "Ear Plug",
+        "subCategory": "Swim Caps & Ear Plugs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "ZEGE",
+        "name": "Ear Plug",
+        "subCategory": "Swim Caps & Ear Plugs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "VECTORX",
+        "name": "Ear Plug And Nose Clip VX Aquaseal",
+        "subCategory": "Swim Caps & Ear Plugs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Ear Plug Tranz",
+        "subCategory": "Swim Caps & Ear Plugs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "KONEX",
+        "name": "Ear Plug CI-666",
+        "subCategory": "Swim Caps & Ear Plugs",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Pro Silicone Swimming Cap",
+        "subCategory": "Swim Caps & Ear Plugs",
+        "variants": [
+          "Black",
+          "White"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Classic Silicone Adult Swimming Cap",
+        "subCategory": "Swim Caps & Ear Plugs",
+        "variants": [
+          "Black",
+          "Navy Blue",
+          "Royal Blue",
+          "Silver",
+          "White"
+        ],
+        "skuCount": 5
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Kiddies Jr. 2.0 Swimming Goggles",
+        "subCategory": "Goggles & Diving Sets",
+        "variants": [
+          "Pink / Blue",
+          "Red / Blue"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Splash Jr. 2.0 Swimming Goggles",
+        "subCategory": "Goggles & Diving Sets",
+        "variants": [
+          "Yellow / Grey"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Eliminator 2.0 Swimming Goggles",
+        "subCategory": "Goggles & Diving Sets",
+        "variants": [
+          "Black / Green"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Viper 2.0 Swimming Goggles",
+        "subCategory": "Goggles & Diving Sets",
+        "variants": [
+          "Black (Clear)"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Viper 2.0-M Swimming Goggles",
+        "subCategory": "Goggles & Diving Sets",
+        "variants": [
+          "Black (Mirror)"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Unicore 2.0-M Swimming Goggles",
+        "subCategory": "Goggles & Diving Sets",
+        "variants": [
+          "Black (Mirror)"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Unimask Jr. 2.0 Swimming Goggles",
+        "subCategory": "Goggles & Diving Sets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Unimask Sr. 2.0 Swimming Goggles",
+        "subCategory": "Goggles & Diving Sets",
+        "variants": [
+          "Blue / Red"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Pro Dive 2.0 Diving Set",
+        "subCategory": "Goggles & Diving Sets",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Scool Jr. Swimming Goggles",
+        "subCategory": "Goggles & Diving Sets",
+        "variants": [
+          "Black",
+          "Blue"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Visor Swimming Goggles",
+        "subCategory": "Goggles & Diving Sets",
+        "variants": [
+          "Black",
+          "Blue",
+          "White"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Visionz Swimming Goggles",
+        "subCategory": "Goggles & Diving Sets",
+        "variants": [
+          "Blue / White",
+          "Black / White"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Pro Mask 2.0 Swimming Goggles",
+        "subCategory": "Goggles & Diving Sets",
+        "variants": [
+          "Black / Blue",
+          "Black"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Sportz Swimming Goggles",
+        "subCategory": "Goggles & Diving Sets",
+        "variants": [
+          "Black",
+          "White"
+        ],
+        "skuCount": 2
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Kickboard",
+        "subCategory": "Kickboards & Training Aids",
+        "variants": [
+          "Yellow"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Speedboard",
+        "subCategory": "Kickboards & Training Aids",
+        "variants": [
+          "Blue",
+          "Orange",
+          "Yellow"
+        ],
+        "skuCount": 3
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Pullbuoy",
+        "subCategory": "Kickboards & Training Aids",
+        "variants": [
+          "Yellow / Black"
+        ],
+        "skuCount": 1
+      },
+      {
+        "brand": "NIVIA",
+        "name": "Eazy Float",
+        "subCategory": "Kickboards & Training Aids",
+        "variants": [],
+        "skuCount": 1
+      },
+      {
+        "brand": "CAPTAIN",
+        "name": "Swimming Suit",
+        "subCategory": "Swimwear",
+        "variants": [],
+        "skuCount": 1
+      }
+    ]
+  },
+  "cycling": {
+    "totalModels": 1,
+    "totalSkus": 1,
+    "subCategories": [
+      "Pumps & Accessories"
+    ],
+    "brands": [
+      "VIXEN"
+    ],
+    "items": [
+      {
+        "brand": "VIXEN",
+        "name": "Pump Cycle GO Air",
+        "subCategory": "Pumps & Accessories",
+        "variants": [],
+        "skuCount": 1
+      }
+    ]
+  }
+}

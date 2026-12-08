@@ -1,5 +1,5 @@
 ---
-import { STORE_INFO } from "../data/sports";
+import { STORE_INFO, SPORTS_CATEGORIES } from "../data/sports";
 
 const currentYear = new Date().getFullYear();
 ---
@@ -39,7 +39,7 @@ const currentYear = new Date().getFullYear();
           <li><a href="/products/football/" class="hover:text-[#D4A843] transition-colors">Football</a></li>
           <li><a href="/products/badminton/" class="hover:text-[#D4A843] transition-colors">Badminton</a></li>
           <li><a href="/products/running-athletics/" class="hover:text-[#D4A843] transition-colors">Running &amp; Athletics</a></li>
-          <li><a href="/products/" class="hover:text-[#D4A843] transition-colors">All 15 sports categories</a></li>
+          <li><a href="/products/" class="hover:text-[#D4A843] transition-colors">All {SPORTS_CATEGORIES.length} sports categories</a></li>
         </ul>
       </div>
 

@@ -1,7 +1,7 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { STORE_INFO } from "../data/sports";
+import { STORE_INFO, SPORTS_CATEGORIES } from "../data/sports";
 import "../styles/global.css";
 
 interface BreadcrumbItem {
@@ -79,7 +79,7 @@ const graphSchema = {
       alternateName: STORE_INFO.legalName,
       slogan: STORE_INFO.tagline,
       description:
-        "Sports Mall in Kottayam offering equipment, footwear and apparel across 15 sports categories for beginners, pros, schools, clubs and academies.",
+        `Sports Mall in Kottayam offering equipment, footwear and apparel across ${SPORTS_CATEGORIES.length} sports categories for beginners, pros, schools, clubs and academies.`,
       url: `${siteBase}/`,
       telephone: STORE_INFO.phoneE164,
       priceRange: "₹₹",
