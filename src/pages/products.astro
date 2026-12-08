@@ -65,18 +65,24 @@ const sportSubCategoriesMap = Object.fromEntries(
   ])
 );
 
-// Lightweight search index across all grouped models for instant lookup
+// Search index across all grouped models for instant lookup with images
 const searchIndex = SPORTS_CATEGORIES.flatMap((sport) => {
   const cat = getSportCatalog(sport.slug);
-  return cat.items.map((item) => ({
-    sportSlug: sport.slug,
-    sportName: sport.name,
-    brand: item.brand,
-    name: item.name,
-    subCategory: item.subCategory,
-    variants: item.variants,
-    waUrl: getProductWhatsAppUrl(item.brand, item.name),
-  }));
+  return cat.items.map((item) => {
+    const fallbackImg = cat.subCategoryImages?.[item.subCategory];
+    return {
+      sportSlug: sport.slug,
+      sportName: sport.name,
+      brand: item.brand,
+      name: item.name,
+      subCategory: item.subCategory,
+      variants: item.variants,
+      image: item.image ?? fallbackImg?.image ?? null,
+      imageWidth: item.imageWidth ?? fallbackImg?.width ?? 800,
+      imageHeight: item.imageHeight ?? fallbackImg?.height ?? 600,
+      waUrl: getProductWhatsAppUrl(item.brand, item.name),
+    };
+  });
 });
 
 const productListSchema = {
@@ -431,7 +437,7 @@ const productListSchema = {
   <CtaBanner />
 </BaseLayout>
 
-<script define:vars={{ searchIndex, sportSubCategoriesMap }}>
+<script define:vars={{ searchIndex, sportSubCategoriesMap, totalModelsAll }}>
   const groupButtons = document.querySelectorAll("[data-group-tab]");
   const sportButtons = document.querySelectorAll("[data-sport-filter]");
   const categoryGrid = document.getElementById("category-grid");
@@ -571,7 +577,7 @@ const productListSchema = {
         countLabel.textContent =
           activeGroup !== "all"
             ? `${visibleCount} matching sports categories`
-            : `${cards.length} sports categories`;
+            : `${cards.length} sports categories · ${totalModelsAll} models`;
       }
     }
 
@@ -634,7 +640,7 @@ const productListSchema = {
 
     const terms = q.split(/\s+/).filter(Boolean);
     const matches = searchIndex.filter((item) => {
-      const hay = `${item.brand} ${item.name} ${item.sportName} ${item.subCategory}`.toLowerCase();
+      const hay = `${item.brand} ${item.name} ${item.sportName} ${item.subCategory} ${(item.variants || []).join(" ")}`.toLowerCase();
       return terms.every((t) => hay.includes(t));
     });
 
@@ -652,24 +658,61 @@ const productListSchema = {
     }
 
     searchResultsEl.innerHTML = capped
-      .map(
-        (m) => `
-        <div class="bg-white border border-[#DDDAD0] p-4 flex flex-col justify-between gap-3">
+      .map((m) => {
+        const modelHref = `/products/${escapeHtml(m.sportSlug)}/?type=${encodeURIComponent(m.subCategory)}#catalogue`;
+        const altLabel = m.brand === "Store Selection" ? m.name : `${m.brand} ${m.name}`;
+        const imageBlock = m.image
+          ? `<a href="${modelHref}" class="block aspect-[4/3] overflow-hidden bg-[#E8E6E1]">
+              <img
+                src="${escapeHtml(m.image)}"
+                alt="${escapeHtml(altLabel)}"
+                width="${m.imageWidth || 800}"
+                height="${m.imageHeight || 600}"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </a>`
+          : "";
+        const variantsBlock =
+          Array.isArray(m.variants) && m.variants.length > 0
+            ? `<div class="mt-2.5 flex flex-wrap gap-1">
+                ${m.variants
+                  .slice(0, 4)
+                  .map(
+                    (v) =>
+                      `<span class="bg-[#F1F0EA] border border-[#DDDAD0] px-1.5 py-0.5 text-[11px] text-[#141414]">${escapeHtml(v)}</span>`
+                  )
+                  .join("")}
+                ${
+                  m.variants.length > 4
+                    ? `<span class="px-1.5 py-0.5 text-[11px] font-semibold text-[#4E4C47]">+${m.variants.length - 4} more</span>`
+                    : ""
+                }
+              </div>`
+            : "";
+
+        return `
+        <article class="group bg-white border border-[#DDDAD0] hover:border-[#111111] flex flex-col justify-between overflow-hidden transition-colors">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="bg-[#111111] text-[#D4A843] text-xs font-bold uppercase px-2 py-0.5">${escapeHtml(m.brand)}</span>
-              <span class="text-xs text-[#4E4C47]">${escapeHtml(m.sportName)}</span>
+            ${imageBlock}
+            <div class="p-4">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="bg-[#111111] text-[#D4A843] text-xs font-bold uppercase px-2 py-0.5">${escapeHtml(m.brand)}</span>
+                <span class="text-xs text-[#4E4C47] text-right">${escapeHtml(m.sportName)}</span>
+              </div>
+              <a href="${modelHref}" class="block font-sans font-bold text-sm text-[#141414] hover:text-[#9E761F] leading-snug transition-colors">${escapeHtml(m.name)}</a>
+              <p class="text-xs text-[#4E4C47] mt-0.5">${escapeHtml(m.subCategory)}</p>
+              ${variantsBlock}
             </div>
-            <p class="font-sans font-bold text-sm text-[#141414]">${escapeHtml(m.name)}</p>
-            <p class="text-xs text-[#4E4C47] mt-0.5">${escapeHtml(m.subCategory)}</p>
           </div>
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#F1F0EA]">
-            <a href="/products/${escapeHtml(m.sportSlug)}/?type=${encodeURIComponent(m.subCategory)}#catalogue" class="text-xs font-bold text-[#141414] hover:text-[#9E761F]">View in ${escapeHtml(m.sportName)} ↗</a>
+          <div class="px-4 pb-4 pt-2.5 border-t border-[#F1F0EA] flex items-center justify-between gap-2">
+            <a href="${modelHref}" class="text-xs font-bold text-[#141414] hover:text-[#9E761F]">View in ${escapeHtml(m.sportName)} ↗</a>
             <a href="${escapeHtml(m.waUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#4E4C47] hover:text-[#141414]">WhatsApp ↗</a>
           </div>
-        </div>
-      `
-      )
+        </article>
+      `;
+      })
       .join("");
   }
 

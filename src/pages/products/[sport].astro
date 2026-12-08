@@ -448,6 +448,7 @@ const sportSchemas = [
 
   function updateCatalogue() {
     let shown = 0;
+    const terms = query ? query.split(/\s+/).filter(Boolean) : [];
     modelCards.forEach((card) => {
       const cardSub = card.dataset.subcat || "";
       const cardBrand = card.dataset.brand || "";
@@ -455,7 +456,7 @@ const sportSchemas = [
 
       const matchSub = selectedSubcat === "all" || cardSub === selectedSubcat;
       const matchBrand = selectedBrand === "all" || cardBrand === selectedBrand;
-      const matchQuery = !query || cardSearch.includes(query);
+      const matchQuery = terms.length === 0 || terms.every((t) => cardSearch.includes(t));
 
       const visible = matchSub && matchBrand && matchQuery;
       card.classList.toggle("hidden", !visible);
