@@ -40,10 +40,10 @@ export const STORE_INFO = {
   facebookUrl: "",
   domain: "sportsmallktm.in",
   siteUrl: "https://sportsmallktm.in",
-  addressLine1: "13/1399A, Thachethu Building",
-  addressLine2: "Near Kottayam Public Library",
-  addressArea: "Lal Bahadur Shastri Rd, Baker Hill",
-  addressCity: "Kottayam, Kerala 686001",
+  addressLine1: "Lal Bahadur Shastri Rd",
+  addressLine2: "Baker Hill",
+  addressCity: "Kottayam, Keralam 686001",
+  fullAddress: "Lal Bahadur Shastri Rd, Baker Hill, Kottayam, Keralam 686001",
   geo: {
     latitude: 9.5920896,
     longitude: 76.5253165,
@@ -88,7 +88,7 @@ export const SPORTS_CATEGORIES: SportCategory[] = [
     featuredOnLandingRange: true,
     seoTitle: "Cricket Gear, Bats & Kits in Kottayam | Sports Mall",
     seoDescription:
-      "Shop cricket bats, balls, pads, gloves, helmets and spikes at Sports Mall Kottayam near Public Library. Call or WhatsApp +91 97780 12116 for stock and team orders.",
+      "Shop cricket bats, balls, pads, gloves, helmets and spikes at Sports Mall on Lal Bahadur Shastri Rd, Baker Hill, Kottayam. Call or WhatsApp +91 97780 12116.",
     intro:
       "From junior plastic and Kashmir willow starter bats to match-ready English willow blades, protective gear, and turf spikes, our cricket section equips net sessions and weekend tournaments across Kottayam.",
     highlights: [
@@ -194,7 +194,7 @@ export const SPORTS_CATEGORIES: SportCategory[] = [
     imageHeight: 720,
     seoTitle: "Tennis Rackets, Balls & Court Gear in Kottayam | Sports Mall",
     seoDescription:
-      "Explore tennis rackets, pressurized tennis balls, grips and court footwear at Sports Mall Kottayam near Public Library. Call or WhatsApp +91 97780 12116.",
+      "Explore tennis rackets, pressurized tennis balls, grips and court footwear at Sports Mall on Lal Bahadur Shastri Rd, Baker Hill, Kottayam. Call or WhatsApp +91 97780 12116.",
     intro:
       "Equip your baseline and net game with balanced tennis rackets, pressurized match balls, vibration dampeners, and supportive hard-court footwear for players of every age.",
     highlights: [

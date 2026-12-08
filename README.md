@@ -1,6 +1,6 @@
 # Sports Mall Kottayam Website
 
-Official website for **Sports Mall** (`sportsmallktm.in`) — near Kottayam Public Library, Baker Hill, Kottayam, Kerala.
+Official website for **Sports Mall** (`sportsmallktm.in`) — Lal Bahadur Shastri Rd, Baker Hill, Kottayam, Keralam 686001.
 
 ## Tech Stack
 - **Astro 5** (Static Multi-Page Build)
