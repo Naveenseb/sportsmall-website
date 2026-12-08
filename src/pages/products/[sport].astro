@@ -472,4 +472,27 @@ const sportSchemas = [
       updateCatalogue();
     });
   }
+
+  // Pre-select ?type= and/or ?brand= when linking from Products product-type cards
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialType = urlParams.get("type");
+  const initialBrand = urlParams.get("brand");
+  let changed = false;
+  if (initialType) {
+    const hasSub = Array.from(subcatButtons).some((b) => b.dataset.subcatBtn === initialType);
+    if (hasSub) {
+      selectedSubcat = initialType;
+      changed = true;
+    }
+  }
+  if (initialBrand) {
+    const hasBrand = Array.from(brandButtons).some((b) => b.dataset.brandBtn === initialBrand);
+    if (hasBrand) {
+      selectedBrand = initialBrand;
+      changed = true;
+    }
+  }
+  if (changed) {
+    updateCatalogue();
+  }
 </script>

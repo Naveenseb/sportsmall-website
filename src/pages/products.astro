@@ -19,16 +19,47 @@ const filterTabs = [
 
 const enrichedCategories = SPORTS_CATEGORIES.map((sport) => {
   const cat = getSportCatalog(sport.slug);
+  const subCategoryDetails = cat.subCategories.map((subName) => {
+    const subItems = cat.items.filter((it) => it.subCategory === subName);
+    const brands = Array.from(
+      new Set(subItems.map((it) => it.brand).filter((b) => b !== "Store Selection"))
+    ).sort();
+    const sampleModels = subItems.slice(0, 3).map((it) => it.name);
+    return {
+      name: subName,
+      count: subItems.length,
+      brands,
+      sampleModels,
+      href: `/products/${sport.slug}/?type=${encodeURIComponent(subName)}#catalogue`,
+      waUrl: getSportWhatsAppUrl(`${sport.name} — ${subName}`),
+    };
+  });
+
   return {
     ...sport,
     modelCount: cat.totalModels,
     skuCount: cat.totalSkus,
     topBrands: cat.brands.slice(0, 4),
-    subCategories: cat.subCategories,
+    subCategoryDetails,
   };
 });
 
 const totalModelsAll = enrichedCategories.reduce((acc, c) => acc + c.modelCount, 0);
+
+// Map of sport slug -> its Product Type cards for Option A sidebar/chip selection
+const sportSubCategoriesMap = Object.fromEntries(
+  enrichedCategories.map((c) => [
+    c.slug,
+    {
+      number: c.number,
+      slug: c.slug,
+      name: c.name,
+      tagline: c.tagline,
+      modelCount: c.modelCount,
+      subTypes: c.subCategoryDetails,
+    },
+  ])
+);
 
 // Lightweight search index across all grouped models for instant lookup
 const searchIndex = SPORTS_CATEGORIES.flatMap((sport) => {
@@ -83,7 +114,7 @@ const productListSchema = {
           {totalModelsAll}+ models across {SPORTS_CATEGORIES.length} sports categories.
         </p>
         <p class="mt-1.5 text-xs text-[#4E4C47] leading-relaxed">
-          Tap any sport to browse classified sub-categories (such as Footballs vs Football Studs vs Turf Shoes), filter by brand, or enquire on WhatsApp.
+          Pick any sport in the list to view all of its product types (such as Footballs, Ground Studs, and Turf Shoes), or tap any card to browse models.
         </p>
       </div>
     </div>
@@ -215,7 +246,7 @@ const productListSchema = {
                   class="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-[#4E4C47] hover:text-[#141414] hover:bg-[#F1F0EA] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843] data-[active=true]:font-semibold data-[active=true]:hover:bg-[#111111] data-[active=true]:hover:text-[#D4A843] transition-colors cursor-pointer text-left"
                 >
                   <span>{sport.name}</span>
-                  <span class="text-xs opacity-70 tabular-nums">{sport.modelCount}</span>
+                  <span class="text-xs opacity-70 tabular-nums">{sport.subCategoryDetails.length} types</span>
                 </button>
               </li>
             ))}
@@ -250,8 +281,9 @@ const productListSchema = {
         </div>
       </aside>
 
-      <!-- Main Product / Category Grid (All 18 Sports Visible by Default) -->
+      <!-- Main Workspace: Either 18 Sports Grid (default) OR Selected Sport's Product Types (Option A) -->
       <div class="lg:col-span-9">
+        <!-- Default 18 Sports Category Grid -->
         <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8">
           {enrichedCategories.map((sport) => (
             <article
@@ -299,18 +331,50 @@ const productListSchema = {
                   <span>Browse models</span>
                   <span aria-hidden="true">↗</span>
                 </a>
-                <a
-                  href={getSportWhatsAppUrl(sport.name)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 text-xs font-semibold text-[#4E4C47] hover:text-[#141414] transition-colors"
+                <button
+                  type="button"
+                  data-sport-filter={sport.slug}
+                  class="inline-flex items-center gap-1 text-xs font-semibold text-[#4E4C47] hover:text-[#141414] transition-colors cursor-pointer"
                 >
-                  <span>WhatsApp</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
+                  <span>{sport.subCategoryDetails.length} product types</span>
+                </button>
               </div>
             </article>
           ))}
+        </div>
+
+        <!-- Option A: Selected Sport's Product Type Breakdown -->
+        <div id="sport-subcat-panel" class="hidden space-y-6">
+          <div class="bg-[#111111] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+            <div>
+              <p id="subcat-panel-eyebrow" class="text-xs font-bold tracking-[0.12em] uppercase text-[#D4A843] mb-1.5">
+                PRODUCT TYPES
+              </p>
+              <h3 id="subcat-panel-title" class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight leading-none text-white">
+                SPORT
+              </h3>
+              <p id="subcat-panel-subtitle" class="mt-2 text-xs sm:text-sm text-white/80"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                id="subcat-panel-full-link"
+                href="/products/"
+                class="inline-flex items-center gap-2 bg-[#D4A843] hover:bg-[#C29632] text-[#111111] text-xs font-bold px-4 py-3 transition-colors"
+              >
+                <span>View all models</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <button
+                id="subcat-panel-back"
+                type="button"
+                class="inline-flex items-center gap-1.5 border border-white/30 hover:border-white text-white text-xs font-bold px-4 py-3 transition-colors cursor-pointer"
+              >
+                <span>← All {SPORTS_CATEGORIES.length} sports</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="sport-subcat-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
 
         <!-- Store Assistance Card -->
@@ -358,12 +422,21 @@ const productListSchema = {
   <CtaBanner />
 </BaseLayout>
 
-<script define:vars={{ searchIndex }}>
+<script define:vars={{ searchIndex, sportSubCategoriesMap }}>
   const groupButtons = document.querySelectorAll("[data-group-tab]");
   const sportButtons = document.querySelectorAll("[data-sport-filter]");
+  const categoryGrid = document.getElementById("category-grid");
   const cards = document.querySelectorAll("[data-sport-card]");
   const countLabel = document.getElementById("range-count-label");
   const gridAnchor = document.getElementById("category-grid-anchor");
+
+  const subcatPanel = document.getElementById("sport-subcat-panel");
+  const subcatEyebrow = document.getElementById("subcat-panel-eyebrow");
+  const subcatTitle = document.getElementById("subcat-panel-title");
+  const subcatSubtitle = document.getElementById("subcat-panel-subtitle");
+  const subcatFullLink = document.getElementById("subcat-panel-full-link");
+  const subcatBackBtn = document.getElementById("subcat-panel-back");
+  const subcatGrid = document.getElementById("sport-subcat-grid");
 
   const searchInput = document.getElementById("global-product-search");
   const searchPanel = document.getElementById("global-search-panel");
@@ -374,23 +447,104 @@ const productListSchema = {
   let activeGroup = "all";
   let activeSport = "all";
 
-  function applyFilters(scrollOnMobile = false) {
-    let visibleCount = 0;
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
-    cards.forEach((card) => {
-      const slug = card.dataset.slug || "";
-      const groups = (card.dataset.groups || "").split(",");
+  function renderSubCategoryPanel(slug) {
+    const data = sportSubCategoriesMap[slug];
+    if (!data || !subcatPanel || !subcatGrid) return;
 
-      let show = true;
-      if (activeSport !== "all") {
-        show = slug === activeSport;
-      } else if (activeGroup !== "all") {
-        show = groups.includes(activeGroup);
+    if (subcatEyebrow) {
+      subcatEyebrow.textContent = `CATEGORY ${data.number} · ${data.subTypes.length} PRODUCT TYPES`;
+    }
+    if (subcatTitle) {
+      subcatTitle.textContent = data.name.toUpperCase();
+    }
+    if (subcatSubtitle) {
+      subcatSubtitle.textContent = `${data.tagline} Choose a product type below to view matching models.`;
+    }
+    if (subcatFullLink) {
+      subcatFullLink.setAttribute("href", `/products/${data.slug}/#catalogue`);
+      const span = subcatFullLink.querySelector("span");
+      if (span) span.textContent = `View all ${data.modelCount} ${data.name} models`;
+    }
+
+    subcatGrid.innerHTML = data.subTypes
+      .map((st, idx) => {
+        const num = String(idx + 1).padStart(2, "0");
+        const brandsText = st.brands.length > 0 ? st.brands.join(" · ") : "In-store selection";
+        const samplesText = st.sampleModels.length > 0 ? st.sampleModels.join(", ") : "";
+        return `
+          <article class="bg-white border border-[#DDDAD0] hover:border-[#111111] p-6 flex flex-col justify-between gap-4 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-[#4E4C47] tabular-nums">${num}</span>
+                <span class="bg-[#111111] text-[#D4A843] text-xs font-bold px-2.5 py-0.5 tabular-nums">
+                  ${st.count} ${st.count === 1 ? "model" : "models"}
+                </span>
+              </div>
+              <a href="${escapeHtml(st.href)}" class="block font-display font-bold text-2xl uppercase tracking-tight text-[#141414] hover:text-[#9E761F] transition-colors">
+                ${escapeHtml(st.name)}
+              </a>
+              <p class="mt-2 text-xs font-semibold text-[#141414]/85">
+                Brands: ${escapeHtml(brandsText)}
+              </p>
+              ${samplesText ? `<p class="mt-1.5 text-xs text-[#4E4C47] line-clamp-2">Includes: ${escapeHtml(samplesText)}</p>` : ""}
+            </div>
+            <div class="pt-3 border-t border-[#F1F0EA] flex items-center justify-between gap-3">
+              <a href="${escapeHtml(st.href)}" class="inline-flex items-center gap-1 text-xs font-bold text-[#141414] hover:text-[#9E761F]">
+                <span>View models</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="${escapeHtml(st.waUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-[#4E4C47] hover:text-[#141414]">
+                <span>WhatsApp</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function applyFilters(scrollOnAction = false) {
+    if (activeSport !== "all" && sportSubCategoriesMap[activeSport]) {
+      // Option A: show the selected sport's Product Types
+      if (categoryGrid) categoryGrid.classList.add("hidden");
+      if (subcatPanel) subcatPanel.classList.remove("hidden");
+      renderSubCategoryPanel(activeSport);
+    } else {
+      // Default: show the 18 sports cards filtered by group
+      if (subcatPanel) subcatPanel.classList.add("hidden");
+      if (categoryGrid) categoryGrid.classList.remove("hidden");
+
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const groups = (card.dataset.groups || "").split(",");
+        const show = activeGroup === "all" || groups.includes(activeGroup);
+        card.classList.toggle("hidden", !show);
+        if (show) visibleCount++;
+      });
+
+      if (countLabel) {
+        countLabel.textContent =
+          activeGroup !== "all"
+            ? `${visibleCount} matching sports categories`
+            : `${cards.length} sports categories`;
       }
+    }
 
-      card.classList.toggle("hidden", !show);
-      if (show) visibleCount++;
-    });
+    if (activeSport !== "all" && countLabel) {
+      const info = sportSubCategoriesMap[activeSport];
+      if (info) {
+        countLabel.textContent = `${info.name} · ${info.subTypes.length} product types (${info.modelCount} models)`;
+      }
+    }
 
     groupButtons.forEach((btn) => {
       const isActive = btn.dataset.groupTab === activeGroup && activeSport === "all";
@@ -402,31 +556,11 @@ const productListSchema = {
       btn.dataset.active = isActive ? "true" : "false";
     });
 
-    if (countLabel) {
-      if (activeSport !== "all") {
-        const selectedBtn = Array.from(sportButtons).find(
-          (b) => b.dataset.sportFilter === activeSport
-        );
-        const name = selectedBtn?.querySelector("span")?.textContent || selectedBtn?.textContent?.trim() || "Selected sport";
-        countLabel.textContent = `${name} · Store & WhatsApp enquiry`;
-      } else if (activeGroup !== "all") {
-        countLabel.textContent = `${visibleCount} matching sports categories`;
-      } else {
-        countLabel.textContent = `${cards.length} sports categories`;
+    if (scrollOnAction && gridAnchor) {
+      if (window.innerWidth < 1024 || activeSport !== "all") {
+        gridAnchor.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
-
-    if (scrollOnMobile && window.innerWidth < 1024 && gridAnchor) {
-      gridAnchor.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
   }
 
   function renderGlobalSearch() {
@@ -470,7 +604,7 @@ const productListSchema = {
             <p class="text-xs text-[#4E4C47] mt-0.5">${escapeHtml(m.subCategory)}</p>
           </div>
           <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#F1F0EA]">
-            <a href="/products/${escapeHtml(m.sportSlug)}/" class="text-xs font-bold text-[#141414] hover:text-[#9E761F]">View in ${escapeHtml(m.sportName)} ↗</a>
+            <a href="/products/${escapeHtml(m.sportSlug)}/?type=${encodeURIComponent(m.subCategory)}#catalogue" class="text-xs font-bold text-[#141414] hover:text-[#9E761F]">View in ${escapeHtml(m.sportName)} ↗</a>
             <a href="${escapeHtml(m.waUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#4E4C47] hover:text-[#141414]">WhatsApp ↗</a>
           </div>
         </div>
@@ -497,6 +631,14 @@ const productListSchema = {
     });
   });
 
+  if (subcatBackBtn) {
+    subcatBackBtn.addEventListener("click", () => {
+      activeSport = "all";
+      activeGroup = "all";
+      applyFilters(false);
+    });
+  }
+
   if (searchInput) {
     searchInput.addEventListener("input", renderGlobalSearch);
   }
@@ -509,11 +651,8 @@ const productListSchema = {
 
   const params = new URLSearchParams(window.location.search);
   const initialSport = params.get("sport");
-  if (initialSport) {
-    const exists = Array.from(sportButtons).some((b) => b.dataset.sportFilter === initialSport);
-    if (exists) {
-      activeSport = initialSport;
-      applyFilters(false);
-    }
+  if (initialSport && sportSubCategoriesMap[initialSport]) {
+    activeSport = initialSport;
+    applyFilters(false);
   }
 </script>
