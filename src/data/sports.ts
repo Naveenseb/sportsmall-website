@@ -65,6 +65,8 @@ export const STORE_INFO = {
     "https://wa.me/919778012116?text=Hi%20Sports%20Mall%20Kottayam%2C%20I%20would%20like%20to%20enquire%20about%20sports%20gear.",
   email: "",
   instagramUrl: "",
+  linkedinUrl: "",
+  youtubeUrl: "",
   facebookUrl: "",
   domain: "sportsmallktm.in",
   siteUrl: "https://sportsmallktm.in",
@@ -107,6 +109,20 @@ export function getProductWhatsAppUrl(brand: string, modelName: string): string 
   const message = `Hi Sports Mall Kottayam, please share price & availability for ${label}.`;
   return `https://wa.me/${STORE_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
+
+export interface SocialChannel {
+  id: "instagram" | "linkedin" | "youtube" | "facebook";
+  name: string;
+  label: string;
+  url: string;
+}
+
+export const SOCIAL_CHANNELS: SocialChannel[] = [
+  { id: "instagram", name: "Instagram", label: "Reels, new drops & store updates", url: STORE_INFO.instagramUrl },
+  { id: "linkedin", name: "LinkedIn", label: "Institutional, school & club partnerships", url: STORE_INFO.linkedinUrl },
+  { id: "youtube", name: "YouTube", label: "Gear walkthroughs & product guides", url: STORE_INFO.youtubeUrl },
+  { id: "facebook", name: "Facebook", label: "Community news & store announcements", url: STORE_INFO.facebookUrl },
+];
 
 const typedCatalog = catalogData as Record<string, SportCatalog>;
 

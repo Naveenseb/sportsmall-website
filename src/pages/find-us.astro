@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaBanner from "../components/CtaBanner.astro";
-import { STORE_INFO } from "../data/sports";
+import SocialIcon from "../components/SocialIcon.astro";
+import { STORE_INFO, SOCIAL_CHANNELS } from "../data/sports";
 
 const visitCards = [
   {
@@ -65,7 +66,7 @@ const findUsFaqSchema = {
     </p>
 
     <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-      <h1 class="font-display font-bold text-6xl sm:text-7xl lg:text-[78px] uppercase tracking-tight leading-[0.9] text-[#141414]">
+      <h1 class="font-display font-bold text-5xl sm:text-7xl lg:text-[78px] uppercase tracking-tight leading-[0.9] text-[#141414]">
         SEE YOU<br />
         AT SPORTS MALL.
       </h1>
@@ -220,7 +221,7 @@ const findUsFaqSchema = {
         </a>
       </div>
 
-      <div class="relative w-full h-[360px] sm:h-[420px] bg-[#E8E6E1]">
+      <div class="relative w-full h-[300px] sm:h-[420px] bg-[#E8E6E1]">
         <iframe
           title="Sports Mall Kottayam location on Google Maps"
           src={STORE_INFO.mapsEmbedUrl}
@@ -230,6 +231,72 @@ const findUsFaqSchema = {
           referrerpolicy="no-referrer-when-downgrade"
         ></iframe>
       </div>
+    </div>
+  </section>
+
+  <!-- 3.5 Social Channels -->
+  <section class="container-sm pb-12 lg:pb-14" aria-labelledby="social-channels-heading">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-6">
+      <div>
+        <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#4E4C47] mb-1.5">
+          CONNECT WITH SPORTS MALL
+        </p>
+        <h2 id="social-channels-heading" class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight leading-[0.95] text-[#141414]">
+          FOLLOW US ONLINE.
+        </h2>
+      </div>
+      <p class="text-xs text-[#4E4C47]">
+        Instagram, LinkedIn, YouTube &amp; Facebook
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      {SOCIAL_CHANNELS.map((channel) =>
+        channel.url ? (
+          <a
+            href={channel.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-[#FAF9F5] border border-[#DDDAD0] hover:border-[#111111] p-4 sm:p-5 flex flex-col justify-between gap-4 transition-colors"
+          >
+            <div class="space-y-2.5">
+              <span class="inline-flex items-center justify-center w-9 h-9 bg-[#111111] text-[#D4A843] group-hover:bg-[#D4A843] group-hover:text-[#111111] transition-colors">
+                <SocialIcon id={channel.id} />
+              </span>
+              <div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight text-[#141414]">
+                  {channel.name}
+                </h3>
+                <p class="mt-1 text-xs text-[#4E4C47] leading-relaxed">
+                  {channel.label}
+                </p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-[#141414] group-hover:text-[#9E761F] transition-colors">
+              Follow on {channel.name} ↗
+            </span>
+          </a>
+        ) : (
+          <div class="bg-[#F1F0EA] border border-[#DDDAD0] p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <span class="inline-flex items-center justify-center w-9 h-9 bg-[#111111] text-[#D4A843]">
+                <SocialIcon id={channel.id} />
+              </span>
+              <div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight text-[#141414]">
+                  {channel.name}
+                </h3>
+                <p class="mt-1 text-xs text-[#4E4C47] leading-relaxed">
+                  {channel.label}
+                </p>
+              </div>
+            </div>
+            <span class="inline-block w-fit bg-white border border-[#DDDAD0] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#4E4C47]">
+              Coming soon
+            </span>
+          </div>
+        )
+      )}
     </div>
   </section>
 

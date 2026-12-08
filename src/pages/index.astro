@@ -63,9 +63,6 @@ const discoverRange = SPORTS_CATEGORIES.filter((item) => item.featuredOnLandingR
       <!-- Hero Content -->
       <div class="relative z-10 container-sm pt-16 pb-8 lg:pt-24 lg:pb-10 flex-1 flex flex-col justify-between">
         <div class="max-w-xl">
-          <p class="text-xs font-bold tracking-[0.14em] uppercase text-[#D4A843] mb-4">
-            {STORE_INFO.status}
-          </p>
           <h1 class="font-display font-bold text-6xl sm:text-7xl lg:text-[84px] uppercase tracking-tight leading-[0.9] text-white">
             KOTTAYAM,<br />
             LET’S PLAY.
@@ -227,7 +224,7 @@ const discoverRange = SPORTS_CATEGORIES.filter((item) => item.featuredOnLandingR
       </a>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
       {discoverRange.map((sport) => (
         <a href={`/products/${sport.slug}/`} class="group block">
           <div class="aspect-[4/3.6] overflow-hidden bg-[#EAE8E1]">
@@ -241,10 +238,10 @@ const discoverRange = SPORTS_CATEGORIES.filter((item) => item.featuredOnLandingR
               decoding="async"
             />
           </div>
-          <h3 class="mt-3 font-sans font-bold text-sm text-[#141414] group-hover:text-[#9E761F] transition-colors">
+          <h3 class="mt-2.5 sm:mt-3 font-sans font-bold text-sm text-[#141414] group-hover:text-[#9E761F] transition-colors">
             {sport.name}
           </h3>
-          <p class="text-xs text-[#4E4C47] mt-0.5">{sport.landingTagline ?? sport.tagline}</p>
+          <p class="text-xs text-[#4E4C47] mt-0.5 line-clamp-2 sm:line-clamp-none">{sport.landingTagline ?? sport.tagline}</p>
           <p class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#141414]">
             <span>Explore category</span>
             <span aria-hidden="true">↗</span>
@@ -351,21 +348,21 @@ const discoverRange = SPORTS_CATEGORIES.filter((item) => item.featuredOnLandingR
       FIND YOUR GAME.
     </h2>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+    <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
       {SPORTS_CATEGORIES.map((sport) => (
         <a
           href={`/products/${sport.slug}/`}
-          class="group flex items-center justify-between bg-[#F1F0EA] hover:bg-[#E7E4DA] border border-[#DDDAD0] px-5 py-4 transition-colors"
+          class="group flex items-center justify-between gap-2 bg-[#F1F0EA] hover:bg-[#E7E4DA] border border-[#DDDAD0] px-3 sm:px-5 py-3.5 sm:py-4 transition-colors"
         >
-          <div class="flex items-center gap-3.5">
-            <span class="text-xs font-medium text-[#4E4C47] tabular-nums">
+          <div class="flex items-center gap-2 sm:gap-3.5 min-w-0">
+            <span class="text-[11px] sm:text-xs font-medium text-[#4E4C47] tabular-nums shrink-0">
               {sport.number}
             </span>
-            <span class="font-sans font-bold text-sm text-[#141414] group-hover:text-[#9E761F] transition-colors">
+            <span class="font-sans font-bold text-xs sm:text-sm text-[#141414] group-hover:text-[#9E761F] transition-colors leading-snug">
               {sport.name}
             </span>
           </div>
-          <span class="text-xs text-[#4E4C47] group-hover:text-[#141414] group-hover:translate-x-0.5 transition-all" aria-hidden="true">
+          <span class="text-xs text-[#4E4C47] group-hover:text-[#141414] group-hover:translate-x-0.5 transition-all shrink-0" aria-hidden="true">
             ↗
           </span>
         </a>

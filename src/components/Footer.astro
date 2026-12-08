@@ -1,5 +1,6 @@
 ---
-import { STORE_INFO, SPORTS_CATEGORIES } from "../data/sports";
+import { STORE_INFO, SPORTS_CATEGORIES, SOCIAL_CHANNELS } from "../data/sports";
+import SocialIcon from "./SocialIcon.astro";
 
 const currentYear = new Date().getFullYear();
 ---
@@ -27,6 +28,30 @@ const currentYear = new Date().getFullYear();
         <p class="text-xs text-white/75 max-w-xs leading-relaxed">
           A dedicated home for sports and athletics gear in Kottayam.
         </p>
+        <div class="pt-2 flex flex-wrap items-center gap-2" aria-label="Sports Mall social channels">
+          {SOCIAL_CHANNELS.map((channel) =>
+            channel.url ? (
+              <a
+                href={channel.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Sports Mall on ${channel.name}`}
+                class="inline-flex items-center gap-1.5 border border-white/20 hover:border-[#D4A843] text-white/85 hover:text-[#D4A843] px-2.5 py-1.5 text-[11px] font-semibold transition-colors"
+              >
+                <SocialIcon id={channel.id} className="w-3.5 h-3.5 shrink-0" />
+                <span>{channel.name}</span>
+              </a>
+            ) : (
+              <span
+                title={`${channel.name} — link coming soon`}
+                class="inline-flex items-center gap-1.5 border border-white/15 text-white/60 px-2.5 py-1.5 text-[11px] font-medium"
+              >
+                <SocialIcon id={channel.id} className="w-3.5 h-3.5 shrink-0" />
+                <span>{channel.name}</span>
+              </span>
+            )
+          )}
+        </div>
       </div>
 
       <!-- Explore Range -->
@@ -82,20 +107,19 @@ const currentYear = new Date().getFullYear();
           <li><a href="/about/" class="hover:text-[#D4A843] transition-colors">About us</a></li>
           <li><a href="/find-us/" class="text-[#D4A843] hover:underline">Find us in Kottayam</a></li>
           <li><a href="/" class="text-white/80 hover:text-white transition-colors">{STORE_INFO.domain}</a></li>
-          {STORE_INFO.instagramUrl && (
+          {SOCIAL_CHANNELS.map((channel) => (
             <li>
-              <a href={STORE_INFO.instagramUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#D4A843]">
-                Instagram ↗
-              </a>
+              {channel.url ? (
+                <a href={channel.url} target="_blank" rel="noopener noreferrer" class="hover:text-[#D4A843] transition-colors">
+                  {channel.name} ↗
+                </a>
+              ) : (
+                <span class="text-white/55">
+                  {channel.name} · Coming soon
+                </span>
+              )}
             </li>
-          )}
-          {STORE_INFO.facebookUrl && (
-            <li>
-              <a href={STORE_INFO.facebookUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#D4A843]">
-                Facebook ↗
-              </a>
-            </li>
-          )}
+          ))}
         </ul>
       </div>
     </div>

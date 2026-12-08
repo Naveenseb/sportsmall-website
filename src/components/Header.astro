@@ -15,11 +15,13 @@ const navLinks = [
 ] as const;
 ---
 
-<header class="sticky top-0 z-50 w-full">
+<header
+  id="site-header"
+  data-hidden="false"
+  class="sticky top-0 z-50 w-full transition-transform duration-300 ease-out will-change-transform"
+>
   <!-- Gold Announcement Strip -->
   <div class="bg-[#D4A843] text-[#111111] text-xs py-1.5 px-4 text-center tracking-wide">
-    <span class="font-bold uppercase tracking-[0.08em]">{STORE_INFO.status}</span>
-    <span class="mx-2.5 opacity-60">·</span>
     <span class="font-semibold">{STORE_INFO.tagline}</span>
   </div>
 
@@ -138,13 +140,64 @@ const navLinks = [
 </header>
 
 <script>
+  const siteHeader = document.getElementById("site-header");
   const toggleBtn = document.getElementById("mobile-menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
+
   if (toggleBtn && mobileNav) {
     toggleBtn.addEventListener("click", () => {
       const expanded = toggleBtn.getAttribute("aria-expanded") === "true";
       toggleBtn.setAttribute("aria-expanded", String(!expanded));
       mobileNav.classList.toggle("hidden");
+      if (!expanded && siteHeader) {
+        siteHeader.classList.remove("-translate-y-full");
+        siteHeader.dataset.hidden = "false";
+        window.dispatchEvent(new CustomEvent("header:visibility", { detail: { hidden: false } }));
+      }
     });
+  }
+
+  if (siteHeader) {
+    let lastScrollY = Math.max(window.scrollY, 0);
+    let ticking = false;
+
+    const setHeaderHidden = (hidden: boolean) => {
+      const currentlyHidden = siteHeader.dataset.hidden === "true";
+      if (currentlyHidden === hidden) return;
+      siteHeader.dataset.hidden = hidden ? "true" : "false";
+      siteHeader.classList.toggle("-translate-y-full", hidden);
+      window.dispatchEvent(new CustomEvent("header:visibility", { detail: { hidden } }));
+    };
+
+    const onScroll = () => {
+      const currentY = Math.max(window.scrollY, 0);
+      const delta = currentY - lastScrollY;
+      const headerHeight = siteHeader.getBoundingClientRect().height || 92;
+      const menuOpen = mobileNav ? !mobileNav.classList.contains("hidden") : false;
+      const keyboardFocusInside = siteHeader.querySelector(":focus-visible") !== null;
+
+      if (currentY <= headerHeight || menuOpen || keyboardFocusInside) {
+        setHeaderHidden(false);
+        lastScrollY = currentY;
+      } else if (delta > 6) {
+        setHeaderHidden(true);
+        lastScrollY = currentY;
+      } else if (delta < -6) {
+        setHeaderHidden(false);
+        lastScrollY = currentY;
+      }
+      ticking = false;
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(onScroll);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
   }
 </script>
