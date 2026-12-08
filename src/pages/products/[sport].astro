@@ -25,6 +25,7 @@ interface Props {
 const { sport } = Astro.props;
 const sportCatalog = getSportCatalog(sport.slug);
 const sportWhatsApp = getSportWhatsAppUrl(sport.name);
+const typeImages = sportCatalog.subCategoryImages ?? {};
 const relatedSports = SPORTS_CATEGORIES.filter((item) => item.slug !== sport.slug).slice(0, 4);
 
 const subCatCounts = sportCatalog.subCategories.map((sub) => ({
@@ -154,7 +155,7 @@ const sportSchemas = [
           <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight leading-[0.95] text-[#141414]">
             {sport.name.toUpperCase()} MODELS &amp; GEAR.
           </h2>
-          <p id="sport-visible-count" class="mt-2 text-xs font-medium text-[#4E4C47]">
+          <p id="sport-visible-count" aria-live="polite" class="mt-2 text-xs font-medium text-[#4E4C47]">
             Showing all {sportCatalog.totalModels} models ({sportCatalog.totalSkus} size &amp; colour variants)
           </p>
         </div>
@@ -177,11 +178,12 @@ const sportSchemas = [
           <p class="text-xs font-bold tracking-[0.08em] uppercase text-[#4E4C47] mb-2">
             PRODUCT TYPE
           </p>
-          <div class="flex flex-wrap gap-2" role="tablist" aria-label={`Filter ${sport.name} by type`}>
+          <div class="flex flex-wrap gap-2" role="group" aria-label={`Filter ${sport.name} by type`}>
             <button
               type="button"
               data-subcat-btn="all"
               data-active="true"
+              aria-pressed="true"
               class="px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer bg-[#F1F0EA] text-[#141414] hover:bg-[#E4E1D6] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843]"
             >
               All ({sportCatalog.totalModels})
@@ -191,6 +193,7 @@ const sportSchemas = [
                 type="button"
                 data-subcat-btn={sub.name}
                 data-active="false"
+                aria-pressed="false"
                 class="px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer bg-[#F1F0EA] text-[#141414] hover:bg-[#E4E1D6] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843]"
               >
                 {sub.name} ({sub.count})
@@ -211,6 +214,7 @@ const sportSchemas = [
               type="button"
               data-brand-btn="all"
               data-active="true"
+              aria-pressed="true"
               class="px-3 py-1.5 text-xs font-semibold border border-[#DDDAD0] transition-colors cursor-pointer bg-white text-[#141414] hover:border-[#111111] data-[active=true]:bg-[#D4A843] data-[active=true]:border-[#D4A843] data-[active=true]:text-[#111111]"
             >
               All brands
@@ -220,6 +224,7 @@ const sportSchemas = [
                 type="button"
                 data-brand-btn={brand}
                 data-active="false"
+                aria-pressed="false"
                 class="px-3 py-1.5 text-xs font-semibold border border-[#DDDAD0] transition-colors cursor-pointer bg-white text-[#141414] hover:border-[#111111] data-[active=true]:bg-[#D4A843] data-[active=true]:border-[#D4A843] data-[active=true]:text-[#111111]"
               >
                 {brand}
@@ -240,7 +245,7 @@ const sportSchemas = [
             class="group bg-white border border-[#DDDAD0] flex flex-col justify-between overflow-hidden hover:border-[#111111] transition-colors"
           >
             <div>
-              {item.image && (
+              {item.image ? (
                 <div class="aspect-[4/3] overflow-hidden bg-[#E8E6E1]">
                   <img
                     src={item.image}
@@ -251,6 +256,21 @@ const sportSchemas = [
                     decoding="async"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
+                </div>
+              ) : typeImages[item.subCategory] && (
+                <div class="relative aspect-[4/3] overflow-hidden bg-[#E8E6E1]">
+                  <img
+                    src={typeImages[item.subCategory].image}
+                    alt={`${item.subCategory} (representative photo)`}
+                    width={typeImages[item.subCategory].width}
+                    height={typeImages[item.subCategory].height}
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  <span class="absolute bottom-2 left-2 bg-white/90 px-2 py-0.5 text-[11px] font-medium text-[#4E4C47]">
+                    Representative photo
+                  </span>
                 </div>
               )}
               <div class="p-5">
@@ -443,10 +463,14 @@ const sportSchemas = [
     });
 
     subcatButtons.forEach((btn) => {
-      btn.dataset.active = (btn.dataset.subcatBtn || "all") === selectedSubcat ? "true" : "false";
+      const on = (btn.dataset.subcatBtn || "all") === selectedSubcat;
+      btn.dataset.active = on ? "true" : "false";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
     brandButtons.forEach((btn) => {
-      btn.dataset.active = (btn.dataset.brandBtn || "all") === selectedBrand ? "true" : "false";
+      const on = (btn.dataset.brandBtn || "all") === selectedBrand;
+      btn.dataset.active = on ? "true" : "false";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
 
     if (visibleCountEl) {

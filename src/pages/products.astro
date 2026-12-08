@@ -125,12 +125,13 @@ const productListSchema = {
 
     <!-- Global Search + Group Filter Pills -->
     <div class="mt-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter by product type">
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter sports by product group">
         {filterTabs.map((tab, idx) => (
           <button
             type="button"
             data-group-tab={tab.id}
             data-active={idx === 0 ? "true" : "false"}
+            aria-pressed={idx === 0 ? "true" : "false"}
             class="px-4 py-2 text-xs font-semibold transition-colors cursor-pointer bg-[#F1F0EA] text-[#141414] hover:bg-[#E4E1D6] data-[active=true]:bg-[#111111] data-[active=true]:text-white data-[active=true]:hover:bg-[#111111]"
           >
             {tab.label}
@@ -174,7 +175,7 @@ const productListSchema = {
         <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight text-[#141414]">
           EXPLORE THE RANGE
         </h2>
-        <span id="range-count-label" class="text-xs font-medium text-[#4E4C47]">
+        <span id="range-count-label" aria-live="polite" class="text-xs font-medium text-[#4E4C47]">
           {SPORTS_CATEGORIES.length} sports categories · {totalModelsAll} models
         </span>
       </div>
@@ -197,13 +198,14 @@ const productListSchema = {
   </section>
 
   <!-- 3. Mobile Compact Horizontal Sport Selector -->
-  <div class="lg:hidden sticky top-[97px] z-30 bg-[#FAF9F5]/95 backdrop-blur border-b border-[#DDDAD0]">
-    <div class="container-sm py-3 flex items-center gap-2 overflow-x-auto">
+  <div id="mobile-sport-sticky" class="lg:hidden sticky top-[93px] z-30 bg-[#FAF9F5]/95 backdrop-blur border-b border-[#DDDAD0]">
+    <div id="mobile-sport-bar" role="group" aria-label="Browse by sport" class="container-sm py-2 flex items-center gap-2 overflow-x-auto">
       <button
         type="button"
         data-sport-filter="all"
         data-active="true"
-        class="shrink-0 px-3.5 py-1.5 text-xs font-semibold bg-[#F1F0EA] text-[#141414] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843]"
+        aria-pressed="true"
+        class="shrink-0 min-h-11 px-4 text-xs font-semibold bg-[#F1F0EA] text-[#141414] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843]"
       >
         All ({SPORTS_CATEGORIES.length})
       </button>
@@ -212,7 +214,8 @@ const productListSchema = {
           type="button"
           data-sport-filter={sport.slug}
           data-active="false"
-          class="shrink-0 px-3.5 py-1.5 text-xs font-semibold bg-[#F1F0EA] text-[#141414] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843]"
+          aria-pressed="false"
+          class="shrink-0 min-h-11 px-4 text-xs font-semibold bg-[#F1F0EA] text-[#141414] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843]"
         >
           {sport.name}
         </button>
@@ -229,12 +232,13 @@ const productListSchema = {
           <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#4E4C47] mb-3">
             BROWSE BY SPORT
           </p>
-          <ul class="space-y-0.5" id="sport-sidebar-list">
+          <ul class="space-y-0.5" id="sport-sidebar-list" aria-label="Browse by sport">
             <li>
               <button
                 type="button"
                 data-sport-filter="all"
                 data-active="true"
+                aria-pressed="true"
                 class="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-[#4E4C47] hover:text-[#141414] hover:bg-[#F1F0EA] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843] data-[active=true]:font-semibold data-[active=true]:hover:bg-[#111111] data-[active=true]:hover:text-[#D4A843] transition-colors cursor-pointer text-left"
               >
                 <span>All sports</span>
@@ -247,6 +251,7 @@ const productListSchema = {
                   type="button"
                   data-sport-filter={sport.slug}
                   data-active="false"
+                  aria-pressed="false"
                   class="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-[#4E4C47] hover:text-[#141414] hover:bg-[#F1F0EA] data-[active=true]:bg-[#111111] data-[active=true]:text-[#D4A843] data-[active=true]:font-semibold data-[active=true]:hover:bg-[#111111] data-[active=true]:hover:text-[#D4A843] transition-colors cursor-pointer text-left"
                 >
                   <span>{sport.name}</span>
@@ -433,6 +438,17 @@ const productListSchema = {
   const cards = document.querySelectorAll("[data-sport-card]");
   const countLabel = document.getElementById("range-count-label");
   const gridAnchor = document.getElementById("category-grid-anchor");
+  const mobileSportBar = document.getElementById("mobile-sport-bar");
+  const mobileSportSticky = document.getElementById("mobile-sport-sticky");
+  const siteHeader = document.querySelector("header");
+
+  function alignMobileSportBar() {
+    if (mobileSportSticky && siteHeader) {
+      mobileSportSticky.style.top = `${Math.round(siteHeader.getBoundingClientRect().height)}px`;
+    }
+  }
+  alignMobileSportBar();
+  window.addEventListener("resize", alignMobileSportBar);
 
   const subcatPanel = document.getElementById("sport-subcat-panel");
   const subcatEyebrow = document.getElementById("subcat-panel-eyebrow");
@@ -569,12 +585,36 @@ const productListSchema = {
     groupButtons.forEach((btn) => {
       const isActive = btn.dataset.groupTab === activeGroup && activeSport === "all";
       btn.dataset.active = isActive ? "true" : "false";
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
     });
 
     sportButtons.forEach((btn) => {
       const isActive = btn.dataset.sportFilter === activeSport;
       btn.dataset.active = isActive ? "true" : "false";
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
     });
+
+    // Keep the selected chip visible in the mobile horizontal sport bar
+    const activeChip = mobileSportBar?.querySelector(`[data-sport-filter="${activeSport}"]`);
+    if (activeChip && mobileSportBar) {
+      const barRect = mobileSportBar.getBoundingClientRect();
+      const chipRect = activeChip.getBoundingClientRect();
+      mobileSportBar.scrollTo({
+        left: mobileSportBar.scrollLeft + chipRect.left - barRect.left - (barRect.width - chipRect.width) / 2,
+        behavior: "smooth",
+      });
+    }
+
+    // Keep the page address in step with the selected sport (shareable, survives refresh)
+    const url = new URL(window.location.href);
+    if (activeSport !== "all") {
+      url.searchParams.set("sport", activeSport);
+    } else {
+      url.searchParams.delete("sport");
+    }
+    if (url.href !== window.location.href) {
+      history.replaceState(null, "", url);
+    }
 
     if (scrollOnAction && gridAnchor) {
       if (window.innerWidth < 1024 || activeSport !== "all") {

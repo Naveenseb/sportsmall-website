@@ -684,7 +684,7 @@ export const SPORTS_CATEGORIES: SportCategory[] = [
     imageHeight: 594,
     seoTitle: "Compression Wear, Shorts, Socks & Bags in Kottayam | Sports Mall",
     seoDescription:
-      "Shop Captain compression tees/tights, Spoton & Captain shorts, Nivia/Li-Ning/Captain socks, duffel bags, sippers & knee/ankle supports at Sports Mall Kottayam.",
+      "Shop Captain compression wear, Spoton & Captain shorts, Nivia/Li-Ning/Captain socks, duffel bags, sippers & knee/ankle supports at Sports Mall Kottayam.",
     intro:
       "Full athletic apparel, recovery supports, and everyday carry: Captain compression wear & shorts, Spoton shorts, Nivia/Li-Ning/Captain socks, duffel & trekking bags, shakers, microfiber towels, and joint supports.",
     highlights: [
