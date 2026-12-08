@@ -1,6 +1,6 @@
 {
   "cricket": {
-    "totalModels": 106,
+    "totalModels": 105,
     "totalSkus": 117,
     "subCategories": [
       "Bats, Sets & Knocking",
@@ -11,6 +11,43 @@
       "Tennis & Wind Cricket Balls",
       "Leather, Rubber & Wind Balls"
     ],
+    "subCategoryImages": {
+      "Bats, Sets & Knocking": {
+        "image": "/images/products/cricket/bats-sets-and-knocking/sg-t-1200-kashmir-willow-scoop-bat.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Stumps & Bat Grips": {
+        "image": "/images/products/cricket/stumps-and-bat-grips/sg-club-cricket-stumps.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Cricket Footwear": {
+        "image": "/images/products/cricket/cricket-footwear/stance-cricket-shoe.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Helmets, Gloves & Protection": {
+        "image": "/images/products/cricket/helmets-gloves-and-protection/sg-savage-tech-cricket-helmet.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Cricket Kit Bags": {
+        "image": "/images/products/cricket/cricket-kit-bags/sg-smartpak-2-0-wheelie-cricket-kit-bag.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Tennis & Wind Cricket Balls": {
+        "image": "/images/products/cricket/tennis-and-wind-cricket-balls/cricket-tennis-ball-heavy-pack-of-12.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Leather, Rubber & Wind Balls": {
+        "image": "/images/products/cricket/leather-rubber-and-wind-balls/sg-bouncer-cricket-leather-ball.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "BDM",
       "CAMPUS",
@@ -38,70 +75,100 @@
         "name": "Cricket Set Mania Kids",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-kids-set.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "GLS",
         "name": "Cricket Bat Scoop Black Cobra Hard",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-scoop-bat.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "Store Selection",
         "name": "Cricket Bat Scoop Burn County Soft",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-scoop-bat.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Cricket Bat Scoop T-1000",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-scoop-bat.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "BDM",
         "name": "Cricket Bat Clubmaster",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-scoop-bat.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "Store Selection",
         "name": "Stump Set Plastic Spring 3 Stump",
         "subCategory": "Stumps & Bat Grips",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-stumps.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "GLS",
         "name": "Cricket Bat Scoop Venom Soft",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-scoop-bat.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "VIXEN",
         "name": "Cricket Set Mania Full",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-kids-set.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "HUNDRED",
         "name": "Hyperturf 4M023",
         "subCategory": "Cricket Footwear",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-footwear.webp",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "HUNDRED",
         "name": "Pitch Force Ltd Edn 4M102",
         "subCategory": "Cricket Footwear",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-footwear.webp",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
@@ -112,7 +179,10 @@
           "Size M",
           "Size L"
         ],
-        "skuCount": 3
+        "skuCount": 3,
+        "image": "/images/cricket-helmet.webp",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
@@ -122,14 +192,10 @@
           "Size S",
           "Size M"
         ],
-        "skuCount": 2
-      },
-      {
-        "brand": "SG",
-        "name": "Helmet Blazetech",
-        "subCategory": "Helmets, Gloves & Protection",
-        "variants": [],
-        "skuCount": 1
+        "skuCount": 3,
+        "image": "/images/cricket-helmet.webp",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
@@ -140,483 +206,690 @@
           "Size M",
           "Size L"
         ],
-        "skuCount": 3
+        "skuCount": 3,
+        "image": "/images/cricket-helmet.webp",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "Store Selection",
         "name": "Stump Soldier",
         "subCategory": "Stumps & Bat Grips",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-stumps.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "Store Selection",
         "name": "Stump Champion-thin",
         "subCategory": "Stumps & Bat Grips",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-stumps.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "MONZO",
         "name": "Stump Set Plastic",
         "subCategory": "Stumps & Bat Grips",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-stumps.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "MONZO",
         "name": "Stump Set Plastic Kids",
         "subCategory": "Stumps & Bat Grips",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-stumps.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "COSCO",
         "name": "Stump Set Plastic",
         "subCategory": "Stumps & Bat Grips",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-stumps.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "MALLET",
         "name": "Stump Set Plastic Full",
         "subCategory": "Stumps & Bat Grips",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-stumps.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "MONZO",
         "name": "Stump Set Plastic Spring 3 Stump",
         "subCategory": "Stumps & Bat Grips",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-stumps.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Abdominal Guard Ace Adult Black",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-ab-guard.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Abdominal Guard Ace Youth Black",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-ab-guard.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "Store Selection",
         "name": "Abdominal Guard Ultra 10 Star Medium",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-ab-guard.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "HI-TEC",
         "name": "Abdominal Guard Small",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-ab-guard.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "HI-TEC",
         "name": "Abdominal Guard Medium",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-ab-guard.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "HI-TEC",
         "name": "Abdominal Guard Large",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-ab-guard.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Abdominal Guard Litevate Youth",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-ab-guard.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Abdominal Guard Litevate Adult",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-ab-guard.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "GLS",
         "name": "Bag Cricket Alcazo",
         "subCategory": "Cricket Kit Bags",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-kitbag.webp",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "GLS",
         "name": "Bag Cricket Grand",
         "subCategory": "Cricket Kit Bags",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-kitbag.webp",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "GLS",
         "name": "Bag Cricket Quest",
         "subCategory": "Cricket Kit Bags",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-kitbag.webp",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Bag Cricket Smartpak Wheel",
         "subCategory": "Cricket Kit Bags",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-kitbag.webp",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "GLS",
         "name": "Bag Cricket Super Select Wheel",
         "subCategory": "Cricket Kit Bags",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-kitbag.webp",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Batting Gloves Shield Junior RH",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-batting-gloves.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Batting Gloves Shield Adult LH",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-batting-gloves.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Batting Gloves Shield Youth RH",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-batting-gloves.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "CAMPUS",
         "name": "Batting Gloves Full",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-batting-gloves.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Batting Gloves Klr Club",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-batting-gloves.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Batting Gloves Thunder PRO",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-batting-gloves.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "CAMPUS",
         "name": "Batting Gloves Junior",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-batting-gloves.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Wicketkeeping Gloves RP-17 Club Youth",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-keeping-gloves.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Wicketkeeping Gloves RP-17 League Adult",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-keeping-gloves.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "RSD",
         "name": "Wicketkeeping Gloves Prolite",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-keeping-gloves.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Wicketkeeping Gloves Club",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-keeping-gloves.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Wicketkeeping Gloves Shield",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-keeping-gloves.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SIXIT",
         "name": "Tennis Ball Lite",
         "subCategory": "Tennis & Wind Cricket Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-tennis-yellow.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SIXIT",
         "name": "Tennis Ball Heavy",
         "subCategory": "Tennis & Wind Cricket Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-tennis-red.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "VICKY",
         "name": "Tennis Ball Light",
         "subCategory": "Tennis & Wind Cricket Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-tennis-yellow.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "VICKY",
         "name": "Tennis Ball Heavy Yellow",
         "subCategory": "Tennis & Wind Cricket Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-tennis-yellow.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "GURU",
         "name": "Tennis Ball Light Yellow",
         "subCategory": "Tennis & Wind Cricket Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-tennis-yellow.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "GURU",
         "name": "Tennis Ball Heavy Red",
         "subCategory": "Tennis & Wind Cricket Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-tennis-red.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "NIVIA",
         "name": "Tennis Ball Light Yellow",
         "subCategory": "Tennis & Wind Cricket Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-tennis-yellow.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "NIVIA",
         "name": "Tennis Ball Heavy Red",
         "subCategory": "Tennis & Wind Cricket Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-tennis-red.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "KAIZEN",
         "name": "Tennis Ball Light Yellow",
         "subCategory": "Tennis & Wind Cricket Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-tennis-yellow.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "MALLET",
         "name": "Tennis Ball Sei Light",
         "subCategory": "Tennis & Wind Cricket Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-tennis-yellow.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SNIPER",
         "name": "Tennis Ball Light",
         "subCategory": "Tennis & Wind Cricket Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-tennis-yellow.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "VICKY",
         "name": "Tennis Ball Suprem",
         "subCategory": "Tennis & Wind Cricket Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-tennis-yellow.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "BDM",
         "name": "Leatherball Bdmplayersaut",
         "subCategory": "Leather, Rubber & Wind Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-leather-balls.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "Store Selection",
         "name": "Leatherball Club Red 4 PS",
         "subCategory": "Leather, Rubber & Wind Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-leather-balls.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Leatherball Bouncr",
         "subCategory": "Leather, Rubber & Wind Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-leather-balls.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "BDM",
         "name": "Leatherball Worldcup",
         "subCategory": "Leather, Rubber & Wind Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-leather-balls.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "STUMBER",
         "name": "Rubber Ball",
         "subCategory": "Leather, Rubber & Wind Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-wind-balls.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Cricket Bat Klr Flicker",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-gear.webp",
+        "imageWidth": 672,
+        "imageHeight": 594
       },
       {
         "brand": "SG",
         "name": "Cricket Bat HP Flicker",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-gear.webp",
+        "imageWidth": 672,
+        "imageHeight": 594
       },
       {
         "brand": "SG",
         "name": "Cricket Bat Nexus Xtreme(ew)",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-gear.webp",
+        "imageWidth": 672,
+        "imageHeight": 594
       },
       {
         "brand": "SG",
         "name": "Cricket Bat Thunder Plus",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-gear.webp",
+        "imageWidth": 672,
+        "imageHeight": 594
       },
       {
         "brand": "SG",
         "name": "Cricket Bat Thunder PRO",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-gear.webp",
+        "imageWidth": 672,
+        "imageHeight": 594
       },
       {
         "brand": "SG",
         "name": "Cricket Bat Strokewell Classic",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-gear.webp",
+        "imageWidth": 672,
+        "imageHeight": 594
       },
       {
         "brand": "SG",
         "name": "Cricket Bat Scorer Classic",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-gear.webp",
+        "imageWidth": 672,
+        "imageHeight": 594
       },
       {
         "brand": "BDM",
         "name": "Cricket Bat Super Jock(ew)",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-gear.webp",
+        "imageWidth": 672,
+        "imageHeight": 594
       },
       {
         "brand": "BDM",
         "name": "Cricket Bat PRO",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-gear.webp",
+        "imageWidth": 672,
+        "imageHeight": 594
       },
       {
         "brand": "BDM",
         "name": "Cricket Bat Playersauto",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-gear.webp",
+        "imageWidth": 672,
+        "imageHeight": 594
       },
       {
         "brand": "BDM",
         "name": "Cricket Bat Hammer",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-gear.webp",
+        "imageWidth": 672,
+        "imageHeight": 594
       },
       {
         "brand": "BDM",
         "name": "Cricket Bat Dyna Drive(ew)",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-gear.webp",
+        "imageWidth": 672,
+        "imageHeight": 594
       },
       {
         "brand": "VIXEN",
         "name": "Bat Grip VX Coil",
         "subCategory": "Stumps & Bat Grips",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-bat-grips.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "VIXEN",
         "name": "Bat Grip VX Octopus",
         "subCategory": "Stumps & Bat Grips",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-bat-grips.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "HI-TEC",
         "name": "Bat Grip VX",
         "subCategory": "Stumps & Bat Grips",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-bat-grips.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "VICKY",
         "name": "Bat Grip Ribz",
         "subCategory": "Stumps & Bat Grips",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-bat-grips.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "VICKY",
         "name": "Bat Grip Octopus",
         "subCategory": "Stumps & Bat Grips",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-bat-grips.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "VICKY",
         "name": "Bat Grip Combi",
         "subCategory": "Stumps & Bat Grips",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-bat-grips.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "VICKY",
         "name": "Bat Grip Metalica",
         "subCategory": "Stumps & Bat Grips",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-bat-grips.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "MONZO",
@@ -627,7 +900,10 @@
           "Size M",
           "Size L"
         ],
-        "skuCount": 3
+        "skuCount": 3,
+        "image": "/images/cricket-batting-gloves.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "MONZO",
@@ -638,133 +914,190 @@
           "Size M",
           "Size S"
         ],
-        "skuCount": 3
+        "skuCount": 3,
+        "image": "/images/cricket-batting-gloves.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Elbow Guard Test",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-pads-guards.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Elbow Guard Hilite",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-pads-guards.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Elbow Guard Club",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-pads-guards.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Chest Guard Supalite",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-pads-guards.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Chest Guard Supalite Youth",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-pads-guards.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "BDM",
         "name": "Thigh Pad Armstrong",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-pads-guards.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "VIXEN",
         "name": "Thigh Pad PU",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-pads-guards.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Thigh Pad Super Test",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-pads-guards.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "SG",
         "name": "Thigh Pad Club",
         "subCategory": "Helmets, Gloves & Protection",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-pads-guards.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "Store Selection",
         "name": "Hammer Wooden Premium",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-hammer.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "VIXEN",
         "name": "Hammer Wooden",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-hammer.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "Store Selection",
         "name": "Hammer Wooden Practice",
         "subCategory": "Bats, Sets & Knocking",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-hammer.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "PHANTOM",
         "name": "BALL WIND i-20",
         "subCategory": "Leather, Rubber & Wind Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-wind-balls.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "PHANTOM",
         "name": "BALL WIND i-10",
         "subCategory": "Leather, Rubber & Wind Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-wind-balls.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "MONZO",
         "name": "Ball Wind Fusion",
         "subCategory": "Leather, Rubber & Wind Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-wind-balls.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "NIVIA",
         "name": "Tennis Ball Heavy Weight Multi Colour",
         "subCategory": "Tennis & Wind Cricket Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-tennis-red.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "NIVIA",
         "name": "Tennis Ball L/W Yellow",
         "subCategory": "Tennis & Wind Cricket Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-tennis-yellow.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "NIVIA",
         "name": "Tennis Ball H/W Red",
         "subCategory": "Tennis & Wind Cricket Balls",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-tennis-red.svg",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "NIVIA",
@@ -774,14 +1107,20 @@
           "White/Daphne Blue",
           "White/Turquoise"
         ],
-        "skuCount": 2
+        "skuCount": 2,
+        "image": "/images/cricket-footwear.webp",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "NIVIA",
         "name": "Crick-500 2.0 Shoe- White/Yellow",
         "subCategory": "Cricket Footwear",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-footwear.webp",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "NIVIA",
@@ -791,14 +1130,20 @@
           "Blue / Lime",
           "Navy / Orange"
         ],
-        "skuCount": 2
+        "skuCount": 2,
+        "image": "/images/cricket-footwear.webp",
+        "imageWidth": 800,
+        "imageHeight": 600
       },
       {
         "brand": "NIVIA",
         "name": "Crick - 500 2.0 Kids Shoe-White/Yellow",
         "subCategory": "Cricket Footwear",
         "variants": [],
-        "skuCount": 1
+        "skuCount": 1,
+        "image": "/images/cricket-footwear.webp",
+        "imageWidth": 800,
+        "imageHeight": 600
       }
     ]
   },
@@ -815,6 +1160,48 @@
       "Turf Shoes (TF)",
       "Boot & Kit Bags"
     ],
+    "subCategoryImages": {
+      "Footballs": {
+        "image": "/images/products/football/footballs/super-nova-football.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Football Studs (Ground Boots)": {
+        "image": "/images/products/football/football-studs-ground-boots/encounter-12-mg-football-stud.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Shin Guards & Supporters": {
+        "image": "/images/products/football/shin-guards-and-supporters/performance-shin-guard.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Goalkeeper Gloves": {
+        "image": "/images/products/football/goalkeeper-gloves/air-strike-goalkeeper-gloves.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Goal Nets": {
+        "image": "/images/products/football/goal-nets/nivia-football-net-5608-white.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Football & Grip Socks": {
+        "image": "/images/products/football/football-and-grip-socks/encounter-3-0-stocking.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Turf Shoes (TF)": {
+        "image": "/images/products/football/turf-shoes-tf/carbonite-8-0-turf.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Boot & Kit Bags": {
+        "image": "/images/products/football/boot-and-kit-bags/drift-duffle-bag.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "ANZA",
       "CAPTAIN",
@@ -1767,6 +2154,23 @@
       "Handballs",
       "Netballs"
     ],
+    "subCategoryImages": {
+      "Rugby Balls": {
+        "image": "/images/products/team-sports/rugby-balls/rugby-match-ball-size-5.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Handballs": {
+        "image": "/images/products/team-sports/handballs/handball-men.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Netballs": {
+        "image": "/images/products/team-sports/netballs/net-ball.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "NIVIA",
       "SUI"
@@ -1854,6 +2258,18 @@
       "Hockey Sticks",
       "Hockey Balls"
     ],
+    "subCategoryImages": {
+      "Hockey Sticks": {
+        "image": "/images/products/hockey/hockey-sticks/alfa-carbonex-hockey-stick.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Hockey Balls": {
+        "image": "/images/products/hockey/hockey-balls/alfa-turf-ball-dimple.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "ALFA",
       "DITA",
@@ -1915,6 +2331,33 @@
       "Yoga Mats",
       "Weights & Medicine Balls"
     ],
+    "subCategoryImages": {
+      "Foam Rollers, Gym Balls & Misc": {
+        "image": "/images/products/fitness-gym/foam-rollers-gym-balls-and-misc/eva-foam-roller-45cm.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Resistance Bands & Strength": {
+        "image": "/images/products/fitness-gym/resistance-bands-and-strength/training-stretch-band-level-2.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Skipping & Jump Ropes": {
+        "image": "/images/products/fitness-gym/skipping-and-jump-ropes/nivia-speed-rope.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Yoga Mats": {
+        "image": "/images/products/fitness-gym/yoga-mats/spark-eva-yoga-mat.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Weights & Medicine Balls": {
+        "image": "/images/products/fitness-gym/weights-and-medicine-balls/pro-medicine-ball.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "AIRAVAT",
       "CAPTAIN",
@@ -2426,6 +2869,43 @@
       "Shorts & Apparel",
       "Knee, Ankle & Elbow Supports"
     ],
+    "subCategoryImages": {
+      "Bags & Backpacks": {
+        "image": "/images/products/sportswear-accessories/bags-and-backpacks/aiff-training-backpack.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Athletic Socks": {
+        "image": "/images/products/sportswear-accessories/athletic-socks/football-socks.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Towels, Pumps & Accessories": {
+        "image": "/images/products/sportswear-accessories/towels-pumps-and-accessories/nivia-ball-pump-double-action-black.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Bottles & Shakers": {
+        "image": "/images/products/sportswear-accessories/bottles-and-shakers/radar-sipper-bottle.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Compression Wear & Bibs": {
+        "image": "/images/products/sportswear-accessories/compression-wear-and-bibs/athletech-compression-jersey.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Shorts & Apparel": {
+        "image": "/images/products/sportswear-accessories/shorts-and-apparel/nivia-hy-court-shorts.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Knee, Ankle & Elbow Supports": {
+        "image": "/images/products/sportswear-accessories/knee-ankle-and-elbow-supports/basic-knee-support-2-0.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "CAMO",
       "CAPTAIN",
@@ -2979,6 +3459,23 @@
       "Hurdles, Cones & Agility",
       "Track Spikes & Keys"
     ],
+    "subCategoryImages": {
+      "Track & Field Equipment": {
+        "image": "/images/products/running-athletics/track-and-field-equipment/cougar-plastic-relay-baton.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Hurdles, Cones & Agility": {
+        "image": "/images/products/running-athletics/hurdles-cones-and-agility/nivia-speed-hurdles.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Track Spikes & Keys": {
+        "image": "/images/products/running-athletics/track-spikes-and-keys/zion-1-track-field-running-spikes.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "COUGAR",
       "HINDU",
@@ -3199,6 +3696,33 @@
       "Magnetic Dart Boards",
       "Board Games, Ludo & Dominoes"
     ],
+    "subCategoryImages": {
+      "Sports Nets": {
+        "image": "/images/products/indoor-games/sports-nets/vixen-badminton-net-premium.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Carrom Boards, Coins & Strikers": {
+        "image": "/images/products/indoor-games/carrom-boards-coins-and-strikers/synco-carrom-board-36-inch.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Chess Boards & Sets": {
+        "image": "/images/products/indoor-games/chess-boards-and-sets/vixen-magnetic-foldable-chess-board.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Magnetic Dart Boards": {
+        "image": "/images/products/indoor-games/magnetic-dart-boards/magnetic-dartboard-set.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Board Games, Ludo & Dominoes": {
+        "image": "/images/products/indoor-games/board-games-ludo-and-dominoes/wooden-ludo-snakes-and-ladders.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "ASMI",
       "BLACKCAT",
@@ -3614,6 +4138,23 @@
       "Skateboards & Scooters",
       "Helmets & Protective Pads"
     ],
+    "subCategoryImages": {
+      "Inline & Roller Skates": {
+        "image": "/images/products/skating/inline-and-roller-skates/classic-inline-skate.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Skateboards & Scooters": {
+        "image": "/images/products/skating/skateboards-and-scooters/skateboard-sr.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Helmets & Protective Pads": {
+        "image": "/images/products/skating/helmets-and-protective-pads/skating-helmet-knee-elbow-pad-kit.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "CHINAR",
       "JONEX",
@@ -3944,6 +4485,13 @@
     "subCategories": [
       "Whistles, Stopwatches & Referee Gear"
     ],
+    "subCategoryImages": {
+      "Whistles, Stopwatches & Referee Gear": {
+        "image": "/images/products/coaching-referee/whistles-stopwatches-and-referee-gear/digital-stopwatch-js-320.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "ACME",
       "DOLFIN",
@@ -4034,6 +4582,38 @@
       "Kit Bags",
       "Badminton Shoes"
     ],
+    "subCategoryImages": {
+      "Badminton Racquets": {
+        "image": "/images/products/badminton/badminton-racquets/yonex-astrox-70.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Nets & Grips": {
+        "image": "/images/products/badminton/nets-and-grips/yonex-super-grap-ac102-3-wraps.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Shuttlecocks": {
+        "image": "/images/products/badminton/shuttlecocks/yonex-mavis-350.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Strings": {
+        "image": "/images/products/badminton/strings/yonex-bg65.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Kit Bags": {
+        "image": "/images/products/badminton/kit-bags/yonex-active-racquet-bag-6pcs.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Badminton Shoes": {
+        "image": "/images/products/badminton/badminton-shoes/powerstrike-4-0-badminton-shoe.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "GRAFTEX",
       "HUNDRED",
@@ -5248,6 +5828,23 @@
       "Nets & Antennas",
       "Volleyball Shoes"
     ],
+    "subCategoryImages": {
+      "Volleyballs": {
+        "image": "/images/products/volleyball/volleyballs/fly-high-volleyball.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Nets & Antennas": {
+        "image": "/images/products/volleyball/nets-and-antennas/volleyball-net.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Volleyball Shoes": {
+        "image": "/images/products/volleyball/volleyball-shoes/onyx-volleyball-shoe-low-ankle.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "COSCO",
       "NIVIA"
@@ -5375,6 +5972,23 @@
       "Basketball Nets",
       "Basketball Shoes"
     ],
+    "subCategoryImages": {
+      "Basketballs": {
+        "image": "/images/products/basketball/basketballs/starliner-basketball-no-7.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Basketball Nets": {
+        "image": "/images/products/basketball/basketball-nets/basketball-net.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Basketball Shoes": {
+        "image": "/images/products/basketball/basketball-shoes/panther-4-0-basketball-shoe.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "COSCO",
       "NIVIA"
@@ -5567,6 +6181,18 @@
       "Table Tennis Balls",
       "Table Tennis Bats"
     ],
+    "subCategoryImages": {
+      "Table Tennis Balls": {
+        "image": "/images/products/table-tennis/table-tennis-balls/gki-superb-3-star-tt-balls.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Table Tennis Bats": {
+        "image": "/images/products/table-tennis/table-tennis-bats/gki-fasto-table-tennis-racket.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "GKI",
       "VIXEN"
@@ -5674,6 +6300,28 @@
       "Pickleball Paddles & Balls",
       "Padel Balls & Gear"
     ],
+    "subCategoryImages": {
+      "Tennis Balls": {
+        "image": "/images/products/tennis/tennis-balls/cosco-all-court-tennis-ball.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Tennis Racquets": {
+        "image": "/images/products/tennis/tennis-racquets/vector-x-vxt-520-tennis-racquet.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Pickleball Paddles & Balls": {
+        "image": "/images/products/tennis/pickleball-paddles-and-balls/pickleball-paddle-k-3000-pro.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Padel Balls & Gear": {
+        "image": "/images/products/tennis/padel-balls-and-gear/padel-racket-and-balls-illustration.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "COSCO",
       "NIVIA"
@@ -5747,6 +6395,28 @@
       "Mouth Guards",
       "Boxing Apparel"
     ],
+    "subCategoryImages": {
+      "Boxing & Punching Gloves": {
+        "image": "/images/products/martial-arts-boxing/boxing-and-punching-gloves/usi-unbeatable-boxing-gloves-609ubb.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Hand Wraps & Tapes": {
+        "image": "/images/products/martial-arts-boxing/hand-wraps-and-tapes/usi-boxing-hand-wraps-628fc.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Mouth Guards": {
+        "image": "/images/products/martial-arts-boxing/mouth-guards/usi-insta-mouth-guard-mgn.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Boxing Apparel": {
+        "image": "/images/products/martial-arts-boxing/boxing-apparel/usi-men-s-boxing-shorts-and-vest-409sv.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "CAPTAIN",
       "LITE CONTEST",
@@ -5907,6 +6577,28 @@
       "Goggles & Diving Sets",
       "Kickboards & Training Aids"
     ],
+    "subCategoryImages": {
+      "Swimwear": {
+        "image": "/images/products/swimming/swimwear/vector-x-oms-417-swim-shorts.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Swim Caps & Ear Plugs": {
+        "image": "/images/products/swimming/swim-caps-and-ear-plugs/pro-silicone-swimming-cap.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Goggles & Diving Sets": {
+        "image": "/images/products/swimming/goggles-and-diving-sets/splash-junior-swimming-goggles.webp",
+        "width": 800,
+        "height": 600
+      },
+      "Kickboards & Training Aids": {
+        "image": "/images/products/swimming/kickboards-and-training-aids/hydro-kickboard.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "CAPTAIN",
       "ENKAY",
@@ -6203,6 +6895,13 @@
     "subCategories": [
       "Pumps & Accessories"
     ],
+    "subCategoryImages": {
+      "Pumps & Accessories": {
+        "image": "/images/products/cycling/pumps-and-accessories/vixen-foot-pump-go-air.webp",
+        "width": 800,
+        "height": 600
+      }
+    },
     "brands": [
       "VIXEN"
     ],

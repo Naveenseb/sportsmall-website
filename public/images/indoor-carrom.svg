@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Carrom board, striker and coins">
+  <defs><radialGradient id="bg" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#F2F0EB"/><stop offset="100%" stop-color="#E2DFD7"/></radialGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="10" dy="16" stdDeviation="12" flood-color="#141414" flood-opacity="0.18"/></filter></defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g transform="translate(370 300) rotate(-6)" filter="url(#sh)">
+    <rect x="-175" y="-175" width="350" height="350" rx="10" fill="#181818"/>
+    <rect x="-148" y="-148" width="296" height="296" fill="#E8D7B4"/>
+    <circle cx="-122" cy="-122" r="18" fill="#181818"/><circle cx="122" cy="-122" r="18" fill="#181818"/>
+    <circle cx="-122" cy="122" r="18" fill="#181818"/><circle cx="122" cy="122" r="18" fill="#181818"/>
+    <circle cx="0" cy="0" r="56" fill="none" stroke="#8C2626" stroke-width="4"/>
+    <circle cx="0" cy="0" r="18" fill="#8C2626"/>
+    <circle cx="-22" cy="-14" r="14" fill="#181818"/><circle cx="22" cy="16" r="14" fill="#FAF9F5" stroke="#181818" stroke-width="2"/>
+  </g>
+  <g transform="translate(615 415)" filter="url(#sh)">
+    <circle cx="0" cy="0" r="44" fill="#FAF9F5" stroke="#D4A843" stroke-width="8"/>
+    <circle cx="0" cy="0" r="16" fill="#181818"/>
+  </g>
+</svg>

@@ -13,12 +13,22 @@ export interface CatalogItem {
   subCategory: string;
   variants: string[];
   skuCount: number;
+  image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+}
+
+export interface SubCategoryImageInfo {
+  image: string;
+  width: number;
+  height: number;
 }
 
 export interface SportCatalog {
   totalModels: number;
   totalSkus: number;
   subCategories: string[];
+  subCategoryImages?: Record<string, SubCategoryImageInfo>;
   brands: string[];
   items: CatalogItem[];
 }
