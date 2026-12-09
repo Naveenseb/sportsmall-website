@@ -48,8 +48,6 @@ const enrichedCategories = SPORTS_CATEGORIES.map((sport) => {
   };
 });
 
-const totalModelsAll = enrichedCategories.reduce((acc, c) => acc + c.modelCount, 0);
-
 // Map of sport slug -> its Product Type cards for Option A sidebar/chip selection
 const sportSubCategoriesMap = Object.fromEntries(
   enrichedCategories.map((c) => [
@@ -59,7 +57,6 @@ const sportSubCategoriesMap = Object.fromEntries(
       slug: c.slug,
       name: c.name,
       tagline: c.tagline,
-      modelCount: c.modelCount,
       subTypes: c.subCategoryDetails,
     },
   ])
@@ -101,7 +98,7 @@ const productListSchema = {
 
 <BaseLayout
   title="Sports Equipment & Gear in Kottayam | Sports Mall"
-  description={`Explore ${totalModelsAll}+ models across ${SPORTS_CATEGORIES.length} sports categories at Sports Mall Kottayam: Cricket, Football, Badminton, Skating, Fitness & Sportswear.`}
+  description="Explore sports equipment, footwear & apparel at Sports Mall Kottayam: Cricket, Football, Badminton, Skating, Fitness & Sportswear."
   activePath="/products"
   extraSchemas={[productListSchema]}
 >
@@ -121,10 +118,10 @@ const productListSchema = {
 
       <div class="max-w-sm lg:pb-1">
         <p class="text-sm font-bold text-[#141414]">
-          {totalModelsAll}+ models across {SPORTS_CATEGORIES.length} sports categories.
+          Equipment, footwear &amp; apparel for every game.
         </p>
         <p class="mt-1.5 text-xs text-[#4E4C47] leading-relaxed">
-          Pick any sport in the list to view all of its product types (such as Footballs, Ground Studs, and Turf Shoes), or tap any card to browse models.
+          Pick any sport below to explore its gear (such as Footballs, Ground Studs, and Turf Shoes), or search by brand or model.
         </p>
       </div>
     </div>
@@ -182,7 +179,7 @@ const productListSchema = {
           EXPLORE THE RANGE
         </h2>
         <span id="range-count-label" aria-live="polite" class="text-xs font-medium text-[#4E4C47]">
-          {SPORTS_CATEGORIES.length} sports categories · {totalModelsAll} models
+          Browse by sport or search
         </span>
       </div>
       <p class="text-xs text-[#4E4C47]">
@@ -385,7 +382,7 @@ const productListSchema = {
                 type="button"
                 class="inline-flex items-center gap-1.5 border border-white/30 hover:border-white text-white text-xs font-bold px-4 py-3 transition-colors cursor-pointer"
               >
-                <span>← All {SPORTS_CATEGORIES.length} sports</span>
+                <span>← All sports</span>
               </button>
             </div>
           </div>
@@ -438,7 +435,7 @@ const productListSchema = {
   <CtaBanner />
 </BaseLayout>
 
-<script define:vars={{ searchIndex, sportSubCategoriesMap, totalModelsAll }}>
+<script define:vars={{ searchIndex, sportSubCategoriesMap }}>
   const groupButtons = document.querySelectorAll("[data-group-tab]");
   const sportButtons = document.querySelectorAll("[data-sport-filter]");
   const categoryGrid = document.getElementById("category-grid");
@@ -491,18 +488,18 @@ const productListSchema = {
     if (!data || !subcatPanel || !subcatGrid) return;
 
     if (subcatEyebrow) {
-      subcatEyebrow.textContent = `CATEGORY ${data.number} · ${data.subTypes.length} PRODUCT TYPES`;
+      subcatEyebrow.textContent = `CATEGORY ${data.number}`;
     }
     if (subcatTitle) {
       subcatTitle.textContent = data.name.toUpperCase();
     }
     if (subcatSubtitle) {
-      subcatSubtitle.textContent = `${data.tagline} Choose a product type below to view matching models.`;
+      subcatSubtitle.textContent = `${data.tagline} Choose a category below to view matching models.`;
     }
     if (subcatFullLink) {
       subcatFullLink.setAttribute("href", `/products/${data.slug}/#catalogue`);
       const span = subcatFullLink.querySelector("span");
-      if (span) span.textContent = `View all ${data.modelCount} ${data.name} models`;
+      if (span) span.textContent = `View all ${data.name} models`;
     }
 
     subcatGrid.innerHTML = data.subTypes
@@ -581,15 +578,15 @@ const productListSchema = {
       if (countLabel) {
         countLabel.textContent =
           activeGroup !== "all"
-            ? `${visibleCount} matching sports categories`
-            : `${cards.length} sports categories · ${totalModelsAll} models`;
+            ? `${visibleCount} matching categories`
+            : "Browse by sport or search";
       }
     }
 
     if (activeSport !== "all" && countLabel) {
       const info = sportSubCategoriesMap[activeSport];
       if (info) {
-        countLabel.textContent = `${info.name} · ${info.subTypes.length} product types (${info.modelCount} models)`;
+        countLabel.textContent = info.name;
       }
     }
 
