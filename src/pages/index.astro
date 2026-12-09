@@ -41,29 +41,35 @@ const discoverRange = SPORTS_CATEGORIES.filter((item) => item.featuredOnLandingR
 >
   <!-- 1. Hero Section -->
   <section class="relative bg-[#0A0D08] text-white overflow-hidden">
-    <div class="relative min-h-[540px] lg:min-h-[620px] flex flex-col justify-between">
-      <!-- Background Runner Image -->
-      <div class="absolute inset-0">
+    <div class="relative min-h-[calc(100svh-92px)] flex flex-col justify-between">
+      <!-- Background Runner Image (original JPEG preserved at crisp ~1.1x native resolution) -->
+      <div class="relative aspect-[4/3] w-full overflow-hidden md:aspect-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 md:w-[min(100%,1160px)] md:h-[min(100%,524px)]">
         <img
-          src="/images/hero-runner.webp"
-          alt="Sprinter running on an outdoor athletics track at golden hour"
-          width="1600"
-          height="1206"
+          src="/images/hero-runner.jpg"
+          alt="Sprinter exploding forward on a floodlit athletics track"
+          width="1024"
+          height="462"
           loading="eager"
           decoding="sync"
           fetchpriority="high"
-          class="w-full h-full object-cover object-right lg:object-[80%_center]"
+          class="w-full h-full object-cover object-right md:object-center"
         />
+        <!-- Mobile bottom fade into dark canvas -->
         <div
-          class="absolute inset-0 bg-gradient-to-r from-[#0A0D08] via-[#0A0D08]/90 via-45% to-[#0A0D08]/15"
+          class="absolute inset-0 bg-gradient-to-t from-[#0A0D08] via-[#0A0D08]/10 via-25% to-transparent md:hidden"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0D08]/85 via-transparent to-[#0A0D08]/35" />
+        <!-- Desktop feathered edges so the crisp hero frame melts seamlessly into #0A0D08 -->
+        <div
+          class="hidden md:block absolute inset-y-0 left-0 w-64 bg-gradient-to-r from-[#0A0D08] via-[#0A0D08]/75 to-transparent"
+        />
+        <div class="hidden md:block absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0A0D08] to-transparent" />
+        <div class="hidden md:block absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0A0D08] to-transparent" />
       </div>
 
       <!-- Hero Content -->
-      <div class="relative z-10 container-sm pt-16 pb-8 lg:pt-24 lg:pb-10 flex-1 flex flex-col justify-between">
-        <div class="max-w-xl">
-          <h1 class="font-display font-bold text-6xl sm:text-7xl lg:text-[84px] uppercase tracking-tight leading-[0.9] text-white">
+      <div class="relative z-10 container-sm pt-2 pb-7 md:pt-20 md:pb-8 lg:pt-24 lg:pb-10 flex-1 flex flex-col justify-between">
+        <div class="max-w-xl md:my-auto">
+          <h1 class="font-display font-bold text-5xl sm:text-7xl lg:text-[84px] uppercase tracking-tight leading-[0.9] text-white">
             KOTTAYAM,<br />
             LET’S PLAY.
           </h1>
@@ -80,26 +86,10 @@ const discoverRange = SPORTS_CATEGORIES.filter((item) => item.featuredOnLandingR
               <span>Explore the range</span>
               <span aria-hidden="true">→</span>
             </a>
-            <a
-              href={STORE_INFO.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2.5 bg-white hover:bg-[#FAF9F5] text-[#111111] text-xs font-bold px-6 py-3.5 transition-colors"
-            >
-              <span>WhatsApp us</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              href={STORE_INFO.phoneHref}
-              class="inline-flex items-center gap-2 border border-white/40 hover:border-white text-white text-xs font-bold px-5 py-3.5 transition-colors"
-            >
-              <span>Call us</span>
-              <span aria-hidden="true">→</span>
-            </a>
           </div>
         </div>
 
-        <div class="pt-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs font-semibold tracking-[0.12em] uppercase text-white/80">
+        <div class="pt-6 md:pt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs font-semibold tracking-[0.12em] uppercase text-white/80">
           <span class="normal-case tracking-normal text-xs text-white/85">{STORE_INFO.tagline}</span>
           <span>EQUIPMENT &nbsp;·&nbsp; FOOTWEAR &nbsp;·&nbsp; APPAREL</span>
         </div>
