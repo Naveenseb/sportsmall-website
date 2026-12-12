@@ -113,11 +113,11 @@ const offerBanners = [
   }}
 >
   <!-- 1. Hero Section -->
-  <section class="relative bg-[#080808] text-white overflow-hidden">
+  <section class="hero-scroll relative bg-[#080808] text-white overflow-hidden" data-no-reveal>
     <div class="relative lg:min-h-[calc(100svh-92px)] flex flex-col justify-between">
       <!-- Figma "Hero – Option B": full-bleed athletes collage with the copy over it on desktop.
            Phones/tablets: the whole panorama in a strip that slowly pans so every athlete is seen. -->
-      <div class="relative w-full h-[min(78vw,320px)] sm:h-[400px] overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
+      <div class="hero-media relative w-full h-[min(78vw,320px)] sm:h-[400px] overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
         <picture>
           <source
             srcset="/images/hero-athletes-1200.webp 1200w, /images/hero-athletes-1600.webp 1600w, /images/hero-athletes-2400.webp 2400w"
@@ -150,7 +150,7 @@ const offerBanners = [
       </div>
 
       <!-- Hero Content -->
-      <div class="relative z-10 w-full px-6 lg:px-[6.25vw] pt-2 pb-7 md:pt-4 md:pb-8 lg:pt-24 lg:pb-10 flex-1 flex flex-col justify-between">
+      <div class="hero-copy relative z-10 w-full px-6 lg:px-[6.25vw] pt-2 pb-7 md:pt-4 md:pb-8 lg:pt-24 lg:pb-10 flex-1 flex flex-col justify-between">
         <div class="max-w-xl lg:my-auto lg:[text-shadow:0_2px_18px_rgba(0,0,0,0.75),0_1px_3px_rgba(0,0,0,0.6)]">
           <h1 class="hero-rise font-display font-bold text-5xl sm:text-7xl lg:text-[96px] 2xl:text-[128px] uppercase tracking-[-0.01em] leading-[0.88] text-[#F5F3EC]">
             KOTTAYAM,<br />
@@ -196,7 +196,7 @@ const offerBanners = [
 
   <!-- 3. Store Offers Split Banner Carousel (3s loop, identical split layout on mobile & desktop) -->
   <section class="container-sm py-8 sm:py-12 lg:py-14">
-    <div id="offer-banner-carousel" class="relative overflow-hidden bg-[#111111]" role="region" aria-roledescription="carousel" aria-label="Featured store banners">
+    <div id="offer-banner-carousel" data-no-reveal class="relative overflow-hidden bg-[#111111]" role="region" aria-roledescription="carousel" aria-label="Featured store banners">
       <div id="offer-banner-track" class="flex transition-transform duration-500 ease-out will-change-transform">
         {offerBanners.map((banner, idx) => (
           <div
