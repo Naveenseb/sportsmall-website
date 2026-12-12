@@ -1,6 +1,7 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import CustomCursor from "../components/CustomCursor.astro";
 import { STORE_INFO, SPORTS_CATEGORIES, SOCIAL_CHANNELS } from "../data/sports";
 import "../styles/global.css";
 
@@ -12,11 +13,16 @@ interface BreadcrumbItem {
 interface Props {
   title: string;
   description: string;
-  activePath: "/" | "/products" | "/about" | "/find-us" | "/404";
+  activePath: "/" | "/products" | "/about" | "/find-us" | "/blog" | "/404";
   canonicalOverride?: string;
   noindex?: boolean;
   breadcrumbs?: BreadcrumbItem[];
   extraSchemas?: Record<string, unknown>[];
+  /** Responsive LCP image to preload from <head> (e.g. the home hero). */
+  preloadImage?: { href: string; srcset: string; sizes: string };
+  /** Share image path (from /public) for this page; defaults to the site cover. */
+  ogImage?: { src: string; width: number; height: number; alt: string };
+  ogType?: "website" | "article";
 }
 
 const {
@@ -27,6 +33,9 @@ const {
   noindex = false,
   breadcrumbs,
   extraSchemas = [],
+  preloadImage,
+  ogImage,
+  ogType = "website",
 } = Astro.props;
 
 const siteBase = (Astro.site?.toString() || STORE_INFO.siteUrl).replace(/\/$/, "");
@@ -34,6 +43,7 @@ const normalizedPath =
   canonicalOverride ?? (activePath === "/" ? "/" : `${activePath.replace(/\/$/, "")}/`);
 const canonicalUrl = `${siteBase}${normalizedPath}`;
 const ogImageUrl = `${siteBase}/images/og-cover.jpg`;
+const shareImageUrl = ogImage ? `${siteBase}${ogImage.src}` : ogImageUrl;
 const ga4Id = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
 
 const defaultBreadcrumbs: BreadcrumbItem[] =
@@ -47,6 +57,8 @@ const defaultBreadcrumbs: BreadcrumbItem[] =
               ? "Products"
               : activePath === "/about"
                 ? "About Us"
+                : activePath === "/blog"
+                  ? "Blog"
                 : activePath === "/find-us"
                   ? "Find Us"
                   : "Page Not Found",
@@ -130,6 +142,17 @@ const graphSchema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {preloadImage && (
+      <link
+        rel="preload"
+        as="image"
+        type="image/webp"
+        href={preloadImage.href}
+        imagesrcset={preloadImage.srcset}
+        imagesizes={preloadImage.sizes}
+        fetchpriority="high"
+      />
+    )}
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta
@@ -148,21 +171,21 @@ const graphSchema = {
 
     <!-- Open Graph -->
     <meta property="og:locale" content="en_IN" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Sports Mall Kottayam" />
-    <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="626" />
-    <meta property="og:image:alt" content="Sports Mall Kottayam — For Good, For Future" />
+    <meta property="og:image" content={shareImageUrl} />
+    <meta property="og:image:width" content={String(ogImage?.width ?? 1200)} />
+    <meta property="og:image:height" content={String(ogImage?.height ?? 626)} />
+    <meta property="og:image:alt" content={ogImage?.alt ?? "Sports Mall Kottayam — For Good, For Future"} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image" content={shareImageUrl} />
 
     {ga4Id && (
       <>
@@ -187,6 +210,7 @@ const graphSchema = {
       <slot />
     </main>
     <Footer />
+    <CustomCursor />
 
     <!-- Lightweight conversion tracking for Call, WhatsApp, and Directions taps -->
     <script is:inline>
