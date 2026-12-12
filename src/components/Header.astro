@@ -2,7 +2,7 @@
 import { STORE_INFO } from "../data/sports";
 
 interface Props {
-  activePath: "/" | "/products" | "/about" | "/find-us" | "/404";
+  activePath: "/" | "/products" | "/about" | "/find-us" | "/blog" | "/404";
 }
 
 const { activePath } = Astro.props;
@@ -11,6 +11,7 @@ const navLinks = [
   { label: "Home", href: "/", match: "/" },
   { label: "Products", href: "/products/", match: "/products" },
   { label: "About us", href: "/about/", match: "/about" },
+  { label: "Blog", href: "/blog/", match: "/blog" },
   { label: "Find us", href: "/find-us/", match: "/find-us" },
 ] as const;
 ---

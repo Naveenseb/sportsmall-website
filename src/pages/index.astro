@@ -105,6 +105,11 @@ const offerBanners = [
   title="Sports Mall Kottayam | Sports Gear, Footwear & Apparel"
   description={`Sports Mall on Lal Bahadur Shastri Rd, Baker Hill, Kottayam. Sports equipment, footwear & apparel across ${SPORTS_CATEGORIES.length} categories. Call or WhatsApp +91 97780 12116.`}
   activePath="/"
+  preloadImage={{
+    href: "/images/hero-athletes-1600.webp",
+    srcset: "/images/hero-athletes-1600.webp 1600w, /images/hero-athletes-2400.webp 2400w",
+    sizes: "(max-width: 639px) 760px, (max-width: 1023px) 950px, 100vw",
+  }}
 >
   <!-- 1. Hero Section -->
   <section class="relative bg-[#080808] text-white overflow-hidden">
@@ -146,22 +151,33 @@ const offerBanners = [
       <!-- Hero Content -->
       <div class="relative z-10 w-full px-6 lg:px-[6.25vw] pt-2 pb-7 md:pt-4 md:pb-8 lg:pt-24 lg:pb-10 flex-1 flex flex-col justify-between">
         <div class="max-w-xl lg:my-auto lg:[text-shadow:0_2px_18px_rgba(0,0,0,0.75),0_1px_3px_rgba(0,0,0,0.6)]">
-          <h1 class="font-display font-bold text-5xl sm:text-7xl lg:text-[96px] 2xl:text-[128px] uppercase tracking-[-0.01em] leading-[0.88] text-[#F5F3EC]">
+          <h1 class="hero-rise font-display font-bold text-5xl sm:text-7xl lg:text-[96px] 2xl:text-[128px] uppercase tracking-[-0.01em] leading-[0.88] text-[#F5F3EC]">
             KOTTAYAM,<br />
             LET’S PLAY.
           </h1>
-          <p class="mt-5 lg:mt-7 text-sm sm:text-base lg:text-lg 2xl:text-xl text-[#F5F3EC]/85 leading-relaxed lg:leading-normal">
+          <p class="hero-rise hero-rise-2 mt-5 lg:mt-7 text-sm sm:text-base lg:text-lg 2xl:text-xl text-[#F5F3EC]/85 leading-relaxed lg:leading-normal">
             A new home for sports and athletics gear.<br />
             Equipment, footwear and apparel for every game.
           </p>
 
-          <div class="mt-8 lg:mt-7 flex flex-wrap items-center gap-3">
+          <div class="hero-rise hero-rise-3 mt-8 lg:mt-8 flex flex-wrap items-center gap-3 lg:gap-4 [text-shadow:none]">
+            <a href="/products/" class="hero-btn hero-btn--gold group" data-magnetic>
+              <span class="relative z-10">Explore the range</span>
+              <span class="hero-btn__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </span>
+            </a>
             <a
-              href="/products/"
-              class="inline-flex items-center gap-2.5 bg-[#D4A843] hover:bg-[#C29632] text-[#080808] text-xs lg:text-base font-bold lg:font-semibold px-6 py-3.5 lg:px-7 lg:py-4 transition-colors"
+              href={STORE_INFO.whatsappUrl}
+              target="_blank"
+              rel="noopener"
+              class="hero-btn hero-btn--glass group"
+              data-magnetic
             >
-              <span>Explore the range</span>
-              <span aria-hidden="true">→</span>
+              <svg class="relative z-10 h-[18px] w-[18px] text-[#D4A843]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.22-4.25 9.47-9.47 9.47m8.06-17.53A11.33 11.33 0 0 0 12.05.63C5.77.63.66 5.74.66 12.02c0 2.01.52 3.97 1.52 5.69L.56 23.6l6.04-1.58a11.36 11.36 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.34-8.05" />
+              </svg>
+              <span class="relative z-10">WhatsApp us</span>
             </a>
           </div>
         </div>
