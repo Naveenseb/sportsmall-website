@@ -36,7 +36,7 @@ const navLinks = [
             alt="Sports Mall emblem"
             width="293"
             height="113"
-            class="h-6 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+            class="sm-logo-mark h-6 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
           />
           <span class="font-display font-bold text-xl tracking-[0.06em] uppercase text-white">
             SPORTS MALL
@@ -214,6 +214,7 @@ const navLinks = [
       if (url.pathname === location.pathname && url.search === location.search) return; // same page / in-page anchor
       setMenuOpen(false);
       if (progress) progress.classList.add("is-loading");
+      header.classList.add("is-navigating");
     });
 
     // Coming back with the Back button restores the page from memory: reset it to a clean state
@@ -222,6 +223,7 @@ const navLinks = [
       setMenuOpen(false);
       setHeaderHidden(false);
       if (progress) progress.classList.remove("is-loading");
+      header.classList.remove("is-navigating");
     });
 
     // Hide the header while scrolling down, bring it back when scrolling up
