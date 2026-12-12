@@ -277,3 +277,32 @@
   .blog-prose { font-size: 1rem; }
   .blog-prose h2 { font-size: 1.85rem; }
 }
+
+/* Page-change progress bar (Header.astro). Appears only if the next page takes longer than a
+   moment, so instant (prefetched) navigations don't flash it. */
+#nav-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 70;
+  height: 3px;
+  background: linear-gradient(90deg, #b8892b, #f0d78a, #d4a843);
+  box-shadow: 0 0 8px rgba(212, 168, 67, 0.6);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+}
+#nav-progress.is-loading {
+  opacity: 1;
+  animation: nav-progress 8s cubic-bezier(0.1, 0.7, 0.2, 1) 0.12s both;
+}
+@keyframes nav-progress {
+  from { transform: scaleX(0); }
+  30% { transform: scaleX(0.55); }
+  to { transform: scaleX(0.92); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nav-progress.is-loading { animation: none; transform: scaleX(0.6); }
+}

@@ -1,4 +1,5 @@
 ---
+import { photoSrcset } from "../data/images";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaBanner from "../components/CtaBanner.astro";
 import { STORE_INFO, SPORTS_CATEGORIES } from "../data/sports";
@@ -54,11 +55,13 @@ const audiencePillars = [
     <div class="mt-8 overflow-hidden bg-[#EAE8E1]">
       <img
         src="/images/about-runners.webp"
+        srcset={photoSrcset("/images/about-runners.webp", Number(1200))}
+        sizes="(max-width: 1279px) 92vw, 1180px"
         alt="Athletes and community runners smiling together on an athletics track"
         width="1200"
         height="588"
         loading="eager"
-        decoding="sync"
+        decoding="async"
         class="w-full h-auto object-cover object-top"
       />
     </div>

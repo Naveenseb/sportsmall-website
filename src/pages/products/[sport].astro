@@ -1,4 +1,5 @@
 ---
+import { photoSrcset } from "../../data/images";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import FeatureStrip from "../../components/FeatureStrip.astro";
 import CtaBanner from "../../components/CtaBanner.astro";
@@ -132,11 +133,13 @@ const sportSchemas = [
       <div class="lg:col-span-6 overflow-hidden bg-[#E8E6E1] border border-[#DDDAD0]">
         <img
           src={sport.image}
+          srcset={photoSrcset(sport.image, Number(sport.imageWidth))}
+          sizes="(max-width: 1023px) 92vw, 40vw"
           alt={`${sport.name} equipment, footwear and apparel at Sports Mall Kottayam`}
           width={sport.imageWidth}
           height={sport.imageHeight}
           loading="eager"
-          decoding="sync"
+          decoding="async"
           class="w-full h-auto object-cover"
         />
       </div>
@@ -362,6 +365,8 @@ const sportSchemas = [
           <div class="aspect-[4/3.6] overflow-hidden bg-[#E8E6E1]">
             <img
               src={rel.image}
+              srcset={photoSrcset(rel.image, Number(rel.imageWidth))}
+              sizes="(max-width: 1023px) 46vw, 22vw"
               alt={`${rel.name} gear`}
               width={rel.imageWidth}
               height={rel.imageHeight}
