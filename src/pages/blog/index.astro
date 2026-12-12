@@ -1,4 +1,5 @@
 ---
+import { photoSrcset } from "../../data/images";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CtaBanner from "../../components/CtaBanner.astro";
 import { getPublishedPosts, readingMinutes, formatPostDate } from "../../data/blog";
@@ -68,6 +69,8 @@ const blogSchema = {
         <div class="lg:col-span-7 relative overflow-hidden bg-[#1A1A1A] aspect-[16/10] lg:aspect-auto lg:min-h-[420px]">
           <img
             src={featured.data.cover}
+            srcset={photoSrcset(featured.data.cover, Number(featured.data.coverWidth))}
+            sizes="(max-width: 1023px) 92vw, 58vw"
             alt={featured.data.coverAlt}
             width={featured.data.coverWidth}
             height={featured.data.coverHeight}
@@ -114,6 +117,8 @@ const blogSchema = {
             <div class="relative overflow-hidden bg-[#EAE8E1] aspect-[4/3]">
               <img
                 src={post.data.cover}
+                srcset={photoSrcset(post.data.cover, Number(post.data.coverWidth))}
+                sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw"
                 alt={post.data.coverAlt}
                 width={post.data.coverWidth}
                 height={post.data.coverHeight}
