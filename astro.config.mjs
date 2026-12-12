@@ -5,6 +5,8 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: "https://sportsmallktm.in",
   trailingSlash: "always",
+  // Inline the (small, gzip ~10 KB) stylesheet into each page: removes the render-blocking CSS request
+  build: { inlineStylesheets: "always" },
   integrations: [
     sitemap({
       filter: (page) => !page.endsWith("/404/") && !page.endsWith("/404.html"),
