@@ -1,10 +1,10 @@
-@import "@fontsource/barlow-condensed/600.css";
-@import "@fontsource/barlow-condensed/700.css";
-@import "@fontsource/barlow-condensed/800.css";
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
-@import "@fontsource/inter/700.css";
+/* Latin subsets only (the site is English), and only the weights in use */
+@import "@fontsource/barlow-condensed/latin-600.css";
+@import "@fontsource/barlow-condensed/latin-700.css";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-700.css";
 @import "tailwindcss";
 
 @theme {
@@ -64,7 +64,10 @@
 @media (max-width: 1023px) {
   .hero-pan {
     animation: hero-pan 22s ease-in-out infinite alternate;
-    will-change: transform;
+  }
+  /* Paused while the hero is off screen or the tab is hidden (set by the home page script) */
+  .hero-pan.is-paused {
+    animation-play-state: paused;
   }
 }
 
@@ -96,7 +99,6 @@
   isolation: isolate;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease,
     background-color 0.35s ease, color 0.35s ease;
-  will-change: transform;
 }
 @media (min-width: 1024px) {
   .hero-btn { height: 3.75rem; padding: 0 1.75rem; font-size: 1rem; font-weight: 600; }
@@ -150,8 +152,15 @@
   color: #F5F3EC;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(245, 243, 236, 0.28);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+}
+/* Glass blur and the magnetic pull only where there is a mouse; on phones the blur would be
+   recomputed on every scroll frame for no visible gain over the dark background */
+@media (hover: hover) and (pointer: fine) {
+  .hero-btn { will-change: transform; }
+  .hero-btn--glass {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
 }
 .hero-btn--glass:hover {
   border-color: rgba(212, 168, 67, 0.9);

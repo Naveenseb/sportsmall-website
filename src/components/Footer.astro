@@ -78,20 +78,20 @@ const currentYear = new Date().getFullYear();
           <p>{STORE_INFO.addressLine2}</p>
           <p>{STORE_INFO.addressCity}</p>
         </address>
-        <div class="pt-1 flex flex-col gap-1.5">
-          <a href={STORE_INFO.phoneHref} class="text-xs font-bold text-white hover:text-[#D4A843] transition-colors">
+        <div class="pt-1 flex flex-col items-start gap-0.5">
+          <a href={STORE_INFO.phoneHref} class="inline-flex items-center min-h-8 text-xs font-bold text-white hover:text-[#D4A843] transition-colors">
             Call: {STORE_INFO.phoneDisplay}
           </a>
           <a
             href={STORE_INFO.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-xs font-semibold text-[#D4A843] hover:underline"
+            class="inline-flex items-center min-h-8 text-xs font-semibold text-[#D4A843] hover:underline"
           >
             WhatsApp Enquiry ↗
           </a>
           {STORE_INFO.email && (
-            <a href={`mailto:${STORE_INFO.email}`} class="text-xs text-white/80 hover:text-[#D4A843]">
+            <a href={`mailto:${STORE_INFO.email}`} class="inline-flex items-center min-h-8 text-xs text-white/80 hover:text-[#D4A843]">
               {STORE_INFO.email}
             </a>
           )}

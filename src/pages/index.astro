@@ -107,7 +107,7 @@ const offerBanners = [
   activePath="/"
   preloadImage={{
     href: "/images/hero-athletes-1600.webp",
-    srcset: "/images/hero-athletes-1600.webp 1600w, /images/hero-athletes-2400.webp 2400w",
+    srcset: "/images/hero-athletes-1200.webp 1200w, /images/hero-athletes-1600.webp 1600w, /images/hero-athletes-2400.webp 2400w",
     sizes: "(max-width: 639px) 760px, (max-width: 1023px) 950px, 100vw",
   }}
 >
@@ -119,7 +119,7 @@ const offerBanners = [
       <div class="relative w-full h-[min(78vw,320px)] sm:h-[400px] overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
         <picture>
           <source
-            srcset="/images/hero-athletes-1600.webp 1600w, /images/hero-athletes-2400.webp 2400w"
+            srcset="/images/hero-athletes-1200.webp 1200w, /images/hero-athletes-1600.webp 1600w, /images/hero-athletes-2400.webp 2400w"
             sizes="(max-width: 639px) 760px, (max-width: 1023px) 950px, 100vw"
             type="image/webp"
           />
@@ -202,6 +202,7 @@ const offerBanners = [
             class="w-full shrink-0 grid grid-cols-12 items-stretch"
             data-banner-slide={idx}
             aria-hidden={idx === 0 ? "false" : "true"}
+            inert={idx !== 0}
           >
             <div class="col-span-7 sm:col-span-8 p-4 sm:p-8 lg:p-14 flex flex-col justify-center">
               <p class="text-[10px] sm:text-xs font-bold tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[#D4A843] mb-1.5 sm:mb-3">
@@ -510,6 +511,8 @@ const offerBanners = [
       track.style.transform = `translateX(-${activeSlide * 100}%)`;
       slides.forEach((slide, idx) => {
         slide.setAttribute("aria-hidden", idx === activeSlide ? "false" : "true");
+        // inert keeps the links in hidden slides out of the tab order and away from screen readers
+        slide.inert = idx !== activeSlide;
       });
       dots.forEach((dot, idx) => {
         const active = idx === activeSlide;
@@ -518,8 +521,10 @@ const offerBanners = [
       });
     };
 
+    let onScreen = true;
     const startAutoLoop = () => {
       stopAutoLoop();
+      if (!onScreen || document.hidden) return;
       timerId = window.setInterval(() => {
         goToSlide(activeSlide + 1);
       }, 3000);
@@ -545,6 +550,30 @@ const offerBanners = [
     carousel.addEventListener("focusin", stopAutoLoop);
     carousel.addEventListener("focusout", startAutoLoop);
 
+    // Only auto-advance while the banner is on screen and the tab is visible (saves CPU/GPU on phones)
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        onScreen = entry.isIntersecting;
+        if (onScreen) startAutoLoop();
+        else stopAutoLoop();
+      }).observe(carousel);
+    }
+    document.addEventListener("visibilitychange", () => (document.hidden ? stopAutoLoop() : startAutoLoop()));
+
     startAutoLoop();
+  }
+</script>
+
+<script>
+  // Phones/tablets: pause the hero panorama pan while it is off screen or the tab is hidden
+  const heroPan = document.querySelector<HTMLElement>(".hero-pan");
+  if (heroPan && "IntersectionObserver" in window) {
+    let visible = true;
+    const sync = () => heroPan.classList.toggle("is-paused", !visible || document.hidden);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(heroPan);
+    document.addEventListener("visibilitychange", sync);
   }
 </script>

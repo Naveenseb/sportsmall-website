@@ -161,6 +161,8 @@ const navLinks = [
   if (siteHeader) {
     let lastScrollY = Math.max(window.scrollY, 0);
     let ticking = false;
+    let headerHeight = siteHeader.offsetHeight || 92;
+    window.addEventListener("resize", () => (headerHeight = siteHeader.offsetHeight || 92), { passive: true });
 
     const setHeaderHidden = (hidden: boolean) => {
       const currentlyHidden = siteHeader.dataset.hidden === "true";
@@ -173,7 +175,6 @@ const navLinks = [
     const onScroll = () => {
       const currentY = Math.max(window.scrollY, 0);
       const delta = currentY - lastScrollY;
-      const headerHeight = siteHeader.getBoundingClientRect().height || 92;
       const menuOpen = mobileNav ? !mobileNav.classList.contains("hidden") : false;
       const keyboardFocusInside = siteHeader.querySelector(":focus-visible") !== null;
 
