@@ -59,3 +59,23 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Home hero: on phones/tablets the full athletes panorama slowly pans left ↔ right */
+@media (max-width: 1023px) {
+  .hero-pan {
+    animation: hero-pan 22s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}
+
+@keyframes hero-pan {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% + 100vw)); }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .hero-pan {
+    animation: none;
+    transform: translateX(calc(-50% + 50vw));
+  }
+}

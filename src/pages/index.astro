@@ -107,48 +107,58 @@ const offerBanners = [
   activePath="/"
 >
   <!-- 1. Hero Section -->
-  <section class="relative bg-[#0A0D08] text-white overflow-hidden">
-    <div class="relative min-h-[calc(100svh-92px)] flex flex-col justify-between">
-      <!-- Background Runner Image (original JPEG preserved at crisp ~1.1x native resolution) -->
-      <div class="relative aspect-[4/3] w-full overflow-hidden md:aspect-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 md:w-[min(100%,1160px)] md:h-[min(100%,524px)]">
-        <img
-          src="/images/hero-runner.jpg"
-          alt="Sprinter exploding forward on a floodlit athletics track"
-          width="1024"
-          height="462"
-          loading="eager"
-          decoding="sync"
-          fetchpriority="high"
-          class="w-full h-full object-cover object-right md:object-center"
-        />
-        <!-- Mobile bottom fade into dark canvas -->
+  <section class="relative bg-[#080808] text-white overflow-hidden">
+    <div class="relative lg:min-h-[calc(100svh-92px)] flex flex-col justify-between">
+      <!-- Figma "Hero – Option B": full-bleed athletes collage with the copy over it on desktop.
+           Phones/tablets: the whole panorama in a strip that slowly pans so every athlete is seen. -->
+      <div class="relative w-full h-[min(78vw,320px)] sm:h-[400px] overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
+        <picture>
+          <source
+            srcset="/images/hero-athletes-1600.webp 1600w, /images/hero-athletes-2400.webp 2400w"
+            sizes="(max-width: 639px) 760px, (max-width: 1023px) 950px, 100vw"
+            type="image/webp"
+          />
+          <img
+            src="/images/hero-athletes-1600.webp"
+            alt="Athletes playing cricket, football, badminton, sprinting, tennis and battle-rope training in front of gold and charcoal panels"
+            width="1600"
+            height="679"
+            loading="eager"
+            decoding="sync"
+            fetchpriority="high"
+            class="hero-pan h-full w-auto max-w-none lg:w-full lg:max-w-full lg:object-cover lg:object-[60%_50%]"
+          />
+        </picture>
+        <!-- Phone/tablet bottom fade into dark canvas -->
         <div
-          class="absolute inset-0 bg-gradient-to-t from-[#0A0D08] via-[#0A0D08]/10 via-25% to-transparent md:hidden"
+          class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#080808] to-transparent lg:hidden"
         />
-        <!-- Desktop feathered edges so the crisp hero frame melts seamlessly into #0A0D08 -->
+        <!-- Desktop text-legibility overlay: lighter than Figma so the cricketer stays visible -->
         <div
-          class="hidden md:block absolute inset-y-0 left-0 w-64 bg-gradient-to-r from-[#0A0D08] via-[#0A0D08]/75 to-transparent"
+          class="hidden lg:block absolute inset-0 bg-[linear-gradient(90deg,rgba(8,8,8,0.72)_0%,rgba(8,8,8,0.38)_24%,rgba(8,8,8,0)_38%)]"
         />
-        <div class="hidden md:block absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0A0D08] to-transparent" />
-        <div class="hidden md:block absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0A0D08] to-transparent" />
+        <!-- Desktop bottom fade (Figma: clear until 80%, then 85% black) -->
+        <div
+          class="hidden lg:block absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,8,0)_80%,rgba(8,8,8,0.85)_100%)]"
+        />
       </div>
 
       <!-- Hero Content -->
-      <div class="relative z-10 container-sm pt-2 pb-7 md:pt-20 md:pb-8 lg:pt-24 lg:pb-10 flex-1 flex flex-col justify-between">
-        <div class="max-w-xl md:my-auto">
-          <h1 class="font-display font-bold text-5xl sm:text-7xl lg:text-[84px] uppercase tracking-tight leading-[0.9] text-white">
+      <div class="relative z-10 w-full px-6 lg:px-[6.25vw] pt-2 pb-7 md:pt-4 md:pb-8 lg:pt-24 lg:pb-10 flex-1 flex flex-col justify-between">
+        <div class="max-w-xl lg:my-auto lg:[text-shadow:0_2px_18px_rgba(0,0,0,0.75),0_1px_3px_rgba(0,0,0,0.6)]">
+          <h1 class="font-display font-bold text-5xl sm:text-7xl lg:text-[96px] 2xl:text-[128px] uppercase tracking-[-0.01em] leading-[0.88] text-[#F5F3EC]">
             KOTTAYAM,<br />
             LET’S PLAY.
           </h1>
-          <p class="mt-5 text-sm sm:text-base text-white/90 max-w-md leading-relaxed">
+          <p class="mt-5 lg:mt-7 text-sm sm:text-base lg:text-lg 2xl:text-xl text-[#F5F3EC]/85 leading-relaxed lg:leading-normal">
             A new home for sports and athletics gear.<br />
             Equipment, footwear and apparel for every game.
           </p>
 
-          <div class="mt-8 flex flex-wrap items-center gap-3">
+          <div class="mt-8 lg:mt-7 flex flex-wrap items-center gap-3">
             <a
               href="/products/"
-              class="inline-flex items-center gap-2.5 bg-[#D4A843] hover:bg-[#C29632] text-[#111111] text-xs font-bold px-6 py-3.5 transition-colors"
+              class="inline-flex items-center gap-2.5 bg-[#D4A843] hover:bg-[#C29632] text-[#080808] text-xs lg:text-base font-bold lg:font-semibold px-6 py-3.5 lg:px-7 lg:py-4 transition-colors"
             >
               <span>Explore the range</span>
               <span aria-hidden="true">→</span>
@@ -156,7 +166,7 @@ const offerBanners = [
           </div>
         </div>
 
-        <div class="pt-6 md:pt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs font-semibold tracking-[0.12em] uppercase text-white/80">
+        <div class="pt-8 lg:pt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs font-semibold tracking-[0.12em] uppercase text-white/80">
           <span class="normal-case tracking-normal text-xs text-white/85">{STORE_INFO.tagline}</span>
           <span>EQUIPMENT &nbsp;·&nbsp; FOOTWEAR &nbsp;·&nbsp; APPAREL</span>
         </div>
