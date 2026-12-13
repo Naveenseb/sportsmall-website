@@ -224,12 +224,27 @@ const graphSchema = {
     )}
 
     {clarityId && (
-      <script is:inline define:vars={{ clarityId }}>
-        (function (c, l, a, r, i, t, y) {
-          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-          t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", clarityId);
+      <script is:inline define:vars={{ clarityId, claritySection: activePath.split("/")[1] || "home" }}>
+        // Queue stub: calls made before the tag loads (custom tags, click events) are kept.
+        window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        // Tag each session with the site section so recordings and heatmaps can be filtered by it.
+        window.clarity("set", "section", claritySection);
+        // Load the Clarity tag once the page has loaded and the browser is idle, so it never
+        // competes with the page's own content. Clarity still records the full page from then on.
+        (function () {
+          var load = function () {
+            var s = document.createElement("script");
+            s.async = true;
+            s.src = "https://www.clarity.ms/tag/" + clarityId;
+            document.head.appendChild(s);
+          };
+          var idle = function () {
+            if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 2000 });
+            else setTimeout(load, 1000);
+          };
+          if (document.readyState === "complete") idle();
+          else window.addEventListener("load", idle, { once: true });
+        })();
       </script>
     )}
 
