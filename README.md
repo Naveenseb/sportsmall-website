@@ -18,7 +18,17 @@ Official website for **Sports Mall** (`sportsmallktm.in`) — Lal Bahadur Shastr
 - `/404.html` — Custom 404 page
 
 ## Analytics (Optional)
-Set `PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX` in your deployment environment to activate Google Analytics 4. Outbound `call_click`, `whatsapp_click`, and `directions_click` events are pushed to `window.dataLayer` / `gtag` automatically.
+Each platform turns on only when its variable is set in the deployment environment (see `.env.example`):
+
+| Variable | Platform |
+| --- | --- |
+| `PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 |
+| `PUBLIC_BING_SITE_VERIFICATION` | Bing Webmaster Tools verification |
+| `PUBLIC_CLARITY_PROJECT_ID` | Microsoft Clarity |
+| `PUBLIC_META_PIXEL_ID` | Meta (Facebook/Instagram) Pixel |
+| `PUBLIC_FB_DOMAIN_VERIFICATION` | Meta Business domain verification |
+
+Google Search Console verification is hard-coded in `BaseLayout.astro`. Taps on Call, WhatsApp and Directions are sent as `call_click`, `whatsapp_click` and `directions_click` to GA4 and Clarity, and as `Contact` to the Meta Pixel.
 
 ## Local Development
 ```bash
