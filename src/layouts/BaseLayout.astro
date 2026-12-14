@@ -45,6 +45,10 @@ const canonicalUrl = `${siteBase}${normalizedPath}`;
 const ogImageUrl = `${siteBase}/images/og-cover.jpg`;
 const shareImageUrl = ogImage ? `${siteBase}${ogImage.src}` : ogImageUrl;
 const ga4Id = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
+const clarityId = import.meta.env.PUBLIC_CLARITY_PROJECT_ID;
+const metaPixelId = import.meta.env.PUBLIC_META_PIXEL_ID;
+const fbDomainVerification = import.meta.env.PUBLIC_FB_DOMAIN_VERIFICATION;
 
 const defaultBreadcrumbs: BreadcrumbItem[] =
   activePath === "/"
@@ -164,6 +168,8 @@ const graphSchema = {
     <meta name="theme-color" content="#111111" />
     <meta name="google-site-verification" content="wCLRULPfCUUmuKDOXCxKp2Jsag7wovAB2jrOTax9ZKQ" />
     <meta name="google-site-verification" content="eEC8aNaBI-pr-XTka3lRefynDaRFmJTOYk6rYjcentg" />
+    {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
+    {fbDomainVerification && <meta name="facebook-domain-verification" content={fbDomainVerification} />}
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -217,6 +223,46 @@ const graphSchema = {
       </>
     )}
 
+    {clarityId && (
+      <script is:inline define:vars={{ clarityId, claritySection: activePath.split("/")[1] || "home" }}>
+        // Queue stub: calls made before the tag loads (custom tags, click events) are kept.
+        window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        // Tag each session with the site section so recordings and heatmaps can be filtered by it.
+        window.clarity("set", "section", claritySection);
+        // Load the Clarity tag once the page has loaded and the browser is idle, so it never
+        // competes with the page's own content. Clarity still records the full page from then on.
+        (function () {
+          var load = function () {
+            var s = document.createElement("script");
+            s.async = true;
+            s.src = "https://www.clarity.ms/tag/" + clarityId;
+            document.head.appendChild(s);
+          };
+          var idle = function () {
+            if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 2000 });
+            else setTimeout(load, 1000);
+          };
+          if (document.readyState === "complete") idle();
+          else window.addEventListener("load", idle, { once: true });
+        })();
+      </script>
+    )}
+
+    {metaPixelId && (
+      <script is:inline define:vars={{ metaPixelId }}>
+        !(function (f, b, e, v, n, t, s) {
+          if (f.fbq) return; n = f.fbq = function () {
+            n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+          };
+          if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+          t = b.createElement(e); t.async = !0; t.src = v;
+          s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+        })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+        fbq("init", metaPixelId);
+        fbq("track", "PageView");
+      </script>
+    )}
+
     <script type="application/ld+json" set:html={JSON.stringify(graphSchema)} />
 
     <!-- Prefetch same-site pages when a visitor is about to open them (hover on desktop, touch on
@@ -266,6 +312,12 @@ const graphSchema = {
         });
         if (typeof window.gtag === "function") {
           window.gtag("event", eventName, { link_url: href });
+        }
+        if (typeof window.fbq === "function") {
+          window.fbq("track", "Contact", { method: eventName.replace("_click", "") });
+        }
+        if (typeof window.clarity === "function") {
+          window.clarity("event", eventName);
         }
       });
     </script>
