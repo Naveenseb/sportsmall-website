@@ -34,6 +34,14 @@ const gearHighlights = [
 
 const discoverRange = SPORTS_CATEGORIES.filter((item) => item.featuredOnLandingRange);
 
+// "One store. Every game." band: the four sports pictured in its image, top to bottom
+const everyGameSports = [
+  { label: "Badminton", href: "/products/badminton/" },
+  { label: "Cricket", href: "/products/cricket/" },
+  { label: "Football", href: "/products/football/" },
+  { label: "Skating", href: "/products/skating/" },
+];
+
 const offerBanners = [
   {
     eyebrow: "KOTTAYAM STORE DEALS",
@@ -186,7 +194,60 @@ const offerBanners = [
   <!-- 2. Feature Strip -->
   <FeatureStrip />
 
-  <!-- 3. Store Offers Split Banner Carousel (3s loop, identical split layout on mobile & desktop) -->
+  <!-- 3. Discover The Range -->
+  <section class="container-sm py-12 lg:py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-7">
+      <div>
+        <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#4E4C47] mb-1.5">
+          WHAT WE STOCK
+        </p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight leading-[0.95] text-[#141414]">
+          DISCOVER THE RANGE.
+        </h2>
+      </div>
+      <a
+        href="/products/"
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-[#141414] hover:text-[#9E761F] transition-colors"
+      >
+        <span>Browse all categories</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+      {discoverRange.map((sport) => (
+        <a href={`/products/${sport.slug}/`} class="group block">
+          <div class="aspect-[4/3.6] overflow-hidden bg-[#EAE8E1]">
+            <img
+              src={sport.image}
+              srcset={photoSrcset(sport.image, Number(sport.imageWidth))}
+              sizes="(max-width: 1023px) 46vw, 22vw"
+              alt={`${sport.name} gear at Sports Mall Kottayam`}
+              width={sport.imageWidth}
+              height={sport.imageHeight}
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <h3 class="mt-2.5 sm:mt-3 font-sans font-bold text-sm text-[#141414] group-hover:text-[#9E761F] transition-colors">
+            {sport.name}
+          </h3>
+          <p class="text-xs text-[#4E4C47] mt-0.5 line-clamp-2 sm:line-clamp-none">{sport.landingTagline ?? sport.tagline}</p>
+          <p class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#141414]">
+            <span>Explore category</span>
+            <span aria-hidden="true">↗</span>
+          </p>
+        </a>
+      ))}
+    </div>
+
+    <p class="mt-6 text-xs text-[#4E4C47]">
+      Call or WhatsApp our Kottayam store team for specific brands, sizes, and availability.
+    </p>
+  </section>
+
+  <!-- 4. Store Offers Split Banner Carousel (3s loop, identical split layout on mobile & desktop) -->
   <section class="container-sm py-8 sm:py-12 lg:py-14">
     <div id="offer-banner-carousel" data-no-reveal class="relative overflow-hidden bg-[#111111]" role="region" aria-roledescription="carousel" aria-label="Featured store banners">
       <div id="offer-banner-track" class="flex transition-transform duration-500 ease-out will-change-transform">
@@ -269,15 +330,15 @@ const offerBanners = [
     </div>
   </section>
 
-  <!-- 4. Gear For Every Game -->
+  <!-- 5. Run. Train. Play. (gear highlights) -->
   <section class="container-sm py-10 lg:py-14">
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-7">
       <div>
         <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#4E4C47] mb-1.5">
-          FIND YOUR GAME
+          MORE WAYS TO MOVE
         </p>
         <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight leading-[0.95] text-[#141414]">
-          GEAR FOR EVERY GAME.
+          RUN. TRAIN. PLAY.
         </h2>
       </div>
       <a
@@ -319,60 +380,102 @@ const offerBanners = [
     </div>
   </section>
 
-  <!-- 5. Discover The Range -->
-  <section class="container-sm py-12 lg:py-16">
-    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-7">
-      <div>
-        <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#4E4C47] mb-1.5">
-          WHAT WE STOCK
-        </p>
-        <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight leading-[0.95] text-[#141414]">
-          DISCOVER THE RANGE.
-        </h2>
+  <!-- 6. One Store. Every Game. (brand band) -->
+  <section class="relative overflow-hidden bg-black text-white" aria-labelledby="every-game-heading">
+    <div class="container-sm grid grid-cols-1 lg:grid-cols-12 lg:items-center">
+      <div class="relative order-first lg:order-last lg:col-span-6 -mx-6 sm:mx-auto lg:ml-0 lg:-mr-14 sm:w-full sm:max-w-[560px] lg:w-auto lg:max-w-none aspect-[2/3] lg:aspect-auto lg:h-[clamp(600px,92vh,880px)]">
+        <img
+          src="/images/home-every-game.webp"
+          srcset={photoSrcset("/images/home-every-game.webp", Number(1500))}
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 560px, 50vw"
+          alt="Black and white montage of a badminton smash, a cricket drive, a football volley and an inline skater, with the shuttle, ball and wheels glowing gold"
+          width="1500"
+          height="2000"
+          class="w-full h-full object-cover object-[right_top] lg:object-contain lg:object-right"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
-      <a
-        href="/products/"
-        class="inline-flex items-center gap-1.5 text-xs font-bold text-[#141414] hover:text-[#9E761F] transition-colors"
-      >
-        <span>Browse all categories</span>
-        <span aria-hidden="true">↗</span>
-      </a>
-    </div>
 
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-      {discoverRange.map((sport) => (
-        <a href={`/products/${sport.slug}/`} class="group block">
-          <div class="aspect-[4/3.6] overflow-hidden bg-[#EAE8E1]">
-            <img
-              src={sport.image}
-              srcset={photoSrcset(sport.image, Number(sport.imageWidth))}
-              sizes="(max-width: 1023px) 46vw, 22vw"
-              alt={`${sport.name} gear at Sports Mall Kottayam`}
-              width={sport.imageWidth}
-              height={sport.imageHeight}
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <h3 class="mt-2.5 sm:mt-3 font-sans font-bold text-sm text-[#141414] group-hover:text-[#9E761F] transition-colors">
-            {sport.name}
-          </h3>
-          <p class="text-xs text-[#4E4C47] mt-0.5 line-clamp-2 sm:line-clamp-none">{sport.landingTagline ?? sport.tagline}</p>
-          <p class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#141414]">
-            <span>Explore category</span>
+      <div class="relative z-10 lg:col-span-6 pb-14 pt-2 lg:py-20 lg:pr-8">
+        <p class="text-xs font-bold tracking-[0.14em] uppercase text-[#D4A843] mb-3">
+          {SPORTS_CATEGORIES.length} SPORTS · ONE ROOF · KOTTAYAM
+        </p>
+        <h2 id="every-game-heading" class="font-display font-bold text-6xl sm:text-7xl lg:text-8xl uppercase tracking-tight leading-[0.9] text-white">
+          ONE STORE.<br />
+          <span class="text-[#D4A843]">EVERY GAME.</span>
+        </h2>
+        <p class="mt-5 text-sm sm:text-base text-white/75 max-w-md leading-relaxed">
+          Equipment, footwear and apparel for cricket, football, badminton, skating and {SPORTS_CATEGORIES.length - 4} more sports, all under one roof in Kottayam.
+        </p>
+
+        <ul class="mt-7 grid grid-cols-2 gap-px bg-white/10 border border-white/10 max-w-md">
+          {everyGameSports.map((sport, index) => (
+            <li>
+              <a
+                href={sport.href}
+                class="group flex items-center gap-3 bg-black hover:bg-[#111111] px-4 py-3.5 text-sm font-semibold text-white/90 hover:text-[#D4A843] transition-colors"
+              >
+                <span class="text-[11px] font-bold text-[#D4A843]/80 tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+                <span>{sport.label}</span>
+                <span class="ml-auto text-white/40 group-hover:text-[#D4A843]" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a
+            href="/products/"
+            class="inline-flex items-center gap-2 bg-[#D4A843] hover:bg-[#C29632] text-[#111111] text-xs font-bold px-5 py-3.5 transition-colors"
+          >
+            <span>Explore all {SPORTS_CATEGORIES.length} sports</span>
             <span aria-hidden="true">↗</span>
-          </p>
+          </a>
+          <a
+            href="/find-us/"
+            class="inline-flex items-center gap-2 border border-white/25 hover:border-[#D4A843] text-white hover:text-[#D4A843] text-xs font-bold px-5 py-3.5 transition-colors"
+          >
+            <span>Find the store</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Find Your Game: All Sports Grid -->
+  <section class="container-sm py-14 lg:py-20">
+    <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#4E4C47] mb-1.5">
+      FOR BEGINNERS TO PROS
+    </p>
+    <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight leading-[0.95] text-[#141414] mb-7">
+      FIND YOUR GAME.
+    </h2>
+
+    <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
+      {SPORTS_CATEGORIES.map((sport) => (
+        <a
+          href={`/products/${sport.slug}/`}
+          class="group flex items-center justify-between gap-2 bg-[#F1F0EA] hover:bg-[#E7E4DA] border border-[#DDDAD0] px-3 sm:px-5 py-3.5 sm:py-4 transition-colors"
+        >
+          <div class="flex items-center gap-2 sm:gap-3.5 min-w-0">
+            <span class="text-[11px] sm:text-xs font-medium text-[#4E4C47] tabular-nums shrink-0">
+              {sport.number}
+            </span>
+            <span class="font-sans font-bold text-xs sm:text-sm text-[#141414] group-hover:text-[#9E761F] transition-colors leading-snug">
+              {sport.name}
+            </span>
+          </div>
+          <span class="text-xs text-[#4E4C47] group-hover:text-[#141414] group-hover:translate-x-0.5 transition-all shrink-0" aria-hidden="true">
+            ↗
+          </span>
         </a>
       ))}
     </div>
-
-    <p class="mt-6 text-xs text-[#4E4C47]">
-      Call or WhatsApp our Kottayam store team for specific brands, sizes, and availability.
-    </p>
   </section>
 
-  <!-- 6. Full-Bleed Split: For Players. For Teams. -->
+  <!-- 8. Full-Bleed Split: For Players. For Teams. -->
   <section class="bg-[#141414] text-white grid grid-cols-1 lg:grid-cols-2">
     <div class="aspect-[4/3] lg:aspect-auto lg:min-h-[440px] overflow-hidden">
       <img
@@ -419,7 +522,7 @@ const offerBanners = [
     </div>
   </section>
 
-  <!-- 7. Meet Sports Mall: For Good, For Future -->
+  <!-- 9. Meet Sports Mall: For Good, For Future -->
   <section class="container-sm py-16 lg:py-20">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
       <div class="lg:col-span-6">
@@ -446,12 +549,12 @@ const offerBanners = [
 
       <div class="lg:col-span-6 overflow-hidden bg-[#EAE8E1]">
         <img
-          src="/images/home-about-community.webp"
-          srcset={photoSrcset("/images/home-about-community.webp", Number(1600))}
+          src="/images/home-about-mentor.webp"
+          srcset={photoSrcset("/images/home-about-mentor.webp", Number(1600))}
           sizes="(max-width: 1023px) 92vw, 46vw"
-          alt="Local players with a cricket bat, racquet and balls laughing together on a running track"
+          alt="A senior cricket coach adjusting a young batsman's grip on his bat at golden hour on a palm-lined Kerala ground"
           width="1600"
-          height="784"
+          height="1200"
           class="w-full h-auto object-cover"
           loading="lazy"
           decoding="async"
@@ -460,38 +563,7 @@ const offerBanners = [
     </div>
   </section>
 
-  <!-- 8. Find Your Game: All Sports Grid -->
-  <section class="container-sm pt-4 pb-16 lg:pb-20">
-    <p class="text-xs font-bold tracking-[0.12em] uppercase text-[#4E4C47] mb-1.5">
-      FOR BEGINNERS TO PROS
-    </p>
-    <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight leading-[0.95] text-[#141414] mb-7">
-      FIND YOUR GAME.
-    </h2>
-
-    <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
-      {SPORTS_CATEGORIES.map((sport) => (
-        <a
-          href={`/products/${sport.slug}/`}
-          class="group flex items-center justify-between gap-2 bg-[#F1F0EA] hover:bg-[#E7E4DA] border border-[#DDDAD0] px-3 sm:px-5 py-3.5 sm:py-4 transition-colors"
-        >
-          <div class="flex items-center gap-2 sm:gap-3.5 min-w-0">
-            <span class="text-[11px] sm:text-xs font-medium text-[#4E4C47] tabular-nums shrink-0">
-              {sport.number}
-            </span>
-            <span class="font-sans font-bold text-xs sm:text-sm text-[#141414] group-hover:text-[#9E761F] transition-colors leading-snug">
-              {sport.name}
-            </span>
-          </div>
-          <span class="text-xs text-[#4E4C47] group-hover:text-[#141414] group-hover:translate-x-0.5 transition-all shrink-0" aria-hidden="true">
-            ↗
-          </span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <!-- 9. Pre-Footer Gold CTA Banner -->
+  <!-- 10. Pre-Footer Gold CTA Banner -->
   <CtaBanner />
 </BaseLayout>
 
@@ -580,3 +652,4 @@ const offerBanners = [
     document.addEventListener("visibilitychange", sync);
   }
 </script>
+

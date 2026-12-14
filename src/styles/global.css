@@ -391,3 +391,57 @@
 }
 @keyframes hero-media-out { to { translate: 0 18%; } }
 @keyframes hero-copy-out { to { opacity: 0.15; translate: 0 -36px; } }
+
+/* ---------- Button hover polish (site-wide) ----------
+   Filled buttons (gold, dark, white, black) get a light sweep, a soft glow and a press-in;
+   trailing ↗ arrows nudge up and right. The hero buttons keep their own effects. */
+:is(a, button):is([class~="bg-[#D4A843]"], [class~="bg-[#111111]"], [class~="bg-white"], [class~="bg-black"])[class*="px-"][class*="py-"]:not(.hero-btn) {
+  overflow: hidden;
+  isolation: isolate;
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform, translate, scale;
+  transition-duration: 0.3s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:is(a, button):is([class~="bg-[#D4A843]"], [class~="bg-[#111111]"], [class~="bg-white"], [class~="bg-black"])[class*="px-"][class*="py-"]:not(.hero-btn, .absolute, .fixed, .sticky) {
+  position: relative;
+}
+:is(a, button):is([class~="bg-[#D4A843]"], [class~="bg-[#111111]"], [class~="bg-white"], [class~="bg-black"])[class*="px-"][class*="py-"]:not(.hero-btn)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, var(--btn-sheen, rgba(212, 168, 67, 0.28)) 50%, transparent 70%);
+  translate: -120% 0;
+}
+:is(a, button)[class~="bg-[#D4A843]"][class*="px-"][class*="py-"]:not(.hero-btn) {
+  --btn-sheen: rgba(255, 255, 255, 0.5);
+  --btn-glow: rgba(212, 168, 67, 0.55);
+}
+:is(a, button):is([class~="bg-[#111111]"], [class~="bg-black"])[class*="px-"][class*="py-"]:not(.hero-btn) {
+  --btn-glow: rgba(0, 0, 0, 0.45);
+}
+:is(a, button)[class~="bg-white"][class*="px-"][class*="py-"]:not(.hero-btn) {
+  --btn-glow: rgba(0, 0, 0, 0.28);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, button):is([class~="bg-[#D4A843]"], [class~="bg-[#111111]"], [class~="bg-white"], [class~="bg-black"])[class*="px-"][class*="py-"]:not(.hero-btn):hover {
+    box-shadow: 0 12px 26px -12px var(--btn-glow);
+  }
+  :is(a, button):is([class~="bg-[#D4A843]"], [class~="bg-[#111111]"], [class~="bg-white"], [class~="bg-black"])[class*="px-"][class*="py-"]:not(.hero-btn):hover::after {
+    translate: 120% 0;
+    transition: translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :is(a, button):is([class~="bg-[#D4A843]"], [class~="bg-[#111111]"], [class~="bg-white"], [class~="bg-black"])[class*="px-"][class*="py-"]:not(.hero-btn):active {
+    scale: 0.97;
+    transition-duration: 0.1s;
+  }
+  /* Only plain ↗ arrows inside buttons: not the hero button's arrow cell, not arrows that
+     already move on their own (they carry classes), not ↓ / → arrows (data-no-nudge) */
+  a:not(.hero-btn) > span[aria-hidden="true"]:last-child:not(:only-child):not([class], [data-no-nudge]) {
+    transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  a:not(.hero-btn):hover > span[aria-hidden="true"]:last-child:not(:only-child):not([class], [data-no-nudge]) {
+    translate: 2px -2px;
+  }
+}
