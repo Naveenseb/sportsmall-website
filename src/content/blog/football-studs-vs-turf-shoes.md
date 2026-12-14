@@ -4,8 +4,10 @@ description: "Grass ground or 5s/7s artificial turf? How to choose between mould
 pubDate: 2026-12-08
 category: "Gear tips"
 sport: "football"
-cover: "/images/football-gear.webp"
-coverAlt: "Football boots, a match ball and goalkeeper gloves"
+cover: "/images/blog-studs-vs-turf.webp"
+coverAlt: "A studded football boot on natural grass beside a turf shoe on artificial turf"
+coverWidth: 1600
+coverHeight: 1000
 ---
 
 The most common football footwear mistake is simple: wearing the right boot on the wrong surface. Here's how to match your shoes to where you actually play.

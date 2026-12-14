@@ -22,35 +22,41 @@ const navLinks = [
   class="sticky top-0 z-50 w-full transition-transform duration-300 ease-out will-change-transform"
 >
   <!-- Gold Announcement Strip -->
-  <div class="bg-[#D4A843] text-[#111111] text-xs py-1.5 px-4 text-center tracking-wide">
-    <span class="font-semibold">{STORE_INFO.tagline}</span>
+  <div class="bg-[#D4A843] text-[#111111] py-2 px-4 text-center leading-4">
+    <span class="block text-[11px] leading-4 font-semibold tracking-[0.1em] uppercase">{STORE_INFO.tagline}</span>
   </div>
 
   <!-- Primary Dark Navigation -->
   <div class="bg-[#0D0D0D] text-[#F7F6F2] border-b border-white/15">
-    <div class="container-sm h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-8 lg:gap-10">
-        <a href="/" class="flex items-center gap-3 shrink-0 group" aria-label="Sports Mall Home">
+    <div class="container-sm h-16 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-8">
+        <a href="/" class="flex items-center gap-3 xl:gap-4 shrink-0 group" aria-label="Sports Mall Home">
           <img
-            src="/images/sm-mark.webp"
-            alt="Sports Mall emblem"
-            width="293"
-            height="113"
-            class="sm-logo-mark h-6 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+            src="/images/sm-logo-mark.svg"
+            alt=""
+            width="145"
+            height="54"
+            fetchpriority="high"
+            class="sm-logo-mark h-[18px] sm:h-5 md:h-[18px] xl:h-6 w-auto transition-transform duration-200 group-hover:scale-105"
           />
-          <span class="font-display font-bold text-xl tracking-[0.06em] uppercase text-white">
-            SPORTS MALL
-          </span>
+          <img
+            src="/images/sm-logo-wordmark.svg"
+            alt=""
+            width="1028"
+            height="95"
+            fetchpriority="high"
+            class="h-[18px] sm:h-5 md:h-[18px] xl:h-6 w-auto"
+          />
         </a>
 
-        <nav class="hidden md:flex items-center gap-7" aria-label="Primary navigation">
+        <nav class="hidden md:flex items-center gap-8" aria-label="Primary navigation">
           {navLinks.map((link) => {
             const isActive = activePath === link.match;
             return (
               <a
                 href={link.href}
                 class:list={[
-                  "relative py-1 text-sm font-medium transition-colors",
+                  "relative py-1 text-sm font-medium whitespace-nowrap transition-colors",
                   isActive ? "text-[#D4A843]" : "text-white/85 hover:text-white",
                 ]}
                 aria-current={isActive ? "page" : undefined}
@@ -65,12 +71,12 @@ const navLinks = [
         </nav>
       </div>
 
-      <div class="flex items-center gap-3 sm:gap-4">
+      <div class="flex items-center gap-4">
         <a
           href={STORE_INFO.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden lg:inline-flex items-center gap-1.5 border border-[#D4A843]/70 text-[#D4A843] hover:bg-[#D4A843] hover:text-[#111111] text-xs font-bold px-3.5 py-2 transition-colors"
+          class="hidden xl:inline-flex items-center gap-1.5 border border-[#D4A843]/70 text-[#D4A843] hover:bg-[#D4A843] hover:text-[#111111] text-[11px] font-semibold tracking-[0.1em] uppercase px-4 py-2 transition-colors"
         >
           <span>WhatsApp</span>
           <span aria-hidden="true">↗</span>
@@ -78,12 +84,12 @@ const navLinks = [
 
         <a
           href={STORE_INFO.phoneHref}
-          class="hidden sm:flex flex-col items-end leading-tight group"
+          class="hidden sm:flex md:hidden lg:flex flex-col items-end gap-1 group"
         >
-          <span class="text-[11px] font-semibold tracking-[0.1em] uppercase text-white/75">
+          <span class="text-[11px] font-semibold tracking-[0.1em] uppercase leading-none text-white/75">
             CALL FOR ENQUIRIES
           </span>
-          <span class="text-sm font-bold tracking-wide text-white group-hover:text-[#D4A843] transition-colors">
+          <span class="text-sm leading-none font-semibold tracking-wide text-white group-hover:text-[#D4A843] transition-colors">
             {STORE_INFO.phoneDisplay}
           </span>
         </a>
@@ -92,7 +98,7 @@ const navLinks = [
         <button
           id="mobile-menu-toggle"
           type="button"
-          class="md:hidden inline-flex items-center justify-center p-2 text-white hover:text-[#D4A843] border border-white/25"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 text-white hover:text-[#D4A843] border border-white/25"
           aria-expanded="false"
           aria-controls="mobile-nav"
           aria-label="Toggle navigation menu"
@@ -123,7 +129,7 @@ const navLinks = [
       <div class="pt-2 grid grid-cols-2 gap-3">
         <a
           href={STORE_INFO.phoneHref}
-          class="inline-flex items-center justify-center bg-white text-[#111111] py-2.5 px-3 text-xs font-bold"
+          class="inline-flex items-center justify-center bg-white text-[#111111] py-3 px-3 text-[11px] font-semibold tracking-[0.1em] uppercase"
         >
           Call us ↗
         </a>
@@ -131,7 +137,7 @@ const navLinks = [
           href={STORE_INFO.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center bg-[#D4A843] text-[#111111] py-2.5 px-3 text-xs font-bold"
+          class="inline-flex items-center justify-center bg-[#D4A843] text-[#111111] py-3 px-3 text-[11px] font-semibold tracking-[0.1em] uppercase"
         >
           WhatsApp ↗
         </a>

@@ -4,8 +4,10 @@ description: "Head-heavy or head-light, stiff or flexible, 3U or 4U: what the nu
 pubDate: 2026-12-10
 category: "Buying guide"
 sport: "badminton"
-cover: "/images/badminton-gear.webp"
-coverAlt: "Badminton racquets, shuttles and a kit bag"
+cover: "/images/blog-badminton-racquets.webp"
+coverAlt: "Three badminton racquets in black, white and gold laid out with shuttlecocks and a grip roll"
+coverWidth: 1600
+coverHeight: 1000
 ---
 
 Badminton racquets all look alike from a distance. The differences are in balance, stiffness and weight, and they change how the racquet plays far more than the colour or the price.

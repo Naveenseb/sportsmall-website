@@ -222,7 +222,9 @@
       ring.style.width = `${w}px`;
       ring.style.height = `${h}px`;
       ring.style.margin = `${-h / 2}px 0 0 ${-w / 2}px`;
-      ring.style.borderRadius = radius.endsWith("px") && parseFloat(radius) < 9000 ? `${parseFloat(radius) + PAD}px` : "9999px";
+      const r0 = parseFloat(radius) || 0;
+      // Square buttons get a square outline; rounded ones an outline that follows their curve
+      ring.style.borderRadius = !radius.endsWith("px") || r0 >= 9000 ? "9999px" : r0 === 0 ? "0px" : `${r0 + PAD}px`;
       root.classList.add("is-stuck");
       kick();
     };
