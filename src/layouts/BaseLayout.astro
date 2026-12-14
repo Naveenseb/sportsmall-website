@@ -203,21 +203,25 @@ const graphSchema = {
           window.gtag = gtag;
           gtag("js", new Date());
           gtag("config", ga4Id);
-          // Load the GA library after the page has loaded and the browser is idle, so it never
-          // competes with the page's own content. Queued events (page_view, clicks) are kept.
+          // Load the GA library on the visitor's first scroll, tap, click or key press, or 4s after
+          // the page has loaded if none comes, so it never slows the first load. Queued events
+          // (page_view, clicks) are kept and sent once it loads.
           (function () {
+            var done = false;
+            var events = ["scroll", "pointerdown", "keydown", "touchstart"];
             var load = function () {
+              if (done) return;
+              done = true;
+              events.forEach(function (e) { window.removeEventListener(e, load); });
               var s = document.createElement("script");
               s.async = true;
               s.src = "https://www.googletagmanager.com/gtag/js?id=" + ga4Id;
               document.head.appendChild(s);
             };
-            var idle = function () {
-              if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 3000 });
-              else setTimeout(load, 1500);
-            };
-            if (document.readyState === "complete") idle();
-            else window.addEventListener("load", idle, { once: true });
+            events.forEach(function (e) { window.addEventListener(e, load, { once: true, passive: true }); });
+            var later = function () { setTimeout(load, 4000); };
+            if (document.readyState === "complete") later();
+            else window.addEventListener("load", later, { once: true });
           })();
         </script>
       </>
@@ -229,21 +233,25 @@ const graphSchema = {
         window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
         // Tag each session with the site section so recordings and heatmaps can be filtered by it.
         window.clarity("set", "section", claritySection);
-        // Load the Clarity tag once the page has loaded and the browser is idle, so it never
-        // competes with the page's own content. Clarity still records the full page from then on.
+        // Clarity snapshots the whole page when it starts (about half a second of work on a phone),
+        // so start it on the visitor's first scroll, tap, click or key press, or 6s after the page
+        // has loaded if none comes. It still records the full page and the whole visit from then on.
         (function () {
+          var done = false;
+          var events = ["scroll", "pointerdown", "keydown", "touchstart"];
           var load = function () {
+            if (done) return;
+            done = true;
+            events.forEach(function (e) { window.removeEventListener(e, load); });
             var s = document.createElement("script");
             s.async = true;
             s.src = "https://www.clarity.ms/tag/" + clarityId;
             document.head.appendChild(s);
           };
-          var idle = function () {
-            if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 2000 });
-            else setTimeout(load, 1000);
-          };
-          if (document.readyState === "complete") idle();
-          else window.addEventListener("load", idle, { once: true });
+          events.forEach(function (e) { window.addEventListener(e, load, { once: true, passive: true }); });
+          var later = function () { setTimeout(load, 6000); };
+          if (document.readyState === "complete") later();
+          else window.addEventListener("load", later, { once: true });
         })();
       </script>
     )}
