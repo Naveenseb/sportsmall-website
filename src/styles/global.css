@@ -87,102 +87,71 @@
 .hero-btn {
   position: relative;
   display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  height: 3.25rem;
-  padding: 0 1.5rem;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  border-radius: 9999px;
+  align-items: stretch;
+  height: 3.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: 0;
   overflow: hidden;
   isolation: isolate;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease,
-    background-color 0.35s ease, color 0.35s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
 }
 @media (min-width: 1024px) {
-  .hero-btn { height: 3.75rem; padding: 0 1.75rem; font-size: 1rem; font-weight: 600; }
+  .hero-btn { height: 3.75rem; font-size: 0.8125rem; }
 }
-.hero-btn:focus-visible { outline: 2px solid #F5F3EC; outline-offset: 3px; }
+.hero-btn:focus-visible { outline: 2px solid #F5F3EC; outline-offset: 4px; }
+.hero-btn__label {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 1.75rem;
+}
+@media (min-width: 1024px) { .hero-btn__label { padding: 0 2rem; } }
 
-/* Gold primary: metallic gradient, inner highlight, glow + light sweep on hover */
+/* Arrow sits in its own cell behind a hairline divider */
+.hero-btn__icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  border-left: 1px solid rgba(10, 10, 10, 0.2);
+  overflow: hidden;
+}
+@media (min-width: 1024px) { .hero-btn__icon { width: 3.75rem; } }
+.hero-btn__icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Gold: flat brand gold; on hover a cream panel rises from the bottom and the arrow nudges forward */
 .hero-btn--gold {
   color: #0A0A0A;
-  padding-right: 0.5rem;
-  background: linear-gradient(135deg, #F0D78A 0%, #D4A843 42%, #B8892B 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(0, 0, 0, 0.18),
-    0 10px 30px -10px rgba(212, 168, 67, 0.65);
+  background: #D4A843;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 .hero-btn--gold::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
-  transform: translateX(-120%);
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  background: #F5F3EC;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.hero-btn--gold:hover::before { transform: translateX(120%); }
-.hero-btn--gold:hover {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(0, 0, 0, 0.18),
-    0 18px 45px -12px rgba(212, 168, 67, 0.85);
-}
-.hero-btn__icon {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 9999px;
-  background: #0A0A0A;
-  color: #D4A843;
-  overflow: hidden;
-}
-@media (min-width: 1024px) { .hero-btn__icon { width: 2.75rem; height: 2.75rem; } }
-.hero-btn__icon svg {
-  width: 1.05rem;
-  height: 1.05rem;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.hero-btn--gold:hover .hero-btn__icon svg { transform: translateX(3px) rotate(-45deg); }
+.hero-btn--gold:hover::before { transform: scaleY(1); }
+.hero-btn--gold:hover { box-shadow: 0 16px 40px -18px rgba(245, 243, 236, 0.45); }
+.hero-btn--gold:hover .hero-btn__icon svg { transform: translateX(4px); }
 
-/* Glass secondary: frosted, hairline border that turns gold on hover */
-.hero-btn--glass {
-  color: #F5F3EC;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(245, 243, 236, 0.28);
-}
-/* Glass blur and the magnetic pull only where there is a mouse; on phones the blur would be
-   recomputed on every scroll frame for no visible gain over the dark background */
+/* Magnetic pull only where there is a mouse */
 @media (hover: hover) and (pointer: fine) {
   .hero-btn { will-change: transform; }
-  .hero-btn--glass {
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-  }
 }
-.hero-btn--glass:hover {
-  border-color: rgba(212, 168, 67, 0.9);
-  background: rgba(212, 168, 67, 0.12);
-  box-shadow: 0 10px 30px -12px rgba(212, 168, 67, 0.5);
-}
-
-/* Pointer-following light inside the hero buttons (vars set by the magnetic script) */
-.hero-btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-  background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), var(--hero-btn-light), transparent 70%);
-}
-.hero-btn:hover::after { opacity: 1; }
-.hero-btn--gold { --hero-btn-light: rgba(255, 248, 225, 0.55); }
-.hero-btn--glass { --hero-btn-light: rgba(212, 168, 67, 0.28); }
 
 /* Hero copy entrance */
 @media (prefers-reduced-motion: no-preference) {

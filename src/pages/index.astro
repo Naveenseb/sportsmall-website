@@ -9,25 +9,25 @@ const gearHighlights = [
   {
     name: "RUNNING & ATHLETICS",
     subtitle: "Chase your next mile.",
-    image: "/images/running-card.webp",
-    width: 800,
-    height: 640,
+    image: "/images/home-gear-running.webp",
+    width: 1200,
+    height: 960,
     href: "/products/running-athletics/",
   },
   {
     name: "FITNESS & GYM",
     subtitle: "Show up. Get stronger.",
-    image: "/images/fitness-gym.webp",
+    image: "/images/home-gear-fitness.webp",
     width: 1200,
-    height: 834,
+    height: 960,
     href: "/products/fitness-gym/",
   },
   {
     name: "BASKETBALL",
     subtitle: "Own your court.",
-    image: "/images/basketball-card.webp",
-    width: 800,
-    height: 640,
+    image: "/images/home-gear-basketball.webp",
+    width: 1200,
+    height: 960,
     href: "/products/basketball/",
   },
 ];
@@ -39,10 +39,10 @@ const offerBanners = [
     eyebrow: "KOTTAYAM STORE DEALS",
     heading: "SPECIAL OFFERS.",
     description: "Ask our team about current store offers, seasonal kits, and school or club pricing.",
-    image: "/images/cricket-gear.webp",
-    imageAlt: "Cricket bat, batting gloves and leather cricket ball",
-    width: 672,
-    height: 594,
+    image: "/images/home-offer-cricket.webp",
+    imageAlt: "Cricket bat, batting gloves and red leather ball under warm light",
+    width: 1200,
+    height: 900,
     primaryLabel: "WhatsApp for offers",
     primaryHref: STORE_INFO.whatsappUrl,
     primaryExternal: true,
@@ -55,10 +55,11 @@ const offerBanners = [
     eyebrow: "YONEX · LI-NING · HUNDRED",
     heading: "RACQUET & COURT GEAR.",
     description: "169+ badminton racquets, non-marking shoes, strings, and shuttles stocked in Baker Hill.",
-    image: "/images/badminton-gear.webp",
-    imageAlt: "Badminton racquets, shuttlecocks and court gear",
-    width: 672,
-    height: 594,
+    image: "/images/home-offer-badminton.webp",
+    imageAlt: "Badminton player jumping for a smash in an indoor hall",
+    imagePos: "object-[30%_center]",
+    width: 1200,
+    height: 900,
     primaryLabel: "Browse Badminton",
     primaryHref: "/products/badminton/",
     primaryExternal: false,
@@ -71,10 +72,10 @@ const offerBanners = [
     eyebrow: "GROUNDS & 5S/7S TURF",
     heading: "STUDS, TURF & KITS.",
     description: "112 football models organized separately for ground studs, turf shoes, and match balls.",
-    image: "/images/football-gear.webp",
-    imageAlt: "Football studs and match football",
-    width: 672,
-    height: 594,
+    image: "/images/home-offer-football.webp",
+    imageAlt: "Black and gold football boots with a match ball on floodlit turf",
+    width: 1200,
+    height: 900,
     primaryLabel: "Browse Football",
     primaryHref: "/products/football/",
     primaryExternal: false,
@@ -87,10 +88,10 @@ const offerBanners = [
     eyebrow: "SCHOOLS · CLUBS · ACADEMIES",
     heading: "TEAM & BULK ORDERS.",
     description: "Equip your squad with custom kits, training gear, and institutional store pricing.",
-    image: "/images/hockey-gear.webp",
-    imageAlt: "Hockey sticks, shin guards and turf ball",
-    width: 800,
-    height: 597,
+    image: "/images/home-offer-teams.webp",
+    imageAlt: "Stacks of team jerseys, footballs, training cones and a whistle",
+    width: 1200,
+    height: 900,
     primaryLabel: `Explore all ${SPORTS_CATEGORIES.length} sports`,
     primaryHref: "/products/",
     primaryExternal: false,
@@ -139,9 +140,9 @@ const offerBanners = [
         <div
           class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#080808] to-transparent lg:hidden"
         />
-        <!-- Desktop text-legibility overlay: lighter than Figma so the cricketer stays visible -->
+        <!-- Desktop: a light left-side shade, just enough to keep the copy readable over the cricketer -->
         <div
-          class="hidden lg:block absolute inset-0 bg-[linear-gradient(90deg,rgba(8,8,8,0.72)_0%,rgba(8,8,8,0.38)_24%,rgba(8,8,8,0)_38%)]"
+          class="hidden lg:block absolute inset-0 bg-[linear-gradient(90deg,rgba(8,8,8,0.42)_0%,rgba(8,8,8,0.18)_24%,rgba(8,8,8,0)_36%)]"
         />
         <!-- Desktop bottom fade (Figma: clear until 80%, then 85% black) -->
         <div
@@ -151,34 +152,25 @@ const offerBanners = [
 
       <!-- Hero Content -->
       <div class="hero-copy relative z-10 w-full px-6 lg:px-[6.25vw] pt-2 pb-7 md:pt-4 md:pb-8 lg:pt-24 lg:pb-10 flex-1 flex flex-col justify-between">
-        <div class="max-w-xl lg:my-auto lg:[text-shadow:0_2px_18px_rgba(0,0,0,0.75),0_1px_3px_rgba(0,0,0,0.6)]">
+        <div class="max-w-xl lg:my-auto lg:[text-shadow:0_1px_3px_rgba(0,0,0,0.6),0_0_14px_rgba(0,0,0,0.3)]">
           <h1 class="hero-rise font-display font-bold text-5xl sm:text-7xl lg:text-[96px] 2xl:text-[128px] uppercase tracking-[-0.01em] leading-[0.88] text-[#F5F3EC]">
             KOTTAYAM,<br />
             LET’S PLAY.
           </h1>
-          <p class="hero-rise hero-rise-2 mt-5 lg:mt-7 text-sm sm:text-base lg:text-lg 2xl:text-xl text-[#F5F3EC]/85 leading-relaxed lg:leading-normal">
-            A new home for sports and athletics gear.<br />
-            Equipment, footwear and apparel for every game.
-          </p>
+          <div class="hero-rise hero-rise-2 mt-6 lg:mt-8 text-[15px] sm:text-base lg:text-[19px] 2xl:text-[21px] leading-[1.6] tracking-[-0.005em]">
+            <span aria-hidden="true" class="block mb-4 lg:mb-5 h-[2px] w-10 lg:w-12 bg-[#D4A843]"></span>
+            <p class="text-[#F5F3EC]/80">
+              <span class="block font-medium text-[#F5F3EC]">A new home for sports and athletics gear.</span>
+              Equipment, footwear and apparel for every game.
+            </p>
+          </div>
 
-          <div class="hero-rise hero-rise-3 mt-8 lg:mt-8 flex flex-wrap items-center gap-3 lg:gap-4 [text-shadow:none]">
+          <div class="hero-rise hero-rise-3 mt-8 lg:mt-10 flex flex-wrap items-center gap-3 lg:gap-4 [text-shadow:none]">
             <a href="/products/" class="hero-btn hero-btn--gold group" data-magnetic>
-              <span class="relative z-10">Explore the range</span>
+              <span class="hero-btn__label">Explore the range</span>
               <span class="hero-btn__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </span>
-            </a>
-            <a
-              href={STORE_INFO.whatsappUrl}
-              target="_blank"
-              rel="noopener"
-              class="hero-btn hero-btn--glass group"
-              data-magnetic
-            >
-              <svg class="relative z-10 h-[18px] w-[18px] text-[#D4A843]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.22-4.25 9.47-9.47 9.47m8.06-17.53A11.33 11.33 0 0 0 12.05.63C5.77.63.66 5.74.66 12.02c0 2.01.52 3.97 1.52 5.69L.56 23.6l6.04-1.58a11.36 11.36 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.34-8.05" />
-              </svg>
-              <span class="relative z-10">WhatsApp us</span>
             </a>
           </div>
         </div>
@@ -252,7 +244,7 @@ const offerBanners = [
                 alt={banner.imageAlt}
                 width={banner.width}
                 height={banner.height}
-                class="w-full h-full object-cover"
+                class={`w-full h-full object-cover ${banner.imagePos ?? ""}`}
                 loading={idx === 0 ? "eager" : "lazy"}
                 decoding="async"
               />
@@ -384,13 +376,13 @@ const offerBanners = [
   <section class="bg-[#141414] text-white grid grid-cols-1 lg:grid-cols-2">
     <div class="aspect-[4/3] lg:aspect-auto lg:min-h-[440px] overflow-hidden">
       <img
-        src="/images/fitness-gym.webp"
-        srcset={photoSrcset("/images/fitness-gym.webp", Number(1200))}
+        src="/images/home-players-team.webp"
+        srcset={photoSrcset("/images/home-players-team.webp", Number(1600))}
         sizes="(max-width: 1023px) 100vw, 50vw"
-        alt="Athlete training with dumbbells in gym"
-        width="1200"
-        height="834"
-        class="w-full h-full object-cover"
+        alt="Football team standing arm in arm on a floodlit pitch at dusk"
+        width="1600"
+        height="1067"
+        class="w-full h-full object-cover object-[center_28%]"
         loading="lazy"
         decoding="async"
       />
@@ -454,12 +446,12 @@ const offerBanners = [
 
       <div class="lg:col-span-6 overflow-hidden bg-[#EAE8E1]">
         <img
-          src="/images/about-runners.webp"
-          srcset={photoSrcset("/images/about-runners.webp", Number(1200))}
+          src="/images/home-about-community.webp"
+          srcset={photoSrcset("/images/home-about-community.webp", Number(1600))}
           sizes="(max-width: 1023px) 92vw, 46vw"
-          alt="Diverse group of athletes smiling together on a running track"
-          width="1200"
-          height="588"
+          alt="Local players with a cricket bat, racquet and balls laughing together on a running track"
+          width="1600"
+          height="784"
           class="w-full h-auto object-cover"
           loading="lazy"
           decoding="async"

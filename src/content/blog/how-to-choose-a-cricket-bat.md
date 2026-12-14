@@ -4,8 +4,10 @@ description: "English willow or Kashmir willow, the right size and the right wei
 pubDate: 2026-12-12
 category: "Buying guide"
 sport: "cricket"
-cover: "/images/cricket-gear.webp"
-coverAlt: "Cricket bats, gloves and balls laid out on a dark background"
+cover: "/images/blog-cricket-bat.webp"
+coverAlt: "A player checking the straight grain on a new willow cricket bat in a sports shop"
+coverWidth: 1600
+coverHeight: 1000
 ---
 
 A good bat feels like part of your arm. A wrong one feels heavy by the third over. Here is how to get it right, whether you are buying a first bat for a school team or upgrading for the league.
