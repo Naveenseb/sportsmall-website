@@ -19,7 +19,7 @@ for (const file of await readdir(dir)) {
     if (width <= w * 1.2) continue; // not worth a smaller copy
     const out = path.join(dir, `${base}-${w}.webp`);
     if (existsSync(out)) continue;
-    await sharp(src).resize({ width: w }).webp({ quality: 74, effort: 6 }).toFile(out);
+    await sharp(src).resize({ width: w }).webp({ quality: 84, effort: 6 }).toFile(out);
     console.log("created", path.relative(process.cwd(), out));
   }
 }

@@ -64,10 +64,10 @@ export const STORE_INFO = {
   whatsappUrl:
     "https://wa.me/919778012116?text=Hi%20Sports%20Mall%20Kottayam%2C%20I%20would%20like%20to%20enquire%20about%20sports%20gear.",
   email: "",
-  instagramUrl: "",
-  linkedinUrl: "",
+  instagramUrl: "https://www.instagram.com/sportsmall_ktm/",
+  linkedinUrl: "https://www.linkedin.com/company/sports-mallktm/",
   youtubeUrl: "",
-  facebookUrl: "",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61597065669683",
   domain: "sportsmallktm.in",
   siteUrl: "https://sportsmallktm.in",
   addressLine1: "Lal Bahadur Shastri Rd",
