@@ -354,10 +354,12 @@ export const SPORTS_CATEGORIES: SportCategory[] = [
     slug: "volleyball",
     name: "Volleyball",
     tagline: "Nivia & Cosco volleyballs, nets & court shoes.",
+    landingTagline: "Rise for the spike.",
     groups: ["equipment", "footwear"],
     image: "/images/volleyball-gear-studio.webp",
     imageWidth: 800,
     imageHeight: 600,
+    featuredOnLandingRange: true,
     seoTitle: "Volleyballs, Nets & Court Shoes in Kottayam | Sports Mall",
     seoDescription:
       "Find Nivia Spikesters, Kross World, G-2020 & Cosco Conquer/Super Volley balls, volleyball nets, antennas and Onyx court shoes at Sports Mall Kottayam.",
@@ -426,7 +428,6 @@ export const SPORTS_CATEGORIES: SportCategory[] = [
     image: "/images/running-card-studio.webp",
     imageWidth: 800,
     imageHeight: 600,
-    featuredOnLandingRange: true,
     seoTitle: "Track Spikes, Throws & Athletics Gear in Kottayam | Sports Mall",
     seoDescription:
       "Shop Nivia Zion-1, Spirit 2.0 & Stride 3.0 running spikes, Nelco hammers, Cougar discus, relay batons, speed hurdles & cones at Sports Mall Kottayam.",

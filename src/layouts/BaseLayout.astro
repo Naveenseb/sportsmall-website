@@ -42,7 +42,7 @@ const siteBase = (Astro.site?.toString() || STORE_INFO.siteUrl).replace(/\/$/, "
 const normalizedPath =
   canonicalOverride ?? (activePath === "/" ? "/" : `${activePath.replace(/\/$/, "")}/`);
 const canonicalUrl = `${siteBase}${normalizedPath}`;
-const ogImageUrl = `${siteBase}/images/og-cover.jpg`;
+const ogImageUrl = `${siteBase}/images/og-every-game.jpg`;
 const shareImageUrl = ogImage ? `${siteBase}${ogImage.src}` : ogImageUrl;
 const ga4Id = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
 const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
@@ -184,8 +184,8 @@ const graphSchema = {
     <meta property="og:site_name" content="Sports Mall Kottayam" />
     <meta property="og:image" content={shareImageUrl} />
     <meta property="og:image:width" content={String(ogImage?.width ?? 1200)} />
-    <meta property="og:image:height" content={String(ogImage?.height ?? 626)} />
-    <meta property="og:image:alt" content={ogImage?.alt ?? "Sports Mall Kottayam — For Good, For Future"} />
+    <meta property="og:image:height" content={String(ogImage?.height ?? 630)} />
+    <meta property="og:image:alt" content={ogImage?.alt ?? "Sports Mall Kottayam: one store, every game. Badminton, cricket, football and skating athletes in black and gold"} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />

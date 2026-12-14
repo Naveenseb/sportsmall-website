@@ -1,9 +1,13 @@
 ---
 // Premium gold cursor: precise dot + trailing ring.
-// - Links/buttons: ring softly expands.
-// - [data-magnetic] elements: ring detaches from the pointer and wraps the element in a
-//   gold hairline outline (iPadOS-style "snap"), while the element leans toward the pointer.
-// Only activates on mouse/trackpad devices without reduced-motion; touch keeps native behaviour.
+//   default  dot + ring
+//   link     links and photo cards: ring grows and softly fills
+//   button   anything that looks like a button: ring snaps around it as a hairline outline;
+//            main call-to-action buttons also lean toward the pointer (magnetic)
+//   text     typing fields: the normal text cursor
+// Over gold areas (the gold call-to-action band, gold strips) the cursor switches to dark ink
+// so it stays visible. An element can choose its style with data-cursor="link|button".
+// Only on mouse/trackpad devices without reduced-motion; touch keeps native behaviour.
 ---
 
 <div class="sm-cursor" aria-hidden="true">
@@ -107,22 +111,23 @@
     box-shadow: 0 0 14px rgba(212, 168, 67, 0.45);
   }
 
-  /* Hovering a normal link or button */
-  /* The filled ring itself becomes the pointer, so the dot fades out (no off-centre dot while the ring catches up) */
-  .sm-cursor.is-link .sm-cursor__ring {
-    width: 48px;
-    height: 48px;
-    margin: -24px 0 0 -24px;
-    background: rgba(212, 168, 67, 0.16);
-    border-color: rgba(212, 168, 67, 0.95);
-    box-shadow: 0 0 18px rgba(212, 168, 67, 0.25);
-  }
-  .sm-cursor.is-link .sm-cursor__dot {
+  /* Over a link or button the ring itself becomes the pointer: the dot steps aside */
+  .sm-cursor[data-kind]:not([data-kind="default"]) .sm-cursor__dot {
     opacity: 0;
     scale: 0;
   }
 
-  /* Snapped onto a magnetic button: hairline gold outline hugging the button */
+  /* Link: ring grows and softly fills */
+  .sm-cursor[data-kind="link"] .sm-cursor__ring {
+    width: 46px;
+    height: 46px;
+    margin: -23px 0 0 -23px;
+    background: rgba(212, 168, 67, 0.16);
+    border-color: rgba(212, 168, 67, 0.95);
+    box-shadow: 0 0 18px rgba(212, 168, 67, 0.25);
+  }
+
+  /* Snapped onto a button: hairline outline hugging the button */
   .sm-cursor.is-stuck .sm-cursor__ring {
     background: transparent;
     border: 1px solid rgba(212, 168, 67, 0.85);
@@ -130,9 +135,28 @@
       0 0 0 4px rgba(212, 168, 67, 0.07),
       0 0 28px rgba(212, 168, 67, 0.28);
   }
-  .sm-cursor.is-stuck .sm-cursor__dot {
-    opacity: 0;
-    scale: 0;
+
+  /* Over gold areas gold ink would vanish: switch to dark ink there */
+  .sm-cursor.on-gold .sm-cursor__dot {
+    background: #111111;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.25);
+  }
+  .sm-cursor.on-gold .sm-cursor__ring {
+    border-color: rgba(17, 17, 17, 0.75);
+  }
+  .sm-cursor.on-gold[data-kind="link"] .sm-cursor__ring {
+    background: rgba(17, 17, 17, 0.1);
+    border-color: #111111;
+    box-shadow: none;
+  }
+  .sm-cursor.on-gold.is-stuck .sm-cursor__ring {
+    border-color: rgba(17, 17, 17, 0.85);
+    box-shadow:
+      0 0 0 4px rgba(17, 17, 17, 0.06),
+      0 8px 22px rgba(0, 0, 0, 0.18);
+  }
+  .sm-cursor.on-gold .sm-cursor__pulse {
+    box-shadow: none;
   }
 
   /* Click: quick, firm press-in while held, then a soft spring back on release */
@@ -141,9 +165,9 @@
   }
   .sm-cursor.is-down .sm-cursor__ring {
     scale: 0.82;
-    border-color: #d4a843;
   }
-  .sm-cursor.is-down:not(.is-stuck) .sm-cursor__ring {
+  .sm-cursor.is-down:is([data-kind="default"], [data-kind="link"]) .sm-cursor__ring {
+    border-color: #d4a843;
     background: rgba(212, 168, 67, 0.26);
   }
   .sm-cursor.is-down .sm-cursor__dot {
@@ -155,8 +179,17 @@
       0 0 0 3px rgba(212, 168, 67, 0.14),
       0 0 34px rgba(212, 168, 67, 0.4);
   }
-  .sm-cursor.is-text .sm-cursor__ring,
-  .sm-cursor.is-text .sm-cursor__dot {
+  .sm-cursor.on-gold.is-down:is([data-kind="default"], [data-kind="link"]) .sm-cursor__ring {
+    border-color: #111111;
+    background: rgba(17, 17, 17, 0.14);
+  }
+  .sm-cursor.on-gold.is-stuck.is-down .sm-cursor__ring {
+    box-shadow:
+      0 0 0 3px rgba(17, 17, 17, 0.1),
+      0 8px 22px rgba(0, 0, 0, 0.2);
+  }
+  .sm-cursor[data-kind="text"] .sm-cursor__ring,
+  .sm-cursor[data-kind="text"] .sm-cursor__dot {
     opacity: 0;
   }
 </style>
@@ -164,6 +197,8 @@
 <script>
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  type Kind = "default" | "link" | "button" | "text";
 
   function initCursor() {
     if (!fine.matches || reduced.matches) return;
@@ -174,15 +209,24 @@
 
     document.documentElement.classList.add("has-sm-cursor");
 
-    const INTERACTIVE = 'a, button, [role="button"], summary, select, label, input[type="submit"], input[type="button"]';
+    const INTERACTIVE = 'a[href], button, [role="button"], summary, select, label[for], input[type="submit"], input[type="button"], [data-cursor]';
     const TEXT = 'input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]), textarea, [contenteditable="true"]';
     const PAD = 7; // gap between the button edge and the snapped outline
 
     let mx = -100, my = -100; // pointer
     let rx = -100, ry = -100; // ring centre (eased)
-    let stuck: HTMLElement | null = null;
+    let kind: Kind = "default";
+    let current: HTMLElement | null = null; // element the cursor is styled for
+    let stuck: HTMLElement | null = null; // element the ring is wrapped around
+    let leaning: HTMLElement | null = null; // element leaning toward the pointer
     let raf = 0;
     let last = 0;
+
+    const setKind = (k: Kind) => {
+      kind = k;
+      root.dataset.kind = k;
+    };
+    setKind("default");
 
     const render = (now: number) => {
       // Time-based easing so the ring feels the same at 30, 60 or 144 fps
@@ -194,14 +238,14 @@
         tx = r.left + r.width / 2;
         ty = r.top + r.height / 2;
       }
-      // Snappier follow over links so the ring stays centred on the pointer
-      const ease = stuck ? 0.28 : root.classList.contains("is-link") ? 0.42 : 0.2;
+      // Links track the pointer closely; the plain ring trails a little
+      const ease = stuck ? 0.28 : kind === "default" ? 0.2 : 0.36;
       const k = 1 - Math.pow(1 - ease, dt / 16.7);
       rx += (tx - rx) * k;
       ry += (ty - ry) * k;
       dot.style.translate = `${mx}px ${my}px`;
       ring.style.translate = `${rx}px ${ry}px`;
-      // Keep animating while snapped (the button itself is moving) or until the ring settles
+      // Keep animating while snapped (the button itself may move) or until the ring settles
       if (stuck || Math.abs(tx - rx) > 0.1 || Math.abs(ty - ry) > 0.1) {
         raf = requestAnimationFrame(render);
       } else {
@@ -233,6 +277,105 @@
       ring.style.width = ring.style.height = ring.style.margin = ring.style.borderRadius = "";
       root.classList.remove("is-stuck");
       kick();
+    };
+    const stopLean = () => {
+      if (leaning) {
+        leaning.style.transform = "";
+        leaning = null;
+      }
+    };
+
+    // ---- What is the pointer over? ----
+    // Is a computed colour actually showing? Handles rgb(a) and the oklab()/color-mix() values
+    // Tailwind produces for colours with an opacity, e.g. "oklab(1 0 0 / 0.25)"
+    const visible = (c: string) => {
+      if (!c || c === "transparent") return false;
+      const slash = c.match(/\/\s*([\d.]+)(%?)\s*\)\s*$/);
+      if (slash) return parseFloat(slash[1]) / (slash[2] ? 100 : 1) > 0.04;
+      const rgba = c.match(/^rgba\(([^)]+)\)/);
+      if (rgba) return (parseFloat(rgba[1].split(",")[3] ?? "1") || 0) > 0.04;
+      return true;
+    };
+    // Looks like a button: filled or outlined box of button size
+    const looksLikeButton = (el: HTMLElement) => {
+      if (el.matches('button, [role="button"], input[type="submit"], input[type="button"], select, [data-magnetic]')) return true;
+      const cs = getComputedStyle(el);
+      const filled = visible(cs.backgroundColor) || cs.backgroundImage !== "none";
+      const outlined = parseFloat(cs.borderTopWidth) >= 1 && parseFloat(cs.borderBottomWidth) >= 1 && cs.borderTopStyle !== "none" && visible(cs.borderTopColor);
+      return (filled || outlined) && parseFloat(cs.paddingLeft) >= 6;
+    };
+    // Is the area behind this point brand gold? (first painted background up the tree)
+    const isGold = (c: string) => {
+      const m = c.match(/^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/);
+      if (!m) return false;
+      const r = +m[1], g = +m[2], b = +m[3];
+      return r > 170 && g > 120 && g < 200 && b < 120 && r - b > 90;
+    };
+    const goldUnder = (n: Element | null) => {
+      for (let e = n; e && e !== document.documentElement; e = e.parentElement) {
+        const c = getComputedStyle(e).backgroundColor;
+        if (visible(c)) return isGold(c);
+      }
+      return false;
+    };
+    // Photo cards (categories, gear, blog) are links, not buttons: no outline around a whole card
+    const hasPhoto = (el: HTMLElement) => {
+      const img = el.querySelector("img, picture, video");
+      if (!img) return false;
+      const r = img.getBoundingClientRect();
+      return r.height >= 110 && r.width >= 110;
+    };
+
+    const classify = (el: HTMLElement): Kind => {
+      const forced = el.dataset.cursor;
+      if (forced === "button" || forced === "link") return forced;
+      if (hasPhoto(el)) return "link";
+      const r = el.getBoundingClientRect();
+      if (looksLikeButton(el) && r.width <= 560 && r.height <= 130) return "button";
+      return "link";
+    };
+
+    const enter = (el: HTMLElement | null) => {
+      if (el === current) return;
+      stopLean();
+      if (stuck) unstick();
+      current = el;
+      if (!el) {
+        setKind("default");
+        kick();
+        return;
+      }
+      const k = classify(el);
+      setKind(k);
+      if (k === "button") {
+        stick(el);
+        // Main call-to-action buttons (filled, button-sized, standalone) lean toward the pointer
+        // (not tiles inside a list or grid, which should stay in line)
+        const cs = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        const standalone = !el.closest("li, nav, [role='tablist']");
+        if (el.hasAttribute("data-magnetic") || (standalone && visible(cs.backgroundColor) && r.width <= 360 && r.height >= 30 && r.height <= 80)) {
+          leaning = el;
+        }
+      }
+      kick();
+    };
+
+    const pick = (target: Element | null) => {
+      if (!target || !(target as HTMLElement).closest) return enter(null);
+      if (target.closest(TEXT)) {
+        current = null;
+        stopLean();
+        if (stuck) unstick();
+        setKind("text");
+        return;
+      }
+      enter(target.closest<HTMLElement>(INTERACTIVE));
+    };
+    const resolve = (target: Element | null) => {
+      pick(target);
+      // A snapped outline sits outside the button, so look at what is around it
+      root.classList.toggle("on-gold", goldUnder(stuck ? stuck.parentElement : target));
     };
 
     // Show the cursor only once we know where the pointer really is, and start the ring
@@ -268,22 +411,55 @@
       (e) => {
         if (e.pointerType !== "mouse") return;
         place(e.clientX, e.clientY);
+        if (leaning) {
+          const el = leaning;
+          const r = el.getBoundingClientRect();
+          // Measure against the untransformed position so the pull doesn't feed back on itself
+          const cur = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+          const cx = r.left - cur.m41 + r.width / 2;
+          const cy = r.top - cur.m42 + r.height / 2;
+          const strength = el.hasAttribute("data-magnetic") ? 0.22 : 0.14;
+          el.style.transform = `translate3d(${(e.clientX - cx) * strength}px, ${(e.clientY - cy) * strength}px, 0)`;
+          el.style.setProperty("--mx", `${e.clientX - (r.left - cur.m41)}px`);
+          el.style.setProperty("--my", `${e.clientY - (r.top - cur.m42)}px`);
+        }
       },
       { passive: true },
     );
 
     document.addEventListener("pointerover", (e) => {
-      if (e.pointerType === "mouse") place(e.clientX, e.clientY);
       const target = e.target as Element | null;
-      if (!target || !target.closest) return;
-      const isText = !!target.closest(TEXT);
-      const interactive = target.closest(INTERACTIVE);
-      root.classList.toggle("is-text", isText);
-      root.classList.toggle("is-link", !!interactive && !isText && !stuck);
+      // Embedded maps/videos draw their own cursor: hide ours while the pointer is inside
+      if (target instanceof HTMLIFrameElement) {
+        root.classList.remove("is-visible");
+        enter(null);
+        return;
+      }
+      if (e.pointerType === "mouse") place(e.clientX, e.clientY);
+      resolve(target);
     });
 
-    document.documentElement.addEventListener("mouseleave", () => root.classList.remove("is-visible"));
+    // After a scroll the page moves under a still pointer: re-check what it is over
+    let scrollTick = 0;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (stuck) kick();
+        if (scrollTick || !root.classList.contains("is-visible")) return;
+        scrollTick = requestAnimationFrame(() => {
+          scrollTick = 0;
+          resolve(document.elementFromPoint(mx, my));
+        });
+      },
+      { passive: true },
+    );
+
+    document.documentElement.addEventListener("mouseleave", () => {
+      root.classList.remove("is-visible", "on-gold");
+      enter(null);
+    });
     document.documentElement.addEventListener("mouseenter", (e) => place(e.clientX, e.clientY));
+
     // Click feedback: a pulse in the ring's current shape, sent from where the ring is
     const pulses = Array.from(root.querySelectorAll<HTMLElement>(".sm-cursor__pulse"));
     let nextPulse = 0;
@@ -298,6 +474,7 @@
       p.style.height = `${h}px`;
       p.style.margin = `${-h / 2}px 0 0 ${-w / 2}px`;
       p.style.borderRadius = getComputedStyle(ring).borderRadius;
+      p.style.borderColor = root.classList.contains("on-gold") ? "#111111" : "";
       const at = `translate3d(${rx}px, ${ry}px, 0)`;
       p.getAnimations().forEach((a) => a.cancel());
       p.animate(
@@ -324,42 +501,16 @@
     window.addEventListener("pointerup", release);
     window.addEventListener("pointercancel", release);
     window.addEventListener("blur", release);
-    window.addEventListener("scroll", () => stuck && kick(), { passive: true });
-
-    // Magnetic buttons: lean toward the pointer, light follows the pointer, cursor snaps around them
-    document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {
-      const strength = 0.22;
-      el.addEventListener("pointerenter", (e) => {
-        if (e.pointerType !== "mouse") return;
-        root.classList.remove("is-link");
-        stick(el);
-      });
-      el.addEventListener("pointermove", (e) => {
-        if (e.pointerType !== "mouse") return;
-        const r = el.getBoundingClientRect();
-        // Measure against the untransformed position so the pull doesn't feed back on itself
-        const cur = new DOMMatrixReadOnly(getComputedStyle(el).transform);
-        const cx = r.left - cur.m41 + r.width / 2;
-        const cy = r.top - cur.m42 + r.height / 2;
-        const x = (e.clientX - cx) * strength;
-        const y = (e.clientY - cy) * strength;
-        el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-        el.style.setProperty("--mx", `${e.clientX - (r.left - cur.m41)}px`);
-        el.style.setProperty("--my", `${e.clientY - (r.top - cur.m42)}px`);
-      });
-      el.addEventListener("pointerleave", () => {
-        el.style.transform = "";
-        unstick();
-      });
-    });
 
     // Back/Forward restores the page from memory exactly as it was left (often mid-click,
     // ring wrapped around a button): start clean instead
     window.addEventListener("pageshow", (e) => {
       if (!e.persisted) return;
-      root.classList.remove("is-down", "is-link", "is-text");
-      document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => (el.style.transform = ""));
+      root.classList.remove("is-down");
+      current = null;
+      stopLean();
       if (stuck) unstick();
+      setKind("default");
     });
   }
 
