@@ -28,8 +28,8 @@ const navLinks = [
 
   <!-- Primary Dark Navigation -->
   <div class="bg-[#0D0D0D] text-[#F7F6F2] border-b border-white/15">
-    <div class="container-sm h-16 flex items-center justify-between gap-6">
-      <div class="flex items-center gap-8">
+    <div class="nav-shell h-16 flex lg:grid lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] items-center justify-between gap-6">
+      <div class="flex items-center justify-self-start">
         <a href="/" class="flex items-center gap-3 xl:gap-4 shrink-0 group" aria-label="Sports Mall Home">
           <img
             src="/images/sm-logo-mark.svg"
@@ -48,8 +48,9 @@ const navLinks = [
             class="h-[18px] sm:h-5 md:h-[18px] xl:h-6 w-auto"
           />
         </a>
+      </div>
 
-        <nav class="hidden md:flex items-center gap-8" aria-label="Primary navigation">
+      <nav class="hidden md:flex items-center justify-center gap-7 lg:gap-9" aria-label="Primary navigation">
           {navLinks.map((link) => {
             const isActive = activePath === link.match;
             return (
@@ -68,10 +69,9 @@ const navLinks = [
               </a>
             );
           })}
-        </nav>
-      </div>
+      </nav>
 
-      <div class="flex items-center gap-4">
+      <div class="flex items-center justify-self-end gap-5">
         <a
           href={STORE_INFO.whatsappUrl}
           target="_blank"
@@ -81,6 +81,8 @@ const navLinks = [
           <span>WhatsApp</span>
           <span aria-hidden="true">↗</span>
         </a>
+
+        <span class="hidden xl:block w-px h-8 bg-white/15" aria-hidden="true"></span>
 
         <a
           href={STORE_INFO.phoneHref}

@@ -34,14 +34,6 @@ const gearHighlights = [
 
 const discoverRange = SPORTS_CATEGORIES.filter((item) => item.featuredOnLandingRange);
 
-// "One store. Every game." band: the four sports pictured in its image, top to bottom
-const everyGameSports = [
-  { label: "Badminton", href: "/products/badminton/" },
-  { label: "Cricket", href: "/products/cricket/" },
-  { label: "Football", href: "/products/football/" },
-  { label: "Skating", href: "/products/skating/" },
-];
-
 const offerBanners = [
   {
     eyebrow: "KOTTAYAM STORE DEALS",
@@ -54,7 +46,6 @@ const offerBanners = [
     primaryLabel: "WhatsApp for offers",
     primaryHref: STORE_INFO.whatsappUrl,
     primaryExternal: true,
-    primaryIsEnquiry: true,
     secondaryLabel: `Call ${STORE_INFO.phoneDisplay}`,
     secondaryHref: STORE_INFO.phoneHref,
     secondaryExternal: false,
@@ -71,7 +62,6 @@ const offerBanners = [
     primaryLabel: "Browse Badminton",
     primaryHref: "/products/badminton/",
     primaryExternal: false,
-    primaryIsEnquiry: false,
     secondaryLabel: "WhatsApp enquiry",
     secondaryHref: STORE_INFO.whatsappUrl,
     secondaryExternal: true,
@@ -87,7 +77,6 @@ const offerBanners = [
     primaryLabel: "Browse Football",
     primaryHref: "/products/football/",
     primaryExternal: false,
-    primaryIsEnquiry: false,
     secondaryLabel: "WhatsApp enquiry",
     secondaryHref: STORE_INFO.whatsappUrl,
     secondaryExternal: true,
@@ -103,7 +92,6 @@ const offerBanners = [
     primaryLabel: `Explore all ${SPORTS_CATEGORIES.length} sports`,
     primaryHref: "/products/",
     primaryExternal: false,
-    primaryIsEnquiry: false,
     secondaryLabel: `Call ${STORE_INFO.phoneDisplay}`,
     secondaryHref: STORE_INFO.phoneHref,
     secondaryExternal: false,
@@ -247,35 +235,34 @@ const offerBanners = [
     </p>
   </section>
 
-  <!-- 4. Store Offers Split Banner Carousel (3s loop, identical split layout on mobile & desktop) -->
+  <!-- 4. Store Offers Split Banner Carousel (3s loop; photo on top on phones, side by side from 640px) -->
   <section class="container-sm py-8 sm:py-12 lg:py-14">
     <div id="offer-banner-carousel" data-no-reveal class="relative overflow-hidden bg-[#111111]" role="region" aria-roledescription="carousel" aria-label="Featured store banners">
       <div id="offer-banner-track" class="flex transition-transform duration-500 ease-out will-change-transform">
         {offerBanners.map((banner, idx) => (
           <div
-            class="w-full shrink-0 grid grid-cols-12 items-stretch"
+            class="w-full shrink-0 grid grid-cols-1 sm:grid-cols-12 items-stretch content-start"
             data-banner-slide={idx}
             aria-hidden={idx === 0 ? "false" : "true"}
             inert={idx !== 0}
           >
-            <div class="col-span-7 sm:col-span-8 p-4 sm:p-8 lg:p-14 flex flex-col justify-center">
-              <p class="text-[10px] sm:text-xs font-bold tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[#D4A843] mb-1.5 sm:mb-3">
+            <div class="sm:col-span-8 px-5 pt-5 pb-6 sm:p-8 lg:p-14 flex flex-col justify-center">
+              <p class="text-[11px] sm:text-xs font-bold tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[#D4A843] mb-2 sm:mb-3">
                 {banner.eyebrow}
               </p>
-              <h2 class="font-display font-bold text-2xl sm:text-4xl lg:text-[56px] uppercase tracking-tight leading-[0.94] text-white">
+              <h2 class="font-display font-bold text-[32px] sm:text-4xl lg:text-[56px] uppercase tracking-tight leading-[0.94] text-white">
                 {banner.heading}
               </h2>
-              <p class="mt-2 sm:mt-4 text-[11px] sm:text-sm text-white/80 max-w-md leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
+              <p class="mt-3 sm:mt-4 text-sm text-white/80 max-w-md leading-relaxed">
                 {banner.description}
               </p>
-              <div class="mt-3.5 sm:mt-7 flex flex-wrap items-center gap-2 sm:gap-3">
+              <div class="mt-5 sm:mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <a
                   href={banner.primaryHref}
                   target={banner.primaryExternal ? "_blank" : undefined}
                   rel={banner.primaryExternal ? "noopener noreferrer" : undefined}
                   class:list={[
-                    "items-center gap-1.5 sm:gap-2 bg-[#D4A843] hover:bg-[#C29632] text-[#111111] text-[11px] sm:text-xs font-bold px-3 sm:px-5 py-2 sm:py-3 transition-colors",
-                    banner.primaryIsEnquiry ? "inline-flex" : "hidden sm:inline-flex",
+                    "inline-flex items-center gap-2 bg-[#D4A843] hover:bg-[#C29632] text-[#111111] text-xs font-bold px-4 sm:px-5 py-3 transition-colors",
                   ]}
                 >
                   <span>{banner.primaryLabel}</span>
@@ -286,10 +273,7 @@ const offerBanners = [
                   target={banner.secondaryExternal ? "_blank" : undefined}
                   rel={banner.secondaryExternal ? "noopener noreferrer" : undefined}
                   class:list={[
-                    "items-center gap-1.5 sm:gap-2 text-[#111111] text-[11px] sm:text-xs font-bold px-3 sm:px-5 py-2 sm:py-3 transition-colors",
-                    banner.primaryIsEnquiry
-                      ? "hidden sm:inline-flex bg-white hover:bg-[#FAF9F5]"
-                      : "inline-flex bg-[#D4A843] hover:bg-[#C29632] sm:bg-white sm:hover:bg-[#FAF9F5]",
+                    "inline-flex items-center gap-2 bg-white hover:bg-[#FAF9F5] text-[#111111] text-xs font-bold px-4 sm:px-5 py-3 transition-colors",
                   ]}
                 >
                   <span>{banner.secondaryLabel}</span>
@@ -297,11 +281,11 @@ const offerBanners = [
                 </a>
               </div>
             </div>
-            <div class="col-span-5 sm:col-span-4 min-h-[190px] sm:min-h-[260px] lg:min-h-[320px] bg-[#E8E6E1] overflow-hidden">
+            <div class="order-first sm:order-none sm:col-span-4 aspect-[16/10] sm:aspect-auto sm:min-h-[260px] lg:min-h-[320px] bg-[#E8E6E1] overflow-hidden">
               <img
                 src={banner.image}
                 srcset={photoSrcset(banner.image, Number(banner.width))}
-                sizes="(max-width: 639px) 42vw, 34vw"
+                sizes="(max-width: 639px) calc(100vw - 48px), 34vw"
                 alt={banner.imageAlt}
                 width={banner.width}
                 height={banner.height}
@@ -315,7 +299,7 @@ const offerBanners = [
       </div>
 
       <!-- Slide Indicators -->
-      <div class="px-4 sm:px-8 lg:px-14 pb-3.5 sm:pb-5 flex items-center gap-2 bg-[#111111] border-t border-white/10 pt-2.5 sm:pt-3">
+      <div class="px-5 sm:px-8 lg:px-14 pb-4 sm:pb-5 flex items-center gap-2 bg-[#111111] border-t border-white/10 pt-2.5 sm:pt-3">
         {offerBanners.map((banner, idx) => (
           <button
             type="button"
@@ -397,41 +381,19 @@ const offerBanners = [
         />
       </div>
 
-      <div class="relative z-10 lg:col-span-6 pb-14 pt-2 lg:py-20 lg:pr-8">
-        <p class="text-xs font-bold tracking-[0.14em] uppercase text-[#D4A843] mb-3">
+      <div class="relative z-10 lg:col-span-6 pb-16 pt-4 lg:py-24 lg:pr-10">
+        <p class="text-xs font-bold tracking-[0.14em] uppercase text-[#D4A843] mb-5">
           {SPORTS_CATEGORIES.length} SPORTS · ONE ROOF · KOTTAYAM
         </p>
         <h2 id="every-game-heading" class="font-display font-bold text-6xl sm:text-7xl lg:text-8xl uppercase tracking-tight leading-[0.9] text-white">
           ONE STORE.<br />
           <span class="text-[#D4A843]">EVERY GAME.</span>
         </h2>
-        <p class="mt-5 text-sm sm:text-base text-white/75 max-w-md leading-relaxed">
+        <p class="mt-7 text-base sm:text-lg text-white/75 max-w-md leading-relaxed">
           Equipment, footwear and apparel for cricket, football, badminton, skating and {SPORTS_CATEGORIES.length - 4} more sports, all under one roof in Kottayam.
         </p>
 
-        <ul class="mt-7 grid grid-cols-2 gap-px bg-white/10 border border-white/10 max-w-md">
-          {everyGameSports.map((sport, index) => (
-            <li>
-              <a
-                href={sport.href}
-                class="group flex items-center gap-3 bg-black hover:bg-[#111111] px-4 py-3.5 text-sm font-semibold text-white/90 hover:text-[#D4A843] transition-colors"
-              >
-                <span class="text-[11px] font-bold text-[#D4A843]/80 tabular-nums">{String(index + 1).padStart(2, "0")}</span>
-                <span>{sport.label}</span>
-                <span class="ml-auto text-white/40 group-hover:text-[#D4A843]" aria-hidden="true">↗</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div class="mt-7 flex flex-wrap gap-3">
-          <a
-            href="/products/"
-            class="inline-flex items-center gap-2 bg-[#D4A843] hover:bg-[#C29632] text-[#111111] text-xs font-bold px-5 py-3.5 transition-colors"
-          >
-            <span>Explore all {SPORTS_CATEGORIES.length} sports</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+        <div class="mt-10 pt-10 border-t border-white/15 max-w-md">
           <a
             href="/find-us/"
             class="inline-flex items-center gap-2 border border-white/25 hover:border-[#D4A843] text-white hover:text-[#D4A843] text-xs font-bold px-5 py-3.5 transition-colors"
