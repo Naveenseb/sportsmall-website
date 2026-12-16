@@ -7,7 +7,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const dir = path.resolve("public/images");
-const SKIP = /^(og-cover|sm-mark|hero-athletes-)|-(480|800)\.webp$/;
+const SKIP = /^(og-cover|sm-mark|hero-team-)|-(480|800)\.webp$/;
 const WIDTHS = [480, 800];
 
 for (const file of await readdir(dir)) {
