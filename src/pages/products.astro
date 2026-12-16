@@ -494,6 +494,12 @@ const productListSchema = {
       .replace(/"/g, "&quot;");
   }
 
+  // Product photos have a 600px copy beside them (name-600.webp) for phones and small cards
+  function productSrcset(src, width) {
+    const small = String(src).replace(/\.webp$/, "-600.webp");
+    return escapeHtml(`${small} 600w, ${src} ${width || 1152}w`);
+  }
+
   function renderSubCategoryPanel(slug) {
     const data = sportSubCategoriesMap[slug];
     if (!data || !subcatPanel || !subcatGrid) return;
@@ -522,6 +528,8 @@ const productListSchema = {
           ? `<a href="${escapeHtml(st.href)}" class="block aspect-[4/3] overflow-hidden bg-[#E8E6E1]">
               <img
                 src="${escapeHtml(st.image)}"
+                srcset="${productSrcset(st.image, st.imageWidth)}"
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                 alt="${escapeHtml(st.name)} at Sports Mall Kottayam"
                 ${st.imageWidth ? `width="${st.imageWidth}"` : ""}
                 ${st.imageHeight ? `height="${st.imageHeight}"` : ""}
@@ -687,12 +695,13 @@ const productListSchema = {
     searchResultsEl.innerHTML = capped
       .map((m) => {
         const modelHref = `/products/${escapeHtml(m.sportSlug)}/?type=${encodeURIComponent(m.subCategory)}#catalogue`;
-        const altLabel = m.brand === "Store Selection" ? m.name : `${m.brand} ${m.name}`;
         const imageBlock = m.image
           ? `<a href="${modelHref}" class="block aspect-[4/3] overflow-hidden bg-[#E8E6E1]">
               <img
                 src="${escapeHtml(m.image)}"
-                alt="${escapeHtml(altLabel)}"
+                srcset="${productSrcset(m.image, m.imageWidth)}"
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                alt="${escapeHtml(m.subCategory)}"
                 width="${m.imageWidth || 800}"
                 height="${m.imageHeight || 600}"
                 loading="lazy"

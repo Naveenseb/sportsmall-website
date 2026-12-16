@@ -51,6 +51,23 @@
   }
 }
 
+/* Navbar runs wider than page content so the logo and contact block sit near the screen edges */
+.nav-shell {
+  width: 100%;
+  max-width: 1680px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .nav-shell {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
