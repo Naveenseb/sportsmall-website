@@ -88,15 +88,16 @@
   }
 }
 
+/* The photo's left ~37% is empty wall kept for the desktop headline, so phones pan across the team only */
 @keyframes hero-pan {
-  from { transform: translateX(0); }
+  from { transform: translateX(-37%); }
   to { transform: translateX(calc(-100% + 100vw)); }
 }
 
 @media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
   .hero-pan {
     animation: none;
-    transform: translateX(calc(-50% + 50vw));
+    transform: translateX(calc(-68% + 50vw));
   }
 }
 

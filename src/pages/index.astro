@@ -104,32 +104,33 @@ const offerBanners = [
   description={`Sports Mall on Lal Bahadur Shastri Rd, Baker Hill, Kottayam. Sports equipment, footwear & apparel across ${SPORTS_CATEGORIES.length} categories. Call or WhatsApp +91 97780 12116.`}
   activePath="/"
   preloadImage={{
-    href: "/images/hero-athletes-1600.webp",
-    srcset: "/images/hero-athletes-1200.webp 1200w, /images/hero-athletes-1600.webp 1600w, /images/hero-athletes-2400.webp 2400w",
+    href: "/images/hero-team-1600.webp",
+    srcset: "/images/hero-team-1200.webp 1200w, /images/hero-team-1600.webp 1600w, /images/hero-team-2400.webp 2400w",
     sizes: "(max-width: 639px) 760px, (max-width: 1023px) 950px, 100vw",
   }}
 >
   <!-- 1. Hero Section -->
   <section class="hero-scroll relative bg-[#080808] text-white overflow-hidden" data-no-reveal>
-    <div class="relative lg:min-h-[calc(100svh-92px)] flex flex-col justify-between">
+    <!-- Desktop height follows the photo (about 8:3) so the whole team shows; never shorter than the copy needs -->
+    <div class="relative lg:min-h-[max(580px,calc(100vw/2.683))] flex flex-col justify-between">
       <!-- Figma "Hero – Option B": full-bleed athletes collage with the copy over it on desktop.
            Phones/tablets: the whole panorama in a strip that slowly pans so every athlete is seen. -->
       <div class="hero-media relative w-full h-[min(78vw,320px)] sm:h-[400px] overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
         <picture>
           <source
-            srcset="/images/hero-athletes-1200.webp 1200w, /images/hero-athletes-1600.webp 1600w, /images/hero-athletes-2400.webp 2400w"
+            srcset="/images/hero-team-1200.webp 1200w, /images/hero-team-1600.webp 1600w, /images/hero-team-2400.webp 2400w"
             sizes="(max-width: 639px) 760px, (max-width: 1023px) 950px, 100vw"
             type="image/webp"
           />
           <img
-            src="/images/hero-athletes-1600.webp"
-            alt="Athletes playing cricket, football, badminton, sprinting, tennis and battle-rope training in front of gold and charcoal panels"
+            src="/images/hero-team-1600.webp"
+            alt="A cricketer, footballer, badminton player, sprinter and tennis player in action in front of gold and charcoal panels"
             width="1600"
-            height="679"
+            height="596"
             loading="eager"
             decoding="async"
             fetchpriority="high"
-            class="hero-pan h-full w-auto max-w-none lg:w-full lg:max-w-full lg:object-cover lg:object-[60%_50%]"
+            class="hero-pan h-full w-auto max-w-none lg:w-full lg:max-w-full lg:object-cover lg:object-right"
           />
         </picture>
         <!-- Phone/tablet bottom fade into dark canvas -->
@@ -147,7 +148,7 @@ const offerBanners = [
       </div>
 
       <!-- Hero Content -->
-      <div class="hero-copy relative z-10 w-full px-6 lg:px-[6.25vw] pt-2 pb-7 md:pt-4 md:pb-8 lg:pt-24 lg:pb-10 flex-1 flex flex-col justify-between">
+      <div class="hero-copy relative z-10 w-full px-6 lg:px-[6.25vw] pt-2 pb-7 md:pt-4 md:pb-8 lg:pt-16 lg:pb-10 flex-1 flex flex-col justify-between">
         <div class="max-w-xl lg:my-auto lg:[text-shadow:0_1px_3px_rgba(0,0,0,0.6),0_0_14px_rgba(0,0,0,0.3)]">
           <h1 class="hero-rise font-display font-bold text-5xl sm:text-7xl lg:text-[96px] 2xl:text-[128px] uppercase tracking-[-0.01em] leading-[0.88] text-[#F5F3EC]">
             KOTTAYAM,<br />
